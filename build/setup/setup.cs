@@ -13,10 +13,10 @@ using Microsoft.Win32;
 internal static class Program
 {
 	private const string AppName = "影匣";
-	private const string AppVer = "1.26";
+	private const string AppVer = "1.27";
 	private const string RegPath = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\YingXia";
 
-	private static string DefDir = @"C:\Program Files\影匣";
+	private static string DefDir = @"D:\Programs\影匣";
 
 	private static bool busy;
 	private static bool done;

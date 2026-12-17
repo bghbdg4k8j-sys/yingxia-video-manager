@@ -276,7 +276,7 @@ internal static class Loc
 		Add("发现新版本：", "New version: ");
 		Add("检查更新失败，请稍后再试。", "Failed to check for updates. Please try again later.");
 		Add("打开下载页", "Open download page");
-		Add("影匣 1.25 版", "YingXia v1.26");
+		Add("影匣 1.25 版", "YingXia v1.27");
 		Add("影匣", "YingXia");
 		Add("应用", "Apply");
 		Add("列表名称", "List name");
@@ -1985,7 +1985,7 @@ internal class MainWindow
 		}
 	}
 
-	private const string AppVersion = "1.26";
+	private const string AppVersion = "1.27";
 	private const string RepoApi = "https://api.github.com/repos/bghbdg4k8j-sys/yingxia-video-manager/releases/latest";
 	private const string RepoPage = "https://github.com/bghbdg4k8j-sys/yingxia-video-manager/releases";
 
