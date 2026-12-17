@@ -282,7 +282,7 @@ internal static class Loc
 		Add("更新包下载失败：", "Failed to download update: ");
 		Add("是否打开网页下载页？", "Open the download page in your browser?");
 		Add("是：下载并安装　否：打开网页下载页", "Yes: download & install　No: open download page");
-		Add("影匣 1.25 版", "YingXia v1.28");
+		Add("影匣 1.25 版", "YingXia v1.29");
 		Add("影匣", "YingXia");
 		Add("应用", "Apply");
 		Add("列表名称", "List name");
@@ -1991,9 +1991,12 @@ internal class MainWindow
 		}
 	}
 
-	private const string AppVersion = "1.28";
+	private const string AppVersion = "1.29";
+	private const string RepoOwner = "bghbdg4k8j-sys";
+	private const string RepoName = "yingxia-video-manager";
 	private const string RepoApi = "https://api.github.com/repos/bghbdg4k8j-sys/yingxia-video-manager/releases/latest";
 	private const string RepoPage = "https://github.com/bghbdg4k8j-sys/yingxia-video-manager/releases";
+	private const string RepoLatestHtml = "https://github.com/bghbdg4k8j-sys/yingxia-video-manager/releases/latest";
 
 	private void RestartApp()
 	{
@@ -2019,6 +2022,8 @@ internal class MainWindow
 			bool got = false;
 			bool failed = false;
 			string failReason = null;
+			// 渠道 1：GitHub API（可直接拿到附件直链）
+			string apiErr = null;
 			try
 			{
 				var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(RepoApi);
@@ -2040,8 +2045,36 @@ internal class MainWindow
 			}
 			catch (System.Exception ex)
 			{
-				failed = true;
-				failReason = ex.Message;
+				apiErr = ex.Message;
+			}
+
+			// 渠道 2：API 被匿名限流 / 失败时，回退 releases/latest 网页重定向取 tag
+			if (!got)
+			{
+				try
+				{
+					var req2 = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(RepoLatestHtml);
+					req2.UserAgent = "YingXia-CheckUpdate";
+					req2.Timeout = 12000;
+					req2.ReadWriteTimeout = 12000;
+					req2.AllowAutoRedirect = true;
+					using (var resp2 = (System.Net.HttpWebResponse)req2.GetResponse())
+					{
+						string final = resp2.ResponseUri.ToString();
+						latest = RegexExtract(final, "tag/([^/?#]+)");
+						if (!string.IsNullOrEmpty(latest)) { page = final; got = true; }
+					}
+				}
+				catch (System.Exception ex2)
+				{
+					failed = true;
+					failReason = apiErr ?? ex2.Message;
+				}
+			}
+
+			if (string.IsNullOrEmpty(setupUrl) && !string.IsNullOrEmpty(latest))
+			{
+				setupUrl = "https://github.com/" + RepoOwner + "/" + RepoName + "/releases/download/" + latest + "/YingXia-Setup-" + latest + ".exe";
 			}
 
 			Window.Dispatcher.BeginInvoke(new Action(delegate
