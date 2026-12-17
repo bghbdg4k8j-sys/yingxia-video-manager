@@ -1,0 +1,1508 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="影匣" Width="1320" Height="850" MinWidth="1100" MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Bg}" Foreground="{DynamicResource Text}"
+        FontFamily="pack://application:,,,/fonts/#VLibSans" FontSize="14.5"
+        TextOptions.TextFormattingMode="Display"
+        WindowStyle="None" ResizeMode="CanResize"
+        UseLayoutRounding="True">
+
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0"
+                  CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+
+  <Window.Resources>
+
+    <LinearGradientBrush x:Key="BgGrad" StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#F8FBFF" Offset="0"/>
+      <GradientStop Color="#E7EEFB" Offset="0.55"/>
+      <GradientStop Color="#DCE7F9" Offset="1"/>
+    </LinearGradientBrush>
+
+    <DropShadowEffect x:Key="SoftShadow" Color="#1A2A4A" Opacity="0.22" BlurRadius="38" ShadowDepth="14" Direction="270"/>
+
+    <Style x:Key="PrimaryButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource GoldDeep}"/>
+      <Setter Property="Background" Value="{DynamicResource Gold}"/>
+      <Setter Property="Padding" Value="18,9"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource GoldHover}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource GoldPress}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="b" Property="Opacity" Value="0.4"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="GhostButton" TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource TextSoft}"/>
+      <Setter Property="Background" Value="{DynamicResource NavCard}"/>
+      <Setter Property="Padding" Value="13,7"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8"
+                    BorderBrush="Transparent" BorderThickness="0">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource NavSel}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Gold}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource RowSel}"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="b" Property="Opacity" Value="0.4"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+      <Setter Property="Foreground" Value="{DynamicResource Danger}"/>
+    </Style>
+
+    <Style x:Key="NavItem" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource TextSoft}"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,1"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="Transparent" CornerRadius="8" Padding="12,8">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="dot" Grid.Column="0" Width="3" Height="13" CornerRadius="2" Margin="0,0,9,0"
+                        Background="Transparent" VerticalAlignment="Center"/>
+                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+                <TextBlock x:Name="cnt" Grid.Column="2" Text="{TemplateBinding Tag}" FontSize="11.5"
+                           Foreground="{DynamicResource TextFaint}" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource Hover}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource NavSel}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Gold}"/>
+                <Setter TargetName="dot" Property="Background" Value="{DynamicResource Gold}"/>
+                <Setter TargetName="cnt" Property="Foreground" Value="{DynamicResource Gold}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="NavMain" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource TextSoft}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,4"/>
+      <Setter Property="Background" Value="{DynamicResource NavCard}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Height="42" CornerRadius="11" Padding="11,0"
+                    Background="{TemplateBinding Background}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="dot" Grid.Column="0" Width="3" Height="18" CornerRadius="2"
+                        Margin="0,0,10,0" Background="Transparent" VerticalAlignment="Center"/>
+                <ContentPresenter Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource Hover}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource NavSel}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Gold}"/>
+                <Setter TargetName="dot" Property="Background" Value="{DynamicResource Gold}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="NavCardBtn" TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource TextSoft}"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,4"/>
+      <Setter Property="Background" Value="{DynamicResource NavCard}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Height="42" CornerRadius="11" Padding="11,0"
+                    Background="{TemplateBinding Background}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="dot" Grid.Column="0" Width="3" Height="18" CornerRadius="2"
+                        Margin="0,0,10,0" Background="Transparent" VerticalAlignment="Center"/>
+                <ContentPresenter Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource Hover}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource RowSel}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="NavSub" TargetType="RadioButton" BasedOn="{StaticResource NavItem}">
+      <Setter Property="FontSize" Value="13.5"/>
+    </Style>
+
+    <Style x:Key="FlatText" TargetType="TextBox">
+      <Setter Property="Background" Value="{DynamicResource InputBg}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource Gold}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="Padding" Value="9,6"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="SelectionBrush" Value="{DynamicResource SelBrush}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="8"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsFocused" Value="True">
+                <Setter TargetName="b" Property="BorderBrush" Value="{DynamicResource GoldFocus}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="8"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.Thumb>
+                  <Thumb>
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border Background="{DynamicResource Thumb}" CornerRadius="5" Margin="1,0"/>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="ColHead" TargetType="DataGridColumnHeader">
+      <Setter Property="Background" Value="{DynamicResource LineSoft}"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextDim}"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="BorderThickness" Value="0,0,0,1"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="DataGridColumnHeader">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="RowStyle" TargetType="DataGridRow">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{DynamicResource Hover}"/>
+        </Trigger>
+        <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Background" Value="{DynamicResource RowSel}"/>
+          <Setter Property="Foreground" Value="{DynamicResource RowSelText}"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style x:Key="CellStyle" TargetType="DataGridCell">
+      <Setter Property="BorderThickness" Value="0,0,0,1"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="DataGridCell">
+            <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"
+                    BorderBrush="{DynamicResource LineSoft}" BorderThickness="{TemplateBinding BorderThickness}">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Grid" TargetType="DataGrid">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="RowBackground" Value="Transparent"/>
+      <Setter Property="GridLinesVisibility" Value="None"/>
+      <Setter Property="HeadersVisibility" Value="Column"/>
+      <Setter Property="AutoGenerateColumns" Value="False"/>
+      <Setter Property="CanUserAddRows" Value="False"/>
+      <Setter Property="CanUserDeleteRows" Value="False"/>
+      <Setter Property="CanUserResizeRows" Value="False"/>
+      <Setter Property="CanUserSortColumns" Value="False"/>
+      <Setter Property="IsReadOnly" Value="True"/>
+      <Setter Property="SelectionMode" Value="Single"/>
+      <Setter Property="SelectionUnit" Value="FullRow"/>
+      <Setter Property="RowHeaderWidth" Value="0"/>
+      <Setter Property="EnableRowVirtualization" Value="True"/>
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+      <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+      <Setter Property="ColumnHeaderStyle" Value="{StaticResource ColHead}"/>
+      <Setter Property="RowStyle" Value="{StaticResource RowStyle}"/>
+      <Setter Property="CellStyle" Value="{StaticResource CellStyle}"/>
+    </Style>
+
+    <Style x:Key="ThinBar" TargetType="ProgressBar">
+      <Setter Property="Height" Value="4"/>
+      <Setter Property="Background" Value="{DynamicResource LineSoft}"/>
+      <Setter Property="Foreground" Value="{DynamicResource Accent2}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Border Background="{TemplateBinding Background}" CornerRadius="2">
+              <Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" CornerRadius="2"
+                      HorizontalAlignment="Left"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="DiskCheck" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextSoft}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Margin" Value="0,3"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal">
+              <Border x:Name="box" Width="13" Height="13" CornerRadius="3" Background="{DynamicResource InputBg}"
+                      BorderBrush="{DynamicResource BorderStrong}" BorderThickness="1" VerticalAlignment="Center">
+                <Path x:Name="tick" Data="M 1,4 L 3.4,6.6 L 7.6,1.6" Stroke="{DynamicResource GoldDeep}" StrokeThickness="1.6"
+                      Visibility="Collapsed" Margin="1,1,0,0"/>
+              </Border>
+              <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Gold}"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="box" Property="Background" Value="{DynamicResource Gold}"/>
+                <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Gold}"/>
+                <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="TileItem" TargetType="ListBoxItem">
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="b" CornerRadius="8" Background="Transparent">
+              <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource Hover}"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource RowSel}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="FlatComboItem" TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{DynamicResource TextSoft}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Padding" Value="9,6"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="b" Background="Transparent" CornerRadius="10" Padding="{TemplateBinding Padding}">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource Hover}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="b" Property="Background" Value="{DynamicResource NavSel}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Gold}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="FlatCombo" TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{DynamicResource TextSoft}"/>
+      <Setter Property="Background" Value="{DynamicResource InputBg}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="ItemContainerStyle" Value="{StaticResource FlatComboItem}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1" CornerRadius="4">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="20"/>
+                </Grid.ColumnDefinitions>
+                <ContentPresenter Grid.Column="0" Margin="9,0,0,0" VerticalAlignment="Center"
+                                  Content="{TemplateBinding SelectionBoxItem}"/>
+                <Path Grid.Column="1" Data="M 0,0 L 8,0 L 4,5 Z" Fill="{DynamicResource TextDim}"
+                      VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                <ToggleButton Grid.ColumnSpan="2" Background="Transparent" BorderThickness="0"
+                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                  <ToggleButton.Template>
+                    <ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate>
+                  </ToggleButton.Template>
+                </ToggleButton>
+                <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False"
+                       IsOpen="{TemplateBinding IsDropDownOpen}" PopupAnimation="Fade">
+                  <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}"
+                          BorderThickness="1" CornerRadius="5" Padding="3" Margin="0,4,0,0"
+                          MinWidth="{TemplateBinding ActualWidth}">
+                    <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto">
+                      <ItemsPresenter/>
+                    </ScrollViewer>
+                  </Border>
+                </Popup>
+              </Grid>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  <Style x:Key="WinBtnBorder" TargetType="Border">
+      <Setter Property="Width" Value="46"/>
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{DynamicResource Hover}"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style x:Key="WinBtnBorderClose" TargetType="Border" BasedOn="{StaticResource WinBtnBorder}">
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{DynamicResource Danger}"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <Style x:Key="SegPill" TargetType="Border">
+      <Setter Property="Height" Value="34"/>
+      <Setter Property="MinWidth" Value="96"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Background" Value="{DynamicResource Hover}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+    </Style>
+
+    <Style x:Key="SwitchCheck" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <StackPanel Orientation="Horizontal" Background="Transparent">
+              <Border x:Name="track" Width="38" Height="20" CornerRadius="10"
+                      Background="{DynamicResource Thumb}" VerticalAlignment="Center">
+                <Border x:Name="knob" Width="14" Height="14" CornerRadius="7" Background="#FFFFFF"
+                        HorizontalAlignment="Left" Margin="3,0,0,0"/>
+              </Border>
+              <ContentPresenter Margin="11,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="track" Property="Background" Value="{DynamicResource Gold}"/>
+                <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
+                <Setter TargetName="knob" Property="Margin" Value="0,0,3,0"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="SetGroupTitle" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextFaint}"/>
+      <Setter Property="Margin" Value="0,22,0,12"/>
+    </Style>
+
+    <Style x:Key="SetRow" TargetType="Grid">
+      <Setter Property="Margin" Value="0,0,0,16"/>
+    </Style>
+
+    <Style x:Key="SetLabel" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Foreground" Value="{DynamicResource Text}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="SetHint" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Foreground" Value="{DynamicResource TextFaint}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="17"/>
+      <Setter Property="Margin" Value="0,6,0,0"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid x:Name="chromeRoot">
+    <Grid.RowDefinitions>
+      <RowDefinition x:Name="rowTitle" Height="46"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <Grid Grid.RowSpan="2" IsHitTestVisible="False" ClipToBounds="True">
+      <Rectangle Fill="{DynamicResource BgGrad}"/>
+      <Ellipse Width="620" Height="620" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-220,-260,0,0">
+        <Ellipse.Fill>
+          <RadialGradientBrush>
+            <GradientStop Color="#553E6AE8" Offset="0"/>
+            <GradientStop Color="#003E6AE8" Offset="1"/>
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+        <Ellipse.Effect><BlurEffect Radius="70"/></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Width="700" Height="700" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-240,-280">
+        <Ellipse.Fill>
+          <RadialGradientBrush>
+            <GradientStop Color="#4D52C7BE" Offset="0"/>
+            <GradientStop Color="#0052C7BE" Offset="1"/>
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+        <Ellipse.Effect><BlurEffect Radius="80"/></Ellipse.Effect>
+      </Ellipse>
+    </Grid>
+
+    <Border x:Name="titleBar" Grid.Row="0" Background="{DynamicResource GlassTop}"
+            BorderBrush="{DynamicResource LineSoft}" BorderThickness="0,0,0,1">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+          <Border Width="19" Height="19" CornerRadius="6">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#1B2A44" Offset="0"/>
+                <GradientStop Color="#3C6BE0" Offset="1"/>
+              </LinearGradientBrush>
+            </Border.Background>
+            <TextBlock Text="▶" FontSize="8.5" Foreground="#4CF0DA"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1,0,0,0"/>
+          </Border>
+          <TextBlock Text="影匣" FontSize="16" FontWeight="Medium" Margin="10,1,0,0"
+                     VerticalAlignment="Center" Foreground="{DynamicResource Text}"/>
+          <Border Width="1" Height="12" Background="{DynamicResource Line}" Margin="10,0,10,0"
+                  VerticalAlignment="Center"/>
+          <TextBlock Text="所有视频 · 一个窗口" FontSize="11.5" VerticalAlignment="Center"
+                     Foreground="{DynamicResource TextFaint}" Margin="0,1,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Margin="0,0,8,0">
+          <Border x:Name="btnMin" Style="{StaticResource WinBtnBorder}" ToolTip="最小化">
+            <TextBlock Text="—" FontSize="11.5" Foreground="{DynamicResource TextSoft}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,2"/>
+          </Border>
+          <Border x:Name="btnMax" Style="{StaticResource WinBtnBorder}" ToolTip="最大化" Margin="2,0,2,0">
+            <TextBlock x:Name="maxGlyph" Text="□" FontSize="13.5" Foreground="{DynamicResource TextSoft}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+          <Border x:Name="btnClose" Style="{StaticResource WinBtnBorderClose}" ToolTip="关闭">
+            <TextBlock Text="✕" FontSize="11.5" Foreground="{DynamicResource TextSoft}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border x:Name="barHot" Grid.Row="1" Height="7" VerticalAlignment="Top" HorizontalAlignment="Stretch"
+            Background="Transparent" Panel.ZIndex="60" Visibility="Collapsed"/>
+
+    <Grid x:Name="rootGrid" Grid.Row="1" Background="Transparent">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition x:Name="colNav" Width="208"/>
+      <ColumnDefinition Width="*"/>
+      <ColumnDefinition x:Name="colDetail" Width="292"/>
+    </Grid.ColumnDefinitions>
+    <Canvas x:Name="hoverLayer" Grid.ColumnSpan="3" Visibility="Collapsed" IsHitTestVisible="False">
+      <Border x:Name="hoverBox" Width="336" Height="189" Background="#000000" Padding="2" ClipToBounds="True">
+        <Grid x:Name="hoverHost"/>
+      </Border>
+    </Canvas>
+
+    <Border x:Name="navHot" Grid.Column="0" HorizontalAlignment="Stretch"
+            Background="Transparent" Panel.ZIndex="45" Visibility="Collapsed">
+      <Grid>
+        <Border Background="#1C000000"/>
+        <Border x:Name="navPull" Width="4" Height="96" CornerRadius="2" HorizontalAlignment="Center"
+                VerticalAlignment="Center" Background="#FF5B7CFA" Opacity="0.9"/>
+      </Grid>
+    </Border>
+
+    <Border x:Name="navPane" Grid.ColumnSpan="3" HorizontalAlignment="Left" Width="208"
+            Background="{DynamicResource GlassSide}" BorderBrush="{DynamicResource LineSoft}"
+            BorderThickness="0,0,1,0" Panel.ZIndex="30">
+      <Border.RenderTransform>
+        <TranslateTransform x:Name="navSlide" X="0"/>
+      </Border.RenderTransform>
+      <DockPanel>
+        <Button x:Name="btnSettings" DockPanel.Dock="Bottom" Style="{StaticResource NavCardBtn}"
+                Margin="10,4,10,12" ToolTip="设置">
+          <StackPanel Orientation="Horizontal">
+            <Border Width="22" Height="22" CornerRadius="7" Background="{DynamicResource TextFaint}" VerticalAlignment="Center">
+              <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="13.5" Foreground="#FFFFFF"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <TextBlock Text="设置" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="15"/>
+          </StackPanel>
+        </Button>
+
+        <StackPanel DockPanel.Dock="Top" Margin="14,14,14,0">
+          <Border Background="{DynamicResource InputBg}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+                  CornerRadius="10" Height="34">
+            <Grid>
+              <TextBox x:Name="txtSearch" Style="{StaticResource FlatText}" BorderThickness="0"
+                       Background="Transparent" VerticalContentAlignment="Center" Padding="10,0" FontSize="13.5"/>
+              <TextBlock x:Name="ph" Text="搜索文件名 / 拼音" Foreground="{DynamicResource TextFaint}" FontSize="12.5"
+                         Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top" Margin="10,10,10,0">
+
+          <RadioButton x:Name="navBili" Style="{StaticResource NavMain}" GroupName="navMain">
+              <StackPanel Orientation="Horizontal">
+                <Border Width="22" Height="22" CornerRadius="7" Background="#FB7299" VerticalAlignment="Center"><Viewbox Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas Width="20" Height="20"><Path Data="M5.6,5.9 L3.2,2.7" Stroke="#FFFFFF" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Path Data="M12.4,5.9 L14.8,2.7" Stroke="#FFFFFF" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Rectangle Canvas.Left="2" Canvas.Top="5.4" Width="16" Height="11" RadiusX="3.2" RadiusY="3.2" Fill="#FFFFFF"/><Rectangle Canvas.Left="5.9" Canvas.Top="9" Width="2.9" Height="3.7" RadiusX="1.3" RadiusY="1.3" Fill="#FB7299" RenderTransformOrigin="0.5,0.5"><Rectangle.RenderTransform><RotateTransform Angle="12"/></Rectangle.RenderTransform></Rectangle><Rectangle Canvas.Left="11.2" Canvas.Top="9" Width="2.9" Height="3.7" RadiusX="1.3" RadiusY="1.3" Fill="#FB7299" RenderTransformOrigin="0.5,0.5"><Rectangle.RenderTransform><RotateTransform Angle="12"/></Rectangle.RenderTransform></Rectangle></Canvas></Viewbox></Border>
+                <TextBlock Text="哔哩哔哩" Margin="10,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </RadioButton>
+          <RadioButton x:Name="navDy" Style="{StaticResource NavMain}" GroupName="navMain">
+              <StackPanel Orientation="Horizontal">
+                <Border Width="22" Height="22" CornerRadius="7" Background="#1D1D24" VerticalAlignment="Center"><Viewbox Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas Width="20" Height="20"><Path Data="M14,12.2 V3.6 C14,6.2 15.7,7.2 17.3,7.4" Fill="Transparent" Stroke="#FFFFFF" StrokeThickness="2.9" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/><Ellipse Canvas.Left="5.9" Canvas.Top="9.3" Width="8.2" Height="8.2" Fill="#FFFFFF"/></Canvas></Viewbox></Border>
+                <TextBlock Text="抖音" Margin="10,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </RadioButton>
+          <RadioButton x:Name="navWeb" Style="{StaticResource NavMain}" GroupName="navMain">
+              <StackPanel Orientation="Horizontal">
+                <Border Width="22" Height="22" CornerRadius="7" Background="#3FB6A8" VerticalAlignment="Center"><Viewbox Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas Width="20" Height="20"><Ellipse Canvas.Left="2.6" Canvas.Top="2.6" Width="14.8" Height="14.8" Stroke="#FFFFFF" StrokeThickness="1.7"/><Ellipse Canvas.Left="7.4" Canvas.Top="2.6" Width="5.2" Height="14.8" Stroke="#FFFFFF" StrokeThickness="1.4"/><Path Data="M2.9,10 H17.1" Stroke="#FFFFFF" StrokeThickness="1.4"/></Canvas></Viewbox></Border>
+                <TextBlock Text="浏览器" Margin="10,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </RadioButton>
+          <Button x:Name="btnOpenLink" Style="{StaticResource NavCardBtn}"
+                  ToolTip="粘贴视频直链或网页链接，交给内置播放器">
+              <StackPanel Orientation="Horizontal">
+                <Border Width="22" Height="22" CornerRadius="7" Background="#A9B7CC" VerticalAlignment="Center"><Viewbox Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas Width="20" Height="20"><Rectangle Canvas.Left="2.9" Canvas.Top="10.2" Width="8.6" Height="5.2" RadiusX="2.6" RadiusY="2.6" Stroke="#FFFFFF" StrokeThickness="1.7" RenderTransformOrigin="0.5,0.5"><Rectangle.RenderTransform><RotateTransform Angle="-45"/></Rectangle.RenderTransform></Rectangle><Rectangle Canvas.Left="8.5" Canvas.Top="4.6" Width="8.6" Height="5.2" RadiusX="2.6" RadiusY="2.6" Stroke="#FFFFFF" StrokeThickness="1.7" RenderTransformOrigin="0.5,0.5"><Rectangle.RenderTransform><RotateTransform Angle="-45"/></Rectangle.RenderTransform></Rectangle></Canvas></Viewbox></Border>
+                <TextBlock Text="打开链接" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="15"/>
+              </StackPanel>
+            </Button>
+          <Grid>
+            <RadioButton x:Name="navLocal" Style="{StaticResource NavMain}" GroupName="navMain" IsChecked="True">
+              <StackPanel Orientation="Horizontal">
+                <Border Width="22" Height="22" CornerRadius="7" Background="#3E6AE8" VerticalAlignment="Center"><Viewbox Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center"><Canvas Width="20" Height="20"><Rectangle Canvas.Left="2.6" Canvas.Top="4" Width="14.8" Height="12" RadiusX="2.2" RadiusY="2.2" Stroke="#FFFFFF" StrokeThickness="1.7"/><Path Data="M2.9,12.2 H17.1" Stroke="#FFFFFF" StrokeThickness="1.5"/><Ellipse Canvas.Left="13.2" Canvas.Top="13.6" Width="2.2" Height="2.2" Fill="#FFFFFF"/><Path Data="M5.8,7.6 H9.6" Stroke="#FFFFFF" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/></Canvas></Viewbox></Border>
+                <TextBlock Text="本地" Margin="10,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+            </RadioButton>
+            <Button x:Name="btnNavFold" Width="30" Height="26" HorizontalAlignment="Right" VerticalAlignment="Center"
+                    Style="{StaticResource GhostButton}" Padding="0" Margin="0,3,4,3" ToolTip="折叠/展开本地分类">
+              <TextBlock x:Name="lblNavFold" Text="⌄" FontSize="15.5" Foreground="{DynamicResource TextFaint}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Button>
+          </Grid>
+        </StackPanel>
+
+        <Border DockPanel.Dock="Top" Height="1" Background="{DynamicResource LineSoft}" Margin="20,12,20,2"/>
+
+        <ScrollViewer x:Name="localZone" VerticalScrollBarVisibility="Auto" Margin="0,4,0,0">
+          <StackPanel Margin="0,0,0,10">
+            <StackPanel x:Name="navSubHost" Margin="10,0,10,0">
+              <RadioButton x:Name="navDl"    Style="{StaticResource NavSub}" GroupName="nav" Content="下载"/>
+              <RadioButton x:Name="navDupe"  Style="{StaticResource NavSub}" GroupName="nav" Content="重复文件"/>
+              <StackPanel x:Name="navHidden" Visibility="Collapsed">
+                <RadioButton x:Name="navFav"   Style="{StaticResource NavSub}" GroupName="nav" Content="收藏"/>
+                <RadioButton x:Name="navLong"  Style="{StaticResource NavSub}" GroupName="nav" Content="长视频"/>
+                <RadioButton x:Name="navBig"   Style="{StaticResource NavSub}" GroupName="nav" Content="大文件"/>
+                <RadioButton x:Name="navRecent" Style="{StaticResource NavSub}" GroupName="nav" Content="最近播放"/>
+                <RadioButton x:Name="navToday" Style="{StaticResource NavSub}" GroupName="nav" Content="今天改动过"/>
+                <RadioButton x:Name="navTop"   Style="{StaticResource NavSub}" GroupName="nav" Content="高分"/>
+              </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="groupPanel" Margin="10,14,10,0">
+              <Grid Margin="2,0,0,7">
+                <TextBlock Text="我的列表" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextFaint}" VerticalAlignment="Center"/>
+                <Button x:Name="btnNewGroup" Content="＋" HorizontalAlignment="Right" Style="{StaticResource GhostButton}"
+                        Height="20" Padding="8,0" FontSize="12" ToolTip="新建一个列表"/>
+              </Grid>
+              <StackPanel x:Name="groupList"/>
+              <TextBlock x:Name="lblGroupEmpty" Text="右键任意视频 →「移动到列表」" FontSize="11.5"
+                         Foreground="{DynamicResource TextFaint}" Margin="4,2,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <StackPanel x:Name="navBottomHost" Margin="10,10,10,0">
+              <RadioButton x:Name="navAll" Style="{StaticResource NavSub}" GroupName="nav" Content="全部视频" IsChecked="True"/>
+            </StackPanel>
+
+            <StackPanel x:Name="tagPanel" Margin="18,14,18,0">
+              <TextBlock Text="标签" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextFaint}" Margin="4,0,0,7"/>
+              <WrapPanel x:Name="tagCloud" Orientation="Horizontal"/>
+              <TextBlock x:Name="lblTagEmpty" Text="还没给视频打标签" FontSize="11.5"
+                         Foreground="{DynamicResource TextFaint}" Margin="4,2,0,0"/>
+            </StackPanel>
+
+            <StackPanel x:Name="scanPanel" Margin="20,16,16,0">
+              <TextBlock Text="扫描范围" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextFaint}" Margin="0,0,0,9"/>
+              <StackPanel x:Name="diskPanel"/>
+              <Grid Margin="0,10,0,0">
+                <TextBox x:Name="txtCustom" Style="{StaticResource FlatText}" FontSize="12"
+                         Height="28" VerticalContentAlignment="Center" Padding="9,0"/>
+                <TextBlock x:Name="phCustom" Text="自定义文件夹" Foreground="{DynamicResource TextFaint}" FontSize="12"
+                           Margin="11,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+              </Grid>
+              <Button x:Name="btnBrowse" Style="{StaticResource GhostButton}" Content="选择文件夹"
+                      Margin="0,6,0,0" Height="28" FontSize="12"/>
+              <TextBlock Text="手动添加" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextFaint}" Margin="0,12,0,9"/>
+              <ComboBox x:Name="cboAddGroup" Style="{StaticResource FlatCombo}" HorizontalAlignment="Stretch" Margin="0,0,0,6"/>
+              <Button x:Name="btnAddVideo" Style="{StaticResource GhostButton}" Content="选择视频加入列表"
+                      Margin="0,0,0,0" Height="28" FontSize="12"/>
+            </StackPanel>
+
+            <StackPanel x:Name="libPanel" Margin="18,16,18,0">
+              <TextBlock Text="入库条件" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextFaint}" Margin="0,0,0,7"/>
+              <TextBlock x:Name="lblCond" Text="≥ 1 分钟　或　≥ 40 MB" FontSize="11.5"
+                         Foreground="{DynamicResource TextDim}" Margin="0,0,0,10" TextWrapping="Wrap" LineHeight="15"/>
+              <Grid Visibility="Collapsed">
+              <TextBlock Text="扫描条件" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextFaint}" Margin="0,0,0,8"/>
+              <Grid Margin="0,0,0,7">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="18"/>
+                  <ColumnDefinition Width="44"/>
+                  <ColumnDefinition Width="50"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="30"/>
+                  <RowDefinition Height="30"/>
+                </Grid.RowDefinitions>
+                <CheckBox x:Name="chkUseDur" Grid.Row="0" Grid.Column="0" Style="{StaticResource DiskCheck}"
+                          IsChecked="True" VerticalAlignment="Center" Margin="0"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" Text="时长 ≥" FontSize="12" Foreground="{DynamicResource TextDim}" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtMin" Grid.Row="0" Grid.Column="2" Style="{StaticResource FlatText}" Text="1"
+                         Padding="5,4" FontSize="12.5" Margin="0,0,7,0"/>
+                <TextBlock Grid.Row="0" Grid.Column="3" Text="分钟" FontSize="11.5" Foreground="{DynamicResource TextDim}" VerticalAlignment="Center"/>
+                <CheckBox x:Name="chkUseMB" Grid.Row="1" Grid.Column="0" Style="{StaticResource DiskCheck}"
+                          IsChecked="True" VerticalAlignment="Center" Margin="0"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="大小 ≥" FontSize="12" Foreground="{DynamicResource TextDim}" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtMB" Grid.Row="1" Grid.Column="2" Style="{StaticResource FlatText}" Text="40"
+                         Padding="5,4" FontSize="12.5" Margin="0,0,7,0"/>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="MB" FontSize="11.5" Foreground="{DynamicResource TextDim}" VerticalAlignment="Center"/>
+              </Grid>
+              <TextBlock x:Name="lblRule" Text="勾选的条件满足任一即入库" FontSize="11" Foreground="{DynamicResource TextFaint}"
+                         Margin="0,0,0,10" TextWrapping="Wrap" LineHeight="15"/>
+              <CheckBox x:Name="chkWatch" Style="{StaticResource DiskCheck}" Content="自动追踪文件夹变化" FontSize="11.5" Margin="0,0,0,8"/>
+              </Grid>
+
+              <Button x:Name="btnScan" Style="{StaticResource PrimaryButton}" Content="建立 / 刷新媒体库" Height="34" Margin="0,0,0,10"/>
+              <ProgressBar x:Name="bar" Style="{StaticResource ThinBar}" Maximum="100" Value="0" Margin="0,0,0,7"/>
+              <TextBlock x:Name="lblHint" Text="待扫描" FontSize="11.5" Foreground="{DynamicResource TextFaint}"
+                         TextWrapping="Wrap" LineHeight="16"/>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+
+    <Popup x:Name="popLink" AllowsTransparency="True" PopupAnimation="Fade" StaysOpen="False" Placement="Right">
+      <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+              CornerRadius="10" Padding="14" Margin="8,0,0,0">
+        <StackPanel Width="330">
+          <TextBlock Text="粘贴视频链接" FontSize="13.5" FontWeight="Medium" Foreground="{DynamicResource Text}" Margin="0,0,0,8"/>
+          <TextBox x:Name="txtLinkIn" Style="{StaticResource FlatText}" Height="34" Padding="9,0"
+                   VerticalContentAlignment="Center" FontSize="13.5"/>
+          <TextBlock Text="支持 B站 / 抖音网页链接（自动解析），以及 .m3u8 / .mp4 直链" FontSize="11.5"
+                     Foreground="{DynamicResource TextFaint}" Margin="0,7,0,0" TextWrapping="Wrap"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button x:Name="btnLinkGo" Style="{StaticResource PrimaryButton}" Content="播放"
+                    Height="28" Padding="18,0" FontSize="13.5"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+
+    <Grid x:Name="centerGrid" Grid.Column="1" Background="{DynamicResource Bg}">
+      <Grid.RowDefinitions>
+        <RowDefinition x:Name="rowTool" Height="46"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition x:Name="rowStatus" Height="34"/>
+      </Grid.RowDefinitions>
+
+      <Grid Grid.Row="1" x:Name="webHost" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition x:Name="rowWebBar" Height="Auto"/>
+          <RowDefinition x:Name="rowTabStrip" Height="0"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border x:Name="webBar" Grid.Row="0" Background="{DynamicResource Card}" BorderBrush="{DynamicResource LineSoft}" BorderThickness="0,0,0,1" Padding="20,0,14,0" Height="36">
+          <Grid>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock x:Name="webTitle" Text="哔哩哔哩" FontSize="13.5" FontWeight="Medium" Foreground="{DynamicResource Text}" VerticalAlignment="Center"/>
+              <TextBlock x:Name="webState" Text="" FontSize="11.5" Foreground="{DynamicResource TextFaint}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <StackPanel x:Name="urlBar" Orientation="Horizontal" Visibility="Collapsed" Margin="0,0,10,0">
+                <TextBox x:Name="txtUrl" Width="380" Height="26" FontSize="13.5" VerticalContentAlignment="Center"
+                         Style="{StaticResource FlatText}" Padding="8,0" ToolTip="输入网址后回车"/>
+                <Button x:Name="btnGo" Style="{StaticResource GhostButton}" Content="前往" Height="26" Padding="12,0" Margin="6,0,0,0" FontSize="12.5"/>
+                <Button x:Name="btnBmk" Style="{StaticResource GhostButton}" Content="☆" Height="26" Padding="10,0" Margin="6,0,0,0" FontSize="14.5" ToolTip="收藏当前页"/>
+                <Button x:Name="btnHist" Style="{StaticResource GhostButton}" Content="🕘" Height="26" Padding="10,0" Margin="6,0,0,0" FontSize="13.5" ToolTip="历史记录 / 收藏夹"/>
+              </StackPanel>
+              <Button x:Name="btnDl" Style="{StaticResource GhostButton}" Content="⤓" Height="26" Padding="10,0" Margin="0,0,6,0" FontSize="13.5" ToolTip="下载任务：进度 / 速度 / 暂停 / 取消"/>
+              <Button x:Name="btnSaveVid" Style="{StaticResource GhostButton}" Content="⤓ 下载本页视频" Height="26" Padding="10,0" Margin="0,0,10,0" FontSize="12.5" ToolTip="把当前页面的视频下载到「下载」文件夹（B站 / 抖音）"/>
+              <Button x:Name="btnWebBack" Style="{StaticResource GhostButton}" Content="←" Height="26" Padding="10,0" Margin="0,0,6,0" FontSize="13.5" ToolTip="后退"/>
+              <Button x:Name="btnWebHome" Style="{StaticResource GhostButton}" Content="⌂" Height="26" Padding="10,0" Margin="0,0,6,0" FontSize="13.5" ToolTip="回到首页"/>
+              <Button x:Name="btnWebReload" Style="{StaticResource GhostButton}" Content="↻" Height="26" Padding="10,0" Margin="0,0,6,0" FontSize="13.5" ToolTip="刷新"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border x:Name="tabStrip" Grid.Row="1" Background="{DynamicResource Card}"
+                BorderBrush="{DynamicResource LineSoft}" BorderThickness="0,0,0,1" Visibility="Collapsed">
+          <Grid>
+            <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" Margin="0,0,40,0">
+              <StackPanel x:Name="tabStack" Orientation="Horizontal" Margin="12,0,12,0" VerticalAlignment="Center"/>
+            </ScrollViewer>
+            <Button x:Name="btnNewTab" Style="{StaticResource GhostButton}" Content="+" Width="24" Height="24"
+                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="15.5"
+                    Padding="0" ToolTip="新建标签"/>
+          </Grid>
+        </Border>
+        <Grid Grid.Row="2" x:Name="webViewSlot" Background="{DynamicResource Bg}"/>
+      </Grid>
+
+      <Grid x:Name="histHost" Grid.Row="1" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="40"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{DynamicResource Card}" BorderBrush="{DynamicResource LineSoft}" BorderThickness="0,0,0,1" Padding="20,0,14,0">
+          <Grid>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+              <TextBlock x:Name="histTitle" Text="浏览历史" FontSize="13.5" FontWeight="Medium" Foreground="{DynamicResource Text}" VerticalAlignment="Center"/>
+              <TextBlock x:Name="histCount" Text="" FontSize="11.5" Foreground="{DynamicResource TextFaint}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <Button x:Name="btnHistTab" Style="{StaticResource GhostButton}" Content="收藏夹" Height="26" Padding="10,0" Margin="0,0,6,0" FontSize="12.5"/>
+              <Button x:Name="btnHistClear" Style="{StaticResource GhostButton}" Content="清空" Height="26" Padding="10,0" Margin="0,0,6,0" FontSize="12.5"/>
+              <Button x:Name="btnHistClose" Style="{StaticResource GhostButton}" Content="✕ 关闭" Height="26" Padding="10,0" FontSize="12.5"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <ListBox x:Name="histList" Grid.Row="1" Margin="16,10,16,10" Background="Transparent" BorderThickness="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Margin="4,4">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                  <TextBlock Text="{Binding Title}" FontSize="13.5" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding Url}" FontSize="11.5" Foreground="{DynamicResource TextFaint}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding When}" FontSize="11.5" Foreground="{DynamicResource TextFaint}"
+                           VerticalAlignment="Center" HorizontalAlignment="Right" Margin="12,0,4,0"/>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Grid>
+
+      <StackPanel x:Name="toolRowContent" Grid.Row="0" Margin="20,0,18,0">
+        <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="lblZone" Grid.Column="0" Text="本地媒体库" FontSize="14.5" FontWeight="Medium"
+                   Foreground="{DynamicResource Text}" VerticalAlignment="Center" Margin="2,0,0,0"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="btnExport" Style="{StaticResource GhostButton}" Content="⤓ 导出 CSV"
+                  Height="28" Padding="11,0" Margin="0,0,10,0" FontSize="12.5" Visibility="Collapsed"/>
+          <Button x:Name="btnView" Style="{StaticResource GhostButton}" Content="▦ 图标视图"
+                  Height="28" Padding="11,0" Margin="0,0,14,0" FontSize="12.5"/>
+          <TextBlock x:Name="lblSort" Text="排序" FontSize="12" Foreground="{DynamicResource TextFaint}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+          <ComboBox x:Name="cmbSort" Style="{StaticResource FlatCombo}" Width="138">
+            <ComboBoxItem Content="按大小 ↓"/>
+            <ComboBoxItem Content="按时长 ↓"/>
+            <ComboBoxItem Content="按修改时间 ↓"/>
+            <ComboBoxItem Content="按文件名 A→Z"/>
+            <ComboBoxItem Content="按播放历史 ↓"/>
+            <ComboBoxItem Content="按评分 ↓"/>
+            <ComboBoxItem Content="手动排序（拖动）"/>
+          </ComboBox>
+          <Button x:Name="btnDetail" Style="{StaticResource GhostButton}" Content="▥ 详情"
+                  Height="28" Padding="11,0" Margin="12,0,0,0" FontSize="12.5"
+                  ToolTip="展开/收起右侧详情栏"/>
+          <Button x:Name="btnTheme" Style="{StaticResource GhostButton}" Content="☾ 深色"
+                  Height="28" Padding="11,0" Margin="12,0,0,0" FontSize="12.5" Visibility="Collapsed"/>
+          <Button x:Name="btnDedupe" Style="{StaticResource DangerButton}" Content="🧹 清理重复"
+                  Height="28" Padding="12,0" Margin="12,0,0,0" FontSize="12.5" Visibility="Collapsed"
+                  ToolTip="每组重复保留修改时间最新的一份，其余移到回收站"/>
+        </StackPanel>
+        </Grid>
+        <WrapPanel x:Name="chipBar" Orientation="Horizontal" Margin="0,9,0,0"/>
+      </StackPanel>
+
+      <Border x:Name="lockGate" Grid.Row="1" Margin="20,4,18,14" Background="{DynamicResource GlassCard}"
+        BorderBrush="{DynamicResource LineSoft}" BorderThickness="1" CornerRadius="24"
+        Visibility="Collapsed" Panel.ZIndex="50" Effect="{StaticResource SoftShadow}">
+  <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+    <TextBlock Text="🔒" FontSize="48" HorizontalAlignment="Center" Foreground="{DynamicResource TextDim}"/>
+    <TextBlock x:Name="lblGateTitle" Text="隐私列表" FontSize="21" FontWeight="SemiBold"
+               HorizontalAlignment="Center" Margin="0,14,0,8" Foreground="{DynamicResource Text}"/>
+    <TextBlock x:Name="lblGateSub" Text="内容默认隐身。确认环境安全后再进入。" FontSize="14"
+               HorizontalAlignment="Center" Margin="0,0,0,26" Foreground="{DynamicResource TextFaint}"/>
+    <Button x:Name="btnGate" Content="进入这个列表" Height="50" MinWidth="220" Padding="36,0" FontSize="17.5"
+            Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center"/>
+    <TextBlock Text="点开之后才显示条目，关掉窗口即恢复隐身" FontSize="12"
+               HorizontalAlignment="Center" Margin="0,16,0,0" Foreground="{DynamicResource TextFaint}"/>
+  </StackPanel>
+</Border>
+      <Border x:Name="gridHost" Grid.Row="1" Margin="20,4,18,14" Background="{DynamicResource GlassCard}"
+              BorderBrush="{DynamicResource LineSoft}" BorderThickness="1" CornerRadius="24" ClipToBounds="True"
+              Effect="{StaticResource SoftShadow}">
+        <DataGrid x:Name="grid" Style="{StaticResource Grid}">
+          <DataGrid.Columns>
+            <DataGridTemplateColumn Width="36" CanUserResize="False">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <TextBlock Text="★" FontSize="13.5" HorizontalAlignment="Center" VerticalAlignment="Center"
+                             Cursor="Hand">
+                    <TextBlock.Style>
+                      <Style TargetType="TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource StarOff}"/>
+                        <Style.Triggers>
+                          <DataTrigger Binding="{Binding Fav}" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource Gold}"/>
+                          </DataTrigger>
+                        </Style.Triggers>
+                      </Style>
+                    </TextBlock.Style>
+                  </TextBlock>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+
+            <DataGridTemplateColumn Header="名称" Width="264" MinWidth="180">
+              <DataGridTemplateColumn.CellTemplate>
+                <DataTemplate>
+                  <Grid ToolTip="{Binding Name}">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto"/>
+                      <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="{Binding ThumbW}" Height="27" CornerRadius="7" Background="{DynamicResource InputBg}"
+                            BorderBrush="{DynamicResource LineSoft}" BorderThickness="1"
+                            ClipToBounds="True" VerticalAlignment="Center" Margin="{Binding ThumbPad}">
+                      <Grid>
+                        <TextBlock Text="▶" FontSize="8" Opacity="0.28" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" Foreground="{DynamicResource TextFaint}"/>
+                        <Image Source="{Binding Thumb}" Stretch="UniformToFill"/>
+                      </Grid>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" FontWeight="Medium" Foreground="{DynamicResource Text}"/>
+                  </Grid>
+                </DataTemplate>
+              </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+
+            <DataGridTextColumn Header="时长" Binding="{Binding Dur}" Width="70" CanUserResize="False">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Foreground" Value="{DynamicResource TextDim}"/>
+                  <Setter Property="FontSize" Value="12"/>
+                  <Setter Property="VerticalAlignment" Value="Center"/>
+                </Style>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+
+            <DataGridTextColumn Header="大小" Binding="{Binding MB, StringFormat=N1}" Width="76" CanUserResize="False">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Foreground" Value="{DynamicResource TextDim}"/>
+                  <Setter Property="FontSize" Value="12"/>
+                  <Setter Property="TextAlignment" Value="Right"/>
+                  <Setter Property="VerticalAlignment" Value="Center"/>
+                </Style>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+
+            <DataGridTextColumn Header="修改" Binding="{Binding Modified, StringFormat=yyyy-MM-dd}" Width="92" CanUserResize="False">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Foreground" Value="{DynamicResource TextFaint}"/>
+                  <Setter Property="FontSize" Value="11.5"/>
+                  <Setter Property="VerticalAlignment" Value="Center"/>
+                </Style>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+
+            <DataGridTextColumn x:Name="colPlayed" Header="最近播放" Visibility="Collapsed"
+                                Binding="{Binding Played, StringFormat=MM-dd HH:mm}" Width="96" CanUserResize="False">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Foreground" Value="{DynamicResource TextDim}"/>
+                  <Setter Property="FontSize" Value="11.5"/>
+                  <Setter Property="VerticalAlignment" Value="Center"/>
+                </Style>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+
+            <DataGridTextColumn Header="路径" Binding="{Binding Path=Path}" Width="*" MinWidth="200">
+              <DataGridTextColumn.ElementStyle>
+                <Style TargetType="TextBlock">
+                  <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                  <Setter Property="Foreground" Value="{DynamicResource TextDim}"/>
+                  <Setter Property="FontSize" Value="11.5"/>
+                  <Setter Property="VerticalAlignment" Value="Center"/>
+                  <Setter Property="ToolTip" Value="{Binding Path=Path}"/>
+                </Style>
+              </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+
+      <Border x:Name="iconHost" Grid.Row="1" Margin="20,4,18,14" Visibility="Collapsed"
+              Background="{DynamicResource GlassCard}" BorderBrush="{DynamicResource LineSoft}"
+              BorderThickness="1" CornerRadius="24" ClipToBounds="True" Padding="10"
+              Effect="{StaticResource SoftShadow}">
+        <ListBox x:Name="icons" Background="Transparent" BorderThickness="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 ItemContainerStyle="{StaticResource TileItem}">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel/>
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Width="162" Margin="7,7,7,9">
+                <Border Height="91" CornerRadius="12" Background="{DynamicResource InputBg}"
+                        BorderBrush="{DynamicResource LineSoft}" BorderThickness="1" ClipToBounds="True">
+                  <Grid>
+                    <TextBlock Text="▶" FontSize="21" Opacity="0.4" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Foreground="{DynamicResource TextFaint}"/>
+                    <Image Source="{Binding Thumb}" Stretch="UniformToFill"/>
+                  </Grid>
+                </Border>
+                <TextBlock Text="{Binding Name}" FontSize="12.5" Margin="1,7,1,0"
+                           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Text}"/>
+                <TextBlock FontSize="11.5" Foreground="{DynamicResource TextFaint}" Margin="1,3,1,0">
+                  <Run Text="{Binding Dur, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding MB, Mode=OneWay, StringFormat=N1}"/><Run Text=" MB"/>
+                </TextBlock>
+                <TextBlock FontSize="11.5" Foreground="{DynamicResource Gold}" Margin="1,2,1,0"
+                           Text="{Binding PlayedShort}">
+                  <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                      <Style.Triggers>
+                        <DataTrigger Binding="{Binding PlayedShort}" Value="">
+                          <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                      </Style.Triggers>
+                    </Style>
+                  </TextBlock.Style>
+                </TextBlock>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+
+      <Border x:Name="previewHost" Grid.Row="1" Margin="20,0,18,0" Visibility="Collapsed"
+              Background="#0A0A0B" BorderBrush="{DynamicResource Line}" BorderThickness="1"
+              CornerRadius="10" ClipToBounds="True">
+        <Grid>
+          <MediaElement x:Name="pvPlayer" Stretch="Uniform" LoadedBehavior="Manual" UnloadedBehavior="Manual" ScrubbingEnabled="True"/>
+          <Border x:Name="pvMpvBox" Background="#0A0A0B" Visibility="Collapsed" Margin="0,40,0,58"/>
+          <Border x:Name="pvTopBar" VerticalAlignment="Top" Background="#B3000000" Padding="12,8">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock x:Name="pvTitle" Grid.Column="0" Foreground="#FFFFFF" FontSize="12.5" VerticalAlignment="Center"
+                         TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+              <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="btnPvHq" Content="⚡ 高清" Height="24" Padding="10,0" FontSize="12"
+                        Foreground="#FFFFFF" Background="#26FFFFFF" BorderThickness="0" Cursor="Hand" Margin="8,0,0,0"
+                        ToolTip="画质增强（ewa_lanczos 超分 + 锐化 + 去色带）"/>
+                <Button x:Name="btnPvClose" Content="✕ 关闭" Height="24" Padding="10,0" FontSize="12"
+                        Foreground="#FFFFFF" Background="#26FFFFFF" BorderThickness="0" Cursor="Hand" Margin="8,0,0,0"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <Border x:Name="pvCtrlBar" VerticalAlignment="Bottom" Background="#B3000000" Padding="12,9">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <Button x:Name="btnPvPlay" Grid.Column="0" Content="▶" Height="26" Width="36" FontSize="13.5"
+                      Foreground="#FFFFFF" Background="#26FFFFFF" BorderThickness="0" Cursor="Hand"/>
+              <Slider x:Name="pvSeek" Grid.Column="1" Margin="12,0" VerticalAlignment="Center" IsMoveToPointEnabled="True"/>
+              <TextBlock x:Name="pvTime" Grid.Column="2" Foreground="#FFFFFF" FontSize="12" VerticalAlignment="Center" Text="00:00 / 00:00"/>
+              <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                <Button x:Name="btnPvMute" Content="🔊" Height="26" Width="30" FontSize="13.5"
+                        Foreground="#FFFFFF" Background="Transparent" BorderThickness="0" Cursor="Hand"
+                        ToolTip="静音（M）"/>
+                <TextBlock x:Name="pvVolLabel" Text="100%" Width="36" TextAlignment="Center" Cursor="Hand"
+                           Foreground="#FFFFFF" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,8,0"
+                           ToolTip="音量（上下键 / 滚轮）"/>
+                <Button x:Name="btnPvSpeed" Content="1.0×" Height="26" MinWidth="46" Padding="8,0" FontSize="12"
+                        Foreground="#FFFFFF" Background="#26FFFFFF" BorderThickness="0" Cursor="Hand"
+                        ToolTip="倍速（[ ] 调节）"/>
+                <Button x:Name="btnPvFull" Content="⛶" Height="26" Width="30" FontSize="14.5" Margin="8,0,0,0"
+                        Foreground="#FFFFFF" Background="#26FFFFFF" BorderThickness="0" Cursor="Hand"
+                        ToolTip="全屏（F）"/>
+              </StackPanel>
+            </Grid>
+          </Border>
+
+          <Popup x:Name="popPvVol" Placement="Top" StaysOpen="True" AllowsTransparency="True" PopupAnimation="Fade">
+            <Border Background="#E80D0E11" BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="10" Padding="10,10">
+              <StackPanel>
+                <TextBlock x:Name="pvVolText" Text="100%" Foreground="#FFFFFF" FontSize="12.5" HorizontalAlignment="Center" Margin="0,0,0,7"/>
+                <Slider x:Name="pvVol" Orientation="Vertical" Height="112" Width="22" Minimum="0" Maximum="100" Value="100"/>
+              </StackPanel>
+            </Border>
+          </Popup>
+
+          <Popup x:Name="popPvSpeed" Placement="Top" StaysOpen="True" AllowsTransparency="True" PopupAnimation="Fade">
+            <Border Background="#E80D0E11" BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="10" Padding="5">
+              <StackPanel x:Name="pvSpeedPanel"/>
+            </Border>
+          </Popup>
+
+          <Popup x:Name="popPvOsd" Placement="Relative" AllowsTransparency="True" IsHitTestVisible="False" PopupAnimation="Fade">
+            <Border Background="#C2000000" CornerRadius="8" Padding="20,11">
+              <TextBlock x:Name="pvOsdText" Foreground="#FFFFFF" FontSize="18" FontWeight="SemiBold"/>
+            </Border>
+          </Popup>
+        </Grid>
+      </Border>
+
+      <Border x:Name="statusBar" Grid.Row="2" BorderBrush="{DynamicResource LineSoft}" BorderThickness="0,1,0,0">
+        <Grid Margin="22,0,20,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <TextBlock x:Name="lblStats" Grid.Column="0" Text="媒体库为空" FontSize="12" Foreground="{DynamicResource TextFaint}"
+                     VerticalAlignment="Center" Margin="0,1,0,0"/>
+          <TextBlock x:Name="lblSel" Grid.Column="1" Text="" FontSize="12" FontWeight="SemiBold"
+                     Foreground="{DynamicResource TextDim}" VerticalAlignment="Center" Margin="16,1,0,0"/>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Border x:Name="detailPane" Grid.Column="2" Background="{DynamicResource GlassSide}"
+            BorderBrush="{DynamicResource LineSoft}" BorderThickness="1,0,0,0">
+      <DockPanel Margin="18,24,18,18">
+        <TextBlock DockPanel.Dock="Top" Text="详情" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource TextFaint}" Margin="0,0,0,18"/>
+
+        <ScrollViewer DockPanel.Dock="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="detailPanel" Visibility="Collapsed">
+          <Border Background="{DynamicResource Card}" CornerRadius="6" Height="112" Margin="0,0,0,16"
+                  BorderBrush="{DynamicResource Line}" BorderThickness="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+              <TextBlock x:Name="dExt" Text="VIDEO" FontSize="15.5" FontWeight="SemiBold"
+                         Foreground="{DynamicResource Gold}" HorizontalAlignment="Center"/>
+              <TextBlock x:Name="dDurBig" Text="--:--" FontSize="26" Foreground="{DynamicResource Text}"
+                         HorizontalAlignment="Center" Margin="0,6,0,0"/>
+            </StackPanel>
+          </Border>
+
+          <TextBlock x:Name="dName" FontSize="14.5" Foreground="{DynamicResource Text}" TextWrapping="Wrap" LineHeight="20"/>
+          <TextBlock x:Name="dPath" FontSize="12" Foreground="{DynamicResource TextDim}" TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="17"/>
+
+          <Border Height="1" Background="{DynamicResource LineSoft}" Margin="0,16,0,14"/>
+
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="58"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="26"/>
+              <RowDefinition Height="26"/>
+              <RowDefinition Height="26"/>
+              <RowDefinition Height="26"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="时长" FontSize="12" Foreground="{DynamicResource TextFaint}"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="dDur" FontSize="12.5" Foreground="{DynamicResource Text}"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="大小" FontSize="12" Foreground="{DynamicResource TextFaint}"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="dSize" FontSize="12.5" Foreground="{DynamicResource Text}"/>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="修改" FontSize="12" Foreground="{DynamicResource TextFaint}"/>
+            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="dTime" FontSize="12.5" Foreground="{DynamicResource Text}"/>
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="播放" FontSize="12" Foreground="{DynamicResource TextFaint}"/>
+            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="dPlayed" FontSize="12.5" Foreground="{DynamicResource Text}"/>
+          </Grid>
+
+          <Border Height="1" Background="{DynamicResource LineSoft}" Margin="0,14,0,16"/>
+
+          <Button x:Name="btnPlay" Style="{StaticResource PrimaryButton}" Content="播放" Height="34" Margin="0,0,0,8"/>
+          <Button x:Name="btnPreview" Style="{StaticResource GhostButton}" Content="内嵌预览" Height="32" Margin="0,0,0,8"/>
+          <Button x:Name="btnReveal" Style="{StaticResource GhostButton}" Content="在文件夹中显示" Height="32" Margin="0,0,0,8"/>
+          <Button x:Name="btnCopy" Style="{StaticResource GhostButton}" Content="复制完整路径" Height="32" Margin="0,0,0,8"/>
+          <Button x:Name="btnFav" Style="{StaticResource GhostButton}" Content="加入收藏" Height="32" Margin="0,0,0,8"/>
+          <Grid Margin="0,14,0,0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Text="评分" FontSize="11.5" Foreground="{DynamicResource TextFaint}" Margin="0,0,0,6"/>
+            <ComboBox x:Name="cmbRate" Grid.Row="1" Style="{StaticResource FlatCombo}" Height="28" HorizontalAlignment="Stretch" Margin="0,0,0,10">
+              <ComboBoxItem Content="未评分"/>
+              <ComboBoxItem Content="★"/>
+              <ComboBoxItem Content="★★"/>
+              <ComboBoxItem Content="★★★"/>
+              <ComboBoxItem Content="★★★★"/>
+              <ComboBoxItem Content="★★★★★"/>
+            </ComboBox>
+            <TextBlock Grid.Row="2" Text="标签（逗号分隔）" FontSize="11.5" Foreground="{DynamicResource TextFaint}" Margin="0,0,0,6"/>
+            <TextBox x:Name="txtTags" Grid.Row="3" Style="{StaticResource FlatText}" Height="28" FontSize="12.5"
+                     VerticalContentAlignment="Center" Padding="8,0" Margin="0,0,0,10"/>
+            <TextBlock Grid.Row="4" Text="备注" FontSize="11.5" Foreground="{DynamicResource TextFaint}" Margin="0,0,0,6"/>
+            <TextBox x:Name="txtNote" Grid.Row="5" Style="{StaticResource FlatText}" Height="56" FontSize="12.5"
+                     TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Padding="8,5" Margin="0,0,0,12"/>
+          </Grid>
+          <Button x:Name="btnDelete" Style="{StaticResource DangerButton}" Content="移到回收站" Height="32"/>
+          </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel x:Name="emptyPanel" DockPanel.Dock="Top">
+          <TextBlock Text="未选择条目" FontSize="13.5" Foreground="{DynamicResource TextFaint}" Margin="0,30,0,0" HorizontalAlignment="Center"/>
+          <TextBlock Text="在左侧选一条视频，这里显示它的全部信息"
+                     FontSize="11.5" Foreground="{DynamicResource TextFaint}" Margin="0,8,0,0"
+                     TextWrapping="Wrap" TextAlignment="Center" LineHeight="17" Opacity="0.75"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    </Grid>
+
+    <Grid x:Name="setMask" Grid.Row="0" Grid.RowSpan="2" Background="#59000000" Visibility="Collapsed">
+      <Border x:Name="setPanel" Width="470" HorizontalAlignment="Right"
+              Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+
+          <Grid Grid.Row="0" Margin="26,0,18,0">
+            <TextBlock Text="设置" FontSize="18" FontWeight="Medium" VerticalAlignment="Center"
+                       Foreground="{DynamicResource Text}"/>
+            <Border x:Name="btnSetClose" Style="{StaticResource WinBtnBorder}" Width="30" Height="30"
+                    HorizontalAlignment="Right" VerticalAlignment="Center" ToolTip="关闭">
+              <TextBlock Text="✕" FontSize="12" Foreground="{DynamicResource TextSoft}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+          </Grid>
+
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="26,0,18,0">
+            <StackPanel Margin="0,0,6,26">
+
+              <TextBlock Text="常规" Style="{StaticResource SetGroupTitle}" Margin="0,0,0,12"/>
+              <CheckBox x:Name="chkSetTray" Style="{StaticResource SwitchCheck}" Content="关闭窗口时缩到托盘"
+                        Margin="0,0,0,10"/>
+              <TextBlock Text="勾上后点右上角关闭只是把窗口藏起来，程序继续在右下角托盘常驻，下载任务和网页登录都不断。双击托盘图标回到窗口，右键可以彻底退出。" Style="{StaticResource SetHint}"/>
+
+              <CheckBox x:Name="chkSetImmersive" Style="{StaticResource SwitchCheck}" Content="网页分区自动收起分区栏和工具条"
+                        Margin="0,0,0,10"/>
+              <TextBlock Text="在哔哩哔哩、抖音、浏览器里看片时，左栏和顶部工具条自动收起，鼠标移到窗口左边缘或顶部才滑出来，移开 1 秒再收起。关掉就保持常显。" Style="{StaticResource SetHint}"/>
+
+              <TextBlock Text="外观" Style="{StaticResource SetGroupTitle}" Margin="0,0,0,12"/>
+              <Grid Style="{StaticResource SetRow}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="86"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="主题" Style="{StaticResource SetLabel}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <Border x:Name="pillLight" Style="{StaticResource SegPill}">
+                    <TextBlock x:Name="pillLightT" Text="浅色" FontSize="13.5" HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                  </Border>
+                  <Border x:Name="pillDark" Style="{StaticResource SegPill}">
+                    <TextBlock x:Name="pillDarkT" Text="深色" FontSize="13.5" HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                  </Border>
+                </StackPanel>
+              </Grid>
+
+              <Grid Style="{StaticResource SetRow}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="86"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="列表密度" Style="{StaticResource SetLabel}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <Border x:Name="pillRowComfort" Style="{StaticResource SegPill}">
+                    <TextBlock x:Name="pillRowComfortT" Text="舒适" FontSize="13.5" HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                  </Border>
+                  <Border x:Name="pillRowDense" Style="{StaticResource SegPill}">
+                    <TextBlock x:Name="pillRowDenseT" Text="紧凑" FontSize="13.5" HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                  </Border>
+                </StackPanel>
+              </Grid>
+
+              <CheckBox x:Name="chkSetThumb" Style="{StaticResource SwitchCheck}" Content="列表中显示缩略图"
+                        Margin="0,0,0,14"/>
+              <TextBlock Text="关掉后列表更清爽，滚动也更省资源。" Style="{StaticResource SetHint}"
+                         Margin="0,-8,0,4"/>
+
+              <TextBlock Text="扫描与入库" Style="{StaticResource SetGroupTitle}"/>
+              <Grid Style="{StaticResource SetRow}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="86"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="时长筛选" Style="{StaticResource SetLabel}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <CheckBox x:Name="chkSetDur" Style="{StaticResource SwitchCheck}" VerticalAlignment="Center"/>
+                  <TextBlock Text="≥" Margin="12,0,8,0" VerticalAlignment="Center" FontSize="13.5"
+                             Foreground="{DynamicResource TextDim}"/>
+                  <TextBox x:Name="txtSetMin" Style="{StaticResource FlatText}" Width="66" Height="30"
+                           Padding="9,0" VerticalContentAlignment="Center"/>
+                  <TextBlock Text="分钟" Margin="8,0,0,0" VerticalAlignment="Center" FontSize="13.5"
+                             Foreground="{DynamicResource TextDim}"/>
+                </StackPanel>
+              </Grid>
+
+              <Grid Style="{StaticResource SetRow}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="86"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="大小筛选" Style="{StaticResource SetLabel}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <CheckBox x:Name="chkSetMB" Style="{StaticResource SwitchCheck}" VerticalAlignment="Center"/>
+                  <TextBlock Text="≥" Margin="12,0,8,0" VerticalAlignment="Center" FontSize="13.5"
+                             Foreground="{DynamicResource TextDim}"/>
+                  <TextBox x:Name="txtSetMB" Style="{StaticResource FlatText}" Width="66" Height="30"
+                           Padding="9,0" VerticalContentAlignment="Center"/>
+                  <TextBlock Text="MB" Margin="8,0,0,0" VerticalAlignment="Center" FontSize="13.5"
+                             Foreground="{DynamicResource TextDim}"/>
+                </StackPanel>
+              </Grid>
+
+              <CheckBox x:Name="chkSetAuto" Style="{StaticResource SwitchCheck}" Content="自动追踪文件夹变化"
+                        Margin="0,0,0,14"/>
+              <TextBlock Text="两个条件勾选后满足任一即入库；改动条件后需要重新扫描才会生效。"
+                         Style="{StaticResource SetHint}" Margin="0,-8,0,4"/>
+
+              <TextBlock Text="播放" Style="{StaticResource SetGroupTitle}"/>
+              <CheckBox x:Name="chkSetHq" Style="{StaticResource SwitchCheck}" Content="高清增强（超分 + 锐化 + 去色带）"
+                        Margin="0,0,0,6"/>
+              <TextBlock Text="用 GPU 做 ewa_lanczos 超分，4K 屏上低码率片源提升明显。"
+                         Style="{StaticResource SetHint}"/>
+
+              <CheckBox x:Name="chkSetNext" Style="{StaticResource SwitchCheck}" Content="播完自动播下一条"
+                        Margin="0,16,0,6"/>
+              <TextBlock Text="按当前筛选和排序往下走，播到末尾就停。"
+                         Style="{StaticResource SetHint}"/>
+
+              <TextBlock Text="浏览器主页" Style="{StaticResource SetGroupTitle}"/>
+              <Grid Style="{StaticResource SetRow}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="86"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="打开时显示" Style="{StaticResource SetLabel}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <Border x:Name="pillHomeWetab" Style="{StaticResource SegPill}">
+                    <TextBlock x:Name="pillHomeWetabT" Text="WeTab" FontSize="13.5" HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                  </Border>
+                  <Border x:Name="pillHomeLocal" Style="{StaticResource SegPill}">
+                    <TextBlock x:Name="pillHomeLocalT" Text="影匣主页" FontSize="13.5" HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                  </Border>
+                </StackPanel>
+              </Grid>
+              <TextBlock Text="自定义地址（填了就用它，留空跟随上面的选择）" FontSize="12"
+                         Foreground="{DynamicResource TextMute}" Margin="0,6,0,5"/>
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" x:Name="txtSetHome" Style="{StaticResource FlatText}" Height="32"
+                         Padding="9,0" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+                <Button Grid.Column="1" x:Name="btnSetHomeGo" Style="{StaticResource GhostButton}" Content="打开"
+                        Height="32" Padding="16,0" FontSize="13.5"/>
+              </Grid>
+              <TextBlock Text="新标签页、点主页面按钮、地址栏空着回车，三处都按这里走。影匣主页是本地的，不联网；WeTab 是在线的，要登录和网络。" Style="{StaticResource SetHint}"/>
+
+              <TextBlock Text="网页下载" Style="{StaticResource SetGroupTitle}"/>
+              <TextBlock Text="保存位置" FontSize="12" Foreground="{DynamicResource TextMute}" Margin="0,0,0,5"/>
+              <TextBlock x:Name="lblDlDir" Text="下载" FontSize="12" Foreground="{DynamicResource Text}"
+                         TextWrapping="Wrap" Margin="0,0,0,8"/>
+              <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" x:Name="btnSetDlDir" Style="{StaticResource GhostButton}" Content="选择位置…"
+                        Height="32" Padding="10,0" Margin="0,0,5,0" FontSize="13.5"/>
+                <Button Grid.Column="1" x:Name="btnSetOpenDl" Style="{StaticResource GhostButton}" Content="打开下载目录"
+                        Height="32" Padding="10,0" Margin="5,0,0,0" FontSize="13.5"/>
+              </Grid>
+              <TextBlock Text="浏览器里抓到的 m3u8 / mp4，在右下角面板点 ⤓ 就存到这里。"
+                         Style="{StaticResource SetHint}"/>
+
+              <TextBlock Text="数据" Style="{StaticResource SetGroupTitle}"/>
+              <Button x:Name="btnSetExport" Style="{StaticResource GhostButton}" Content="导出全部条目为 CSV"
+                      Height="34" HorizontalContentAlignment="Left" Padding="14,0" Margin="0,0,0,8" FontSize="13.5"/>
+              <Button x:Name="btnSetM3u" Style="{StaticResource GhostButton}" Content="导出当前列表为 m3u 播放列表"
+                      Height="34" HorizontalContentAlignment="Left" Padding="14,0" Margin="0,0,0,8" FontSize="13.5"/>
+              <Button x:Name="btnSetOpenDir" Style="{StaticResource GhostButton}" Content="打开数据目录（索引 / 缩略图 / 引擎）"
+                      Height="34" HorizontalContentAlignment="Left" Padding="14,0" Margin="0,0,0,8" FontSize="13.5"/>
+              <Button x:Name="btnSetCleanThumb" Style="{StaticResource GhostButton}" Content="清理缩略图缓存"
+                      Height="34" HorizontalContentAlignment="Left" Padding="14,0" FontSize="13.5"/>
+              <Button x:Name="btnSetLan" Style="{StaticResource GhostButton}" Content="手机上看（同一 WiFi）"
+                      Height="34" HorizontalContentAlignment="Left" Padding="14,0" Margin="0,8,0,0" FontSize="13.5"/>
+              <TextBox x:Name="txtLanUrl" Visibility="Collapsed" IsReadOnly="True" FontSize="13.5"
+                       Height="30" Margin="0,6,0,0" Padding="8,0" VerticalContentAlignment="Center"
+                       Background="#141A24" Foreground="#BFD0E8" BorderBrush="#2A3444" BorderThickness="1"/>
+
+              <TextBlock x:Name="lblAbout" Text="影匣 1.25 版" Style="{StaticResource SetHint}"
+                         Margin="0,26,0,0"/>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
+    

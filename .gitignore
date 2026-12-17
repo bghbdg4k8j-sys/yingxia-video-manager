@@ -1,0 +1,25 @@
+# 个人数据
+*.tsv
+*.ini
+*.log
+thumbs/
+shots/
+下载/
+home/
+webdata/
+
+# 编译产物与二进制资源
+*.exe
+*.dll
+*.otf
+*.jpg
+*.ico
+*.dat
+dist/
+payload.zip
+uninst.exe
+
+# 临时备份
+*.bak
+*.bak1
+*.bak2
