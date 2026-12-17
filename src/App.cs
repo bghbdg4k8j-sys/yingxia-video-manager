@@ -278,6 +278,7 @@ internal static class Loc
 		Add("打开下载页", "Open download page");
 		Add("影匣 1.25 版", "YingXia v1.26");
 		Add("影匣", "YingXia");
+		Add("应用", "Apply");
 	}
 
 	private static void Add(string zh, string en) { En[zh] = en; }
@@ -1051,6 +1052,7 @@ internal class MainWindow
 	private TextBlock pillLangZhT;
 	private TextBlock pillLangEnT;
 	private System.Windows.Controls.Button btnCheckUpdate;
+	private System.Windows.Controls.Button btnApplyLang;
 
 	private System.Windows.Controls.CheckBox chkSetThumb;
 	private System.Windows.Controls.CheckBox chkSetTray;
@@ -1543,9 +1545,17 @@ internal class MainWindow
 	private const string RepoApi = "https://api.github.com/repos/bghbdg4k8j-sys/yingxia-video-manager/releases/latest";
 	private const string RepoPage = "https://github.com/bghbdg4k8j-sys/yingxia-video-manager/releases";
 
-	private void PromptLangRestart()
+	private void RestartApp()
 	{
-		System.Windows.MessageBox.Show(Loc.T("语言已切换，重启程序后生效。"), Loc.T("影匣"));
+		try
+		{
+			ProcessStartInfo psi = new ProcessStartInfo();
+			psi.FileName = Process.GetCurrentProcess().MainModule.FileName;
+			psi.UseShellExecute = true;
+			Process.Start(psi);
+		}
+		catch { }
+		Environment.Exit(0);
 	}
 
 	private void CheckForUpdate()
@@ -2175,9 +2185,7 @@ internal class MainWindow
 			if (Loc.Lang != "zh")
 			{
 				Loc.Lang = "zh";
-				SaveSettings();
 				SyncSetPills();
-				PromptLangRestart();
 			}
 		};
 		pillLangEn.MouseLeftButtonDown += delegate
@@ -2185,11 +2193,17 @@ internal class MainWindow
 			if (Loc.Lang != "en")
 			{
 				Loc.Lang = "en";
-				SaveSettings();
 				SyncSetPills();
-				PromptLangRestart();
 			}
 		};
+		if (btnApplyLang != null)
+		{
+			btnApplyLang.Click += delegate
+			{
+				SaveSettings();
+				RestartApp();
+			};
+		}
 		if (btnCheckUpdate != null)
 		{
 			btnCheckUpdate.Click += delegate { CheckForUpdate(); };
@@ -3157,6 +3171,7 @@ internal class MainWindow
 		pillLangZhT = (TextBlock)Window.FindName("pillLangZhT");
 		pillLangEnT = (TextBlock)Window.FindName("pillLangEnT");
 		btnCheckUpdate = (System.Windows.Controls.Button)Window.FindName("btnCheckUpdate");
+		btnApplyLang = (System.Windows.Controls.Button)Window.FindName("btnApplyLang");
 		lblCond = (TextBlock)Window.FindName("lblCond");
 		chkSetThumb = (System.Windows.Controls.CheckBox)Window.FindName("chkSetThumb");
 		chkSetDur = (System.Windows.Controls.CheckBox)Window.FindName("chkSetDur");
