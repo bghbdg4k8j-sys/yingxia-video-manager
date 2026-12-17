@@ -288,17 +288,22 @@ internal static class Loc
 		return En.TryGetValue(zh, out var en) ? en : zh;
 	}
 
-	public static string ApplyXaml(string xaml)
-	{
-		if (Lang != "en" || string.IsNullOrEmpty(xaml)) { return xaml; }
-		var keys = new List<string>(En.Keys);
-		keys.Sort((a, b) => b.Length.CompareTo(a.Length));
-		foreach (string k in keys)
+		public static string ApplyXaml(string xaml)
 		{
-			xaml = xaml.Replace(k, En[k]);
+			if (Lang != "en" || string.IsNullOrEmpty(xaml)) { return xaml; }
+			var keys = new List<string>(En.Keys);
+			keys.Sort((a, b) => b.Length.CompareTo(a.Length));
+			foreach (string k in keys)
+			{
+				string v = En[k]
+					.Replace("&", "&amp;")
+					.Replace("<", "&lt;")
+					.Replace(">", "&gt;")
+					.Replace("\"", "&quot;");
+				xaml = xaml.Replace(k, v);
+			}
+			return xaml;
 		}
-		return xaml;
-	}
 }
 
 internal static class Native
