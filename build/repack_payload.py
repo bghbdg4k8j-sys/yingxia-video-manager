@@ -5,10 +5,8 @@ import os
 import shutil
 import zipfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-DIST = os.path.join(ROOT, "build", "dist")
-SETUP = HERE
+DIST = r"D:\工具\视频库\_build\dist"
+SETUP = r"D:\工具\视频库\_build\setup"
 PAYLOAD = os.path.join(SETUP, "payload.zip")
 
 # 1) 清掉运行残留
@@ -32,7 +30,7 @@ for n in ("mpv.exe", "yt-dlp.exe", "ffmpeg.exe", "WebView2Loader.dll", "aria2c.e
     items.append((os.path.join(engine, n), "_engine/" + n))
 
 # 随版本附带的功能使用说明书
-manual = os.path.join(ROOT, "docs", "使用说明书.md")
+manual = r"D:\工具\视频库\_build\使用说明书.md"
 items.append((manual, "使用说明书.md"))
 
 for src, arc in items:

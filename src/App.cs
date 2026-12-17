@@ -113,6 +113,194 @@ internal static class Program
 		application2.Run(mainWindow.Window);
 	}
 }
+
+internal static class Loc
+{
+	public static string Lang = "zh";
+
+	private static readonly Dictionary<string, string> En = new Dictionary<string, string>(StringComparer.Ordinal);
+
+	static Loc()
+	{
+		Add("所有视频 · 一个窗口", "All videos in one window");
+		Add("最小化", "Minimize");
+		Add("最大化", "Maximize");
+		Add("关闭", "Close");
+		Add("设置", "Settings");
+		Add("搜索文件名 / 拼音", "Search filename / pinyin");
+		Add("哔哩哔哩", "Bilibili");
+		Add("抖音", "Douyin");
+		Add("浏览器", "Browser");
+		Add("粘贴视频直链或网页链接，交给内置播放器", "Paste a direct video link or webpage URL; built-in player handles it");
+		Add("打开链接", "Open link");
+		Add("本地", "Local");
+		Add("折叠/展开本地分类", "Collapse / expand local groups");
+		Add("下载", "Downloads");
+		Add("重复文件", "Duplicates");
+		Add("收藏", "Favorites");
+		Add("长视频", "Long videos");
+		Add("大文件", "Large files");
+		Add("最近播放", "Recently played");
+		Add("今天改动过", "Changed today");
+		Add("高分", "Top rated");
+		Add("我的列表", "My lists");
+		Add("新建一个列表", "Create a new list");
+		Add("右键任意视频 →「移动到列表」", "Right-click any video → Move to list");
+		Add("全部视频", "All videos");
+		Add("标签", "Tags");
+		Add("还没给视频打标签", "No tags yet");
+		Add("扫描范围", "Scan folders");
+		Add("自定义文件夹", "Custom folder");
+		Add("选择文件夹", "Choose folder");
+		Add("手动添加", "Add manually");
+		Add("选择视频加入列表", "Pick a video to add");
+		Add("入库条件", "Import rule");
+		Add("≥ 1 分钟　或　≥ 40 MB", "≥ 1 min or ≥ 40 MB");
+		Add("扫描条件", "Scan conditions");
+		Add("时长 ≥", "Duration ≥");
+		Add("分钟", "min");
+		Add("大小 ≥", "Size ≥");
+		Add("勾选的条件满足任一即入库", "Import if any checked condition matches");
+		Add("自动追踪文件夹变化", "Watch folder changes automatically");
+		Add("建立 / 刷新媒体库", "Build / Refresh library");
+		Add("待扫描", "Waiting to scan");
+		Add("粘贴视频链接", "Paste video link");
+		Add("支持 B站 / 抖音网页链接（自动解析），以及 .m3u8 / .mp4 直链", "Supports Bilibili / Douyin links (auto-parsed) and .m3u8 / .mp4 direct links");
+		Add("播放", "Play");
+		Add("输入网址后回车", "Press Enter after entering URL");
+		Add("前往", "Go");
+		Add("收藏当前页", "Bookmark current page");
+		Add("历史记录 / 收藏夹", "History / Bookmarks");
+		Add("下载任务：进度 / 速度 / 暂停 / 取消", "Downloads: progress / speed / pause / cancel");
+		Add("⤓ 下载本页视频", "⤓ Download this video");
+		Add("把当前页面的视频下载到「下载」文件夹（B站 / 抖音）", "Download the current video to Downloads folder (Bilibili / Douyin)");
+		Add("后退", "Back");
+		Add("回到首页", "Home");
+		Add("刷新", "Refresh");
+		Add("新建标签", "New tab");
+		Add("浏览历史", "History");
+		Add("收藏夹", "Bookmarks");
+		Add("清空", "Clear");
+		Add("✕ 关闭", "✕ Close");
+		Add("本地媒体库", "Local library");
+		Add("⤓ 导出 CSV", "⤓ Export CSV");
+		Add("▦ 图标视图", "▦ Icon view");
+		Add("排序", "Sort");
+		Add("按大小 ↓", "By size ↓");
+		Add("按时长 ↓", "By duration ↓");
+		Add("按修改时间 ↓", "By modified ↓");
+		Add("按文件名 A→Z", "By name A→Z");
+		Add("按播放历史 ↓", "By play history ↓");
+		Add("按评分 ↓", "By rating ↓");
+		Add("手动排序（拖动）", "Manual sort (drag)");
+		Add("▥ 详情", "▥ Details");
+		Add("展开/收起右侧详情栏", "Expand / collapse details panel");
+		Add("☾ 深色", "☾ Dark");
+		Add("🧹 清理重复", "🧹 Clean duplicates");
+		Add("每组重复保留修改时间最新的一份，其余移到回收站", "Keep the newest copy of each duplicate; move the rest to Recycle Bin");
+		Add("隐私列表", "Private list");
+		Add("内容默认隐身。确认环境安全后再进入。", "Content hidden by default. Enter only when it's safe.");
+		Add("进入这个列表", "Enter this list");
+		Add("点开之后才显示条目，关掉窗口即恢复隐身", "Items appear only after entering; hiding resumes when closed.");
+		Add("名称", "Name");
+		Add("时长", "Duration");
+		Add("大小", "Size");
+		Add("修改", "Modified");
+		Add("最近播放", "Last played");
+		Add("路径", "Path");
+		Add("⚡ 高清", "⚡ HD");
+		Add("画质增强（ewa_lanczos 超分 + 锐化 + 去色带）", "Quality boost (ewa_lanczos upscale + sharpen + deband)");
+		Add("静音（M）", "Mute (M)");
+		Add("音量（上下键 / 滚轮）", "Volume (arrows / wheel)");
+		Add("倍速（[ ] 调节）", "Speed ([ ])");
+		Add("全屏（F）", "Fullscreen (F)");
+		Add("媒体库为空", "Library is empty");
+		Add("详情", "Details");
+		Add("内嵌预览", "Built-in preview");
+		Add("在文件夹中显示", "Show in folder");
+		Add("复制完整路径", "Copy full path");
+		Add("加入收藏", "Add to favorites");
+		Add("评分", "Rating");
+		Add("未评分", "Unrated");
+		Add("标签（逗号分隔）", "Tags (comma-separated)");
+		Add("备注", "Notes");
+		Add("移到回收站", "Move to Recycle Bin");
+		Add("未选择条目", "No item selected");
+		Add("在左侧选一条视频，这里显示它的全部信息", "Select a video on the left to see its details here");
+		Add("常规", "General");
+		Add("关闭窗口时缩到托盘", "Minimize to tray on close");
+		Add("勾上后点右上角关闭只是把窗口藏起来，程序继续在右下角托盘常驻，下载任务和网页登录都不断。双击托盘图标回到窗口，右键可以彻底退出。", "When enabled, closing hides the window; the app keeps running in the tray and downloads/web sessions continue. Double-click the tray icon to restore; right-click to exit.");
+		Add("网页分区自动收起分区栏和工具条", "Auto-hide sidebar and toolbar in web views");
+		Add("在哔哩哔哩、抖音、浏览器里看片时，左栏和顶部工具条自动收起，鼠标移到窗口左边缘或顶部才滑出来，移开 1 秒再收起。关掉就保持常显。", "In Bilibili/Douyin/Browser, the sidebar and toolbar hide automatically; move the pointer to the left edge or top to reveal, they hide again after 1s. Disable to keep them visible.");
+		Add("外观", "Appearance");
+		Add("主题", "Theme");
+		Add("浅色", "Light");
+		Add("深色", "Dark");
+		Add("列表密度", "List density");
+		Add("舒适", "Comfortable");
+		Add("紧凑", "Compact");
+		Add("列表中显示缩略图", "Show thumbnails in list");
+		Add("关掉后列表更清爽，滚动也更省资源。", "Disabling makes the list cleaner and saves resources while scrolling.");
+		Add("扫描与入库", "Scan & import");
+		Add("时长筛选", "Duration filter");
+		Add("大小筛选", "Size filter");
+		Add("自动追踪文件夹变化", "Watch folder changes automatically");
+		Add("两个条件勾选后满足任一即入库；改动条件后需要重新扫描才会生效。", "Import if any checked condition matches; rescan after changing conditions.");
+		Add("播放", "Playback");
+		Add("高清增强（超分 + 锐化 + 去色带）", "HD boost (upscale + sharpen + deband)");
+		Add("用 GPU 做 ewa_lanczos 超分，4K 屏上低码率片源提升明显。", "GPU ewa_lanczos upscale; helps low-bitrate sources on 4K screens.");
+		Add("播完自动播下一条", "Auto-play next after finish");
+		Add("按当前筛选和排序往下走，播到末尾就停。", "Continues by current filter/sort; stops at the end.");
+		Add("浏览器主页", "Browser home");
+		Add("打开时显示", "Open with");
+		Add("影匣主页", "YingXia home");
+		Add("自定义地址（填了就用它，留空跟随上面的选择）", "Custom URL (if set, overrides the selection above)");
+		Add("打开", "Open");
+		Add("新标签页、点主页面按钮、地址栏空着回车，三处都按这里走。影匣主页是本地的，不联网；WeTab 是在线的，要登录和网络。", "Applies to new tabs, home button, and empty address-bar Enter. YingXia home is local/offline; WeTab is online and needs login/network.");
+		Add("网页下载", "Web downloads");
+		Add("保存位置", "Save location");
+		Add("选择位置…", "Choose location…");
+		Add("打开下载目录", "Open downloads folder");
+		Add("浏览器里抓到的 m3u8 / mp4，在右下角面板点 ⤓ 就存到这里。", "m3u8 / mp4 grabbed in the browser are saved here when you tap ⤓ in the bottom-right panel.");
+		Add("数据", "Data");
+		Add("导出全部条目为 CSV", "Export all items to CSV");
+		Add("导出当前列表为 m3u 播放列表", "Export current list to m3u");
+		Add("打开数据目录（索引 / 缩略图 / 引擎）", "Open data folder (index / thumbnails / engine)");
+		Add("清理缩略图缓存", "Clear thumbnail cache");
+		Add("手机上看（同一 WiFi）", "Watch on phone (same WiFi)");
+		Add("语言", "Language");
+		Add("检查更新", "Check for updates");
+		Add("已是最新版本", "You're on the latest version");
+		Add("当前版本", "Current version");
+		Add("语言已切换，重启程序后生效。", "Language changed. Restart the app to apply.");
+		Add("发现新版本：", "New version: ");
+		Add("检查更新失败，请稍后再试。", "Failed to check for updates. Please try again later.");
+		Add("打开下载页", "Open download page");
+		Add("影匣 1.25 版", "YingXia v1.26");
+		Add("影匣", "YingXia");
+	}
+
+	private static void Add(string zh, string en) { En[zh] = en; }
+
+	public static string T(string zh)
+	{
+		if (Lang != "en" || string.IsNullOrEmpty(zh)) { return zh; }
+		return En.TryGetValue(zh, out var en) ? en : zh;
+	}
+
+	public static string ApplyXaml(string xaml)
+	{
+		if (Lang != "en" || string.IsNullOrEmpty(xaml)) { return xaml; }
+		var keys = new List<string>(En.Keys);
+		keys.Sort((a, b) => b.Length.CompareTo(a.Length));
+		foreach (string k in keys)
+		{
+			xaml = xaml.Replace(k, En[k]);
+		}
+		return xaml;
+	}
+}
+
 internal static class Native
 {
 	[DllImport("ntdll.dll")]
@@ -853,6 +1041,12 @@ internal class MainWindow
 
 	private TextBlock lblAbout;
 
+	private Border pillLangZh;
+	private Border pillLangEn;
+	private TextBlock pillLangZhT;
+	private TextBlock pillLangEnT;
+	private System.Windows.Controls.Button btnCheckUpdate;
+
 	private System.Windows.Controls.CheckBox chkSetThumb;
 	private System.Windows.Controls.CheckBox chkSetTray;
 	private System.Windows.Forms.NotifyIcon trayIcon;
@@ -979,6 +1173,27 @@ internal class MainWindow
 		}
 	}
 
+	private void ReadLangOnly()
+	{
+		try
+		{
+			string settingsPath = SettingsPath;
+			if (settingsPath == null || !File.Exists(settingsPath)) { return; }
+			foreach (string line in File.ReadAllLines(settingsPath, Encoding.UTF8))
+			{
+				string t = line.Trim();
+				int i = t.IndexOf('=');
+				if (i <= 0) { continue; }
+				if (t.Substring(0, i).Trim().Equals("lang", StringComparison.OrdinalIgnoreCase))
+				{
+					Loc.Lang = t.Substring(i + 1).Trim().Equals("en", StringComparison.OrdinalIgnoreCase) ? "en" : "zh";
+					return;
+				}
+			}
+		}
+		catch { }
+	}
+
 	private void LoadTheme()
 	{
 		string settingsPath = SettingsPath;
@@ -1073,6 +1288,9 @@ internal class MainWindow
 				case "home":
 					webHomeUrl = text4.Equals("local", StringComparison.OrdinalIgnoreCase) ? "" : text4;
 					break;
+				case "lang":
+					Loc.Lang = text4.Equals("en", StringComparison.OrdinalIgnoreCase) ? "en" : "zh";
+					break;
 				}
 			}
 			RefreshDlLabel();
@@ -1120,6 +1338,7 @@ internal class MainWindow
 			stringBuilder.AppendLine("thumb=" + (showThumb ? "1" : "0"));
 			stringBuilder.AppendLine("tray=" + (trayOn ? "1" : "0"));
 			stringBuilder.AppendLine("home=" + (string.IsNullOrEmpty(webHomeUrl) ? "local" : webHomeUrl));
+			stringBuilder.AppendLine("lang=" + Loc.Lang);
 		stringBuilder.AppendLine("immersive=" + (immersiveOn ? "1" : "0"));
 			stringBuilder.AppendLine("detail=" + (showDetail ? "1" : "0"));
 			if (!string.IsNullOrEmpty(dlDir))
@@ -1256,6 +1475,8 @@ internal class MainWindow
 		SetPill(pillRowDense, pillRowDenseT, rowDense);
 		SetPill(pillInner, pillInnerT, !flag);
 		SetPill(pillPot, pillPotT, flag);
+		SetPill(pillLangZh, pillLangZhT, Loc.Lang != "en");
+		SetPill(pillLangEn, pillLangEnT, Loc.Lang == "en");
 	}
 
 	public void OpenDouyinOnStart()
@@ -1297,7 +1518,7 @@ internal class MainWindow
 		SyncSetPills();
 		if (lblAbout != null)
 		{
-			lblAbout.Text = "影匣 1.20 版";
+			lblAbout.Text = Loc.T("影匣 ") + AppVersion;
 		}
 		webHostWasVisible = (webHost != null && webHost.Visibility == Visibility.Visible);
 		setMask.Visibility = Visibility.Visible;
@@ -1311,6 +1532,101 @@ internal class MainWindow
 			setMask.Visibility = Visibility.Collapsed;
 			if (webHost != null && webHostWasVisible) webHost.Visibility = Visibility.Visible;
 		}
+	}
+
+	private const string AppVersion = "1.26";
+	private const string RepoApi = "https://api.github.com/repos/bghbdg4k8j-sys/yingxia-video-manager/releases/latest";
+	private const string RepoPage = "https://github.com/bghbdg4k8j-sys/yingxia-video-manager/releases";
+
+	private void PromptLangRestart()
+	{
+		System.Windows.MessageBox.Show(Loc.T("语言已切换，重启程序后生效。"), Loc.T("影匣"));
+	}
+
+	private void CheckForUpdate()
+	{
+		System.Threading.ThreadPool.QueueUserWorkItem(delegate
+		{
+			string latest = null;
+			string page = RepoPage;
+			bool got = false;
+			bool failed = false;
+			try
+			{
+				var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(RepoApi);
+				req.UserAgent = "YingXia-CheckUpdate";
+				req.Timeout = 12000;
+				req.ReadWriteTimeout = 12000;
+				req.AllowAutoRedirect = true;
+				using (var resp = (System.Net.HttpWebResponse)req.GetResponse())
+				using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
+				{
+					string json = sr.ReadToEnd();
+					latest = RegexExtract(json, "\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
+					var u = RegexExtract(json, "\"html_url\"\\s*:\\s*\"([^\"]+)\"");
+					if (!string.IsNullOrEmpty(u)) { page = u; }
+					got = !string.IsNullOrEmpty(latest);
+				}
+			}
+			catch
+			{
+				failed = true;
+			}
+
+			Window.Dispatcher.BeginInvoke(new Action(delegate
+			{
+				if (failed)
+				{
+					System.Windows.MessageBox.Show(Loc.T("检查更新失败，请稍后再试。"), Loc.T("影匣"));
+					return;
+				}
+				if (!got)
+				{
+					System.Windows.MessageBox.Show(Loc.T("已是最新版本") + "（" + AppVersion + "）", Loc.T("影匣"));
+					return;
+				}
+				string remote = NormalizeVer(latest);
+				if (CompareVer(remote, AppVersion) > 0)
+				{
+					var r = System.Windows.MessageBox.Show(Loc.T("发现新版本：") + remote + "\n" + Loc.T("当前版本") + " " + AppVersion + "\n" + Loc.T("打开下载页"), Loc.T("影匣"), MessageBoxButton.YesNo);
+					if (r == MessageBoxResult.Yes)
+					{
+						try { Process.Start(page); } catch { }
+					}
+				}
+				else
+				{
+					System.Windows.MessageBox.Show(Loc.T("已是最新版本") + "（" + AppVersion + "）", Loc.T("影匣"));
+				}
+			}));
+		});
+	}
+
+	private static string RegexExtract(string json, string pat)
+	{
+		if (string.IsNullOrEmpty(json)) { return null; }
+		var m = System.Text.RegularExpressions.Regex.Match(json, pat);
+		return m.Success ? m.Groups[1].Value : null;
+	}
+
+	private static string NormalizeVer(string v)
+	{
+		return string.IsNullOrEmpty(v) ? "" : v.Trim().TrimStart('v', 'V');
+	}
+
+	private static int CompareVer(string a, string b)
+	{
+		var pa = (a ?? "").Split('.');
+		var pb = (b ?? "").Split('.');
+		int n = Math.Max(pa.Length, pb.Length);
+		for (int i = 0; i < n; i++)
+		{
+			int x = 0, y = 0;
+			int.TryParse(i < pa.Length ? pa[i] : "", System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out x);
+			int.TryParse(i < pb.Length ? pb[i] : "", System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out y);
+			if (x != y) { return x.CompareTo(y); }
+		}
+		return 0;
 	}
 
 	public void UpdateThumbCols()
@@ -1849,6 +2165,30 @@ internal class MainWindow
 				SyncSetPills();
 			}
 		};
+		pillLangZh.MouseLeftButtonDown += delegate
+		{
+			if (Loc.Lang != "zh")
+			{
+				Loc.Lang = "zh";
+				SaveSettings();
+				SyncSetPills();
+				PromptLangRestart();
+			}
+		};
+		pillLangEn.MouseLeftButtonDown += delegate
+		{
+			if (Loc.Lang != "en")
+			{
+				Loc.Lang = "en";
+				SaveSettings();
+				SyncSetPills();
+				PromptLangRestart();
+			}
+		};
+		if (btnCheckUpdate != null)
+		{
+			btnCheckUpdate.Click += delegate { CheckForUpdate(); };
+		}
 		chkSetThumb.Checked += delegate
 		{
 			showThumb = true;
@@ -2436,6 +2776,7 @@ internal class MainWindow
 
 	public MainWindow()
 	{
+		ReadLangOnly();
 		LoadUi();
 		BuildTable();
 		BuildDrives();
@@ -2474,7 +2815,7 @@ internal class MainWindow
 		using (Stream stream = executingAssembly.GetManifestResourceStream("ui.xaml"))
 		{
 			using StreamReader streamReader = new StreamReader(stream, Encoding.UTF8);
-			xamlText = streamReader.ReadToEnd();
+			xamlText = Loc.ApplyXaml(streamReader.ReadToEnd());
 		}
 		Window = (Window)XamlReader.Parse(xamlText);
 		grid = (System.Windows.Controls.DataGrid)Window.FindName("grid");
@@ -2806,6 +3147,11 @@ internal class MainWindow
 		pillInnerT = (TextBlock)Window.FindName("pillInnerT");
 		pillPotT = (TextBlock)Window.FindName("pillPotT");
 		lblAbout = (TextBlock)Window.FindName("lblAbout");
+		pillLangZh = (Border)Window.FindName("pillLangZh");
+		pillLangEn = (Border)Window.FindName("pillLangEn");
+		pillLangZhT = (TextBlock)Window.FindName("pillLangZhT");
+		pillLangEnT = (TextBlock)Window.FindName("pillLangEnT");
+		btnCheckUpdate = (System.Windows.Controls.Button)Window.FindName("btnCheckUpdate");
 		lblCond = (TextBlock)Window.FindName("lblCond");
 		chkSetThumb = (System.Windows.Controls.CheckBox)Window.FindName("chkSetThumb");
 		chkSetDur = (System.Windows.Controls.CheckBox)Window.FindName("chkSetDur");

@@ -1,8 +1,8 @@
 $ErrorActionPreference = "Stop"
-$root = Split-Path -Parent $PSScriptRoot
-$s = "$root\build\setup"
+$root = "D:\工具\视频库"
+$s = "$root\_build\setup"
 $fw = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319"
-$csc = "$root\build\roslyn\tasks\net472\csc.exe"
+$csc = "$root\_build\roslyn\tasks\net472\csc.exe"
 
 Get-Process 影匣安装程序 -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 600

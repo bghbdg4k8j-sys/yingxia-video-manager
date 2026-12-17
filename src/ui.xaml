@@ -1376,6 +1376,24 @@
                 </StackPanel>
               </Grid>
 
+              <Grid Style="{StaticResource SetRow}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="86"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="语言" Style="{StaticResource SetLabel}"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                  <Border x:Name="pillLangZh" Style="{StaticResource SegPill}">
+                    <TextBlock x:Name="pillLangZhT" Text="中文" FontSize="13.5" HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                  </Border>
+                  <Border x:Name="pillLangEn" Style="{StaticResource SegPill}">
+                    <TextBlock x:Name="pillLangEnT" Text="English" FontSize="13.5" HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                  </Border>
+                </StackPanel>
+              </Grid>
+
               <CheckBox x:Name="chkSetThumb" Style="{StaticResource SwitchCheck}" Content="列表中显示缩略图"
                         Margin="0,0,0,14"/>
               <TextBlock Text="关掉后列表更清爽，滚动也更省资源。" Style="{StaticResource SetHint}"
@@ -1491,6 +1509,8 @@
               <Button x:Name="btnSetCleanThumb" Style="{StaticResource GhostButton}" Content="清理缩略图缓存"
                       Height="34" HorizontalContentAlignment="Left" Padding="14,0" FontSize="13.5"/>
               <Button x:Name="btnSetLan" Style="{StaticResource GhostButton}" Content="手机上看（同一 WiFi）"
+                      Height="34" HorizontalContentAlignment="Left" Padding="14,0" Margin="0,8,0,0" FontSize="13.5"/>
+              <Button x:Name="btnCheckUpdate" Style="{StaticResource GhostButton}" Content="检查更新"
                       Height="34" HorizontalContentAlignment="Left" Padding="14,0" Margin="0,8,0,0" FontSize="13.5"/>
               <TextBox x:Name="txtLanUrl" Visibility="Collapsed" IsReadOnly="True" FontSize="13.5"
                        Height="30" Margin="0,6,0,0" Padding="8,0" VerticalContentAlignment="Center"
