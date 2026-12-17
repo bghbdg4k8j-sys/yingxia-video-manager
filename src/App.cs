@@ -279,6 +279,308 @@ internal static class Loc
 		Add("影匣 1.25 版", "YingXia v1.26");
 		Add("影匣", "YingXia");
 		Add("应用", "Apply");
+		Add("列表名称", "List name");
+		Add("确定", "OK");
+		Add("取消", "Cancel");
+		Add("重命名列表", "Rename list");
+		Add("批量重命名", "Batch rename");
+		Add("未分组（全部视频）", "Ungrouped (all videos)");
+		Add("★ 收藏", "★ Favorites");
+		Add("≥ 10 分钟", "≥ 10 min");
+		Add("看过的", "Watched");
+		Add("今天改动", "Changed today");
+		Add("★4 以上", "★4+");
+		Add("✕ 清空筛选", "✕ Clear filters");
+		Add("标签筛选：", "Tag filter:");
+		Add("只看标了「", "Show only tagged “");
+		Add("」的视频", "”");
+		Add("☀ 浅色", "☀ Light");
+		Add("▤ 列表视图", "▤ List view");
+		Add("HLS 合集", "HLS bundle");
+		Add("文件", "File");
+		Add("HLS 切片", "HLS parts");
+		Add("直连播放", "Direct play");
+		Add("在线源 · 需联网", "Online source · needs network");
+		Add("缺分片 · 可能播不了", "Missing parts · may not play");
+		Add("视频", "Video");
+		Add("是", "Yes");
+		Add("不限，全部入库", "No limit; import everything");
+		Add("已清理 ", "Cleaned up ");
+		Add(" 个缩略图文件，滚动列表会自动重新生成。", " thumbnail files; they regenerate on scroll.");
+		Add("关闭窗口只会缩到托盘；右键托盘图标可以彻底退出", "Closing only minimizes to tray; right-click the tray icon to exit.");
+		Add("没找到 PotPlayer，请先安装它，或直接用「内嵌」。", "PotPlayer not found. Install it first, or use Built-in preview.");
+		Add("已记下外部播放器。想看外放，用播放窗右上角「外部播放」按钮，双击一律内嵌。", "External player saved. For external playback use the 'External player' button top-right; double-click always embeds.");
+		Add("选择网页视频的保存位置", "Choose where to save web videos");
+		Add("已进入隐私列表，离开这个列表后自动重新隐身", "Entered private list. Hidden again after you leave.");
+		Add("自动追踪已关闭", "Folder watch off");
+		Add("手动排序：在表格里按住某一行上下拖动，松手即改顺序", "Manual sort: drag a row up or down; release to reorder.");
+		Add("影匣还在后台", "YingXia is still running in the background");
+		Add("双击托盘图标回到窗口，右键可以彻底退出。", "Double-click the tray icon to restore; right-click to exit.");
+		Add("缩略图 ", "Thumbnails ");
+		Add(" · 已扫完并存盘（thumbs 文件夹，下次秒开）", " · scanned and saved (thumbs folder; instant next time)");
+		Add(" · 已扫 ", " · scanned ");
+		Add(" 条，生成一张存一张，关掉也不丢", " items; saved one by one, kept after close");
+		Add("只按时长筛，大小不参与", "Filter by duration only; size ignored");
+		Add("只按大小筛，时长不参与", "Filter by size only; duration ignored");
+		Add("两个都没勾 —— 至少选一个才能扫", "Neither is checked — check at least one to scan");
+		Add("已上移一条", "Moved one up");
+		Add("已下移一条", "Moved one down");
+		Add("（手动排序下，Ctrl+↑ / Ctrl+↓ 可连续调）", "(In manual sort, Ctrl+↑ / Ctrl+↓ move continuously)");
+		Add("顺序已调整（只在手动排序下有效）", "Order changed (only in manual sort)");
+		Add("列表顺序已调整", "List order changed");
+		Add("列表顺序已调整（拖动「我的列表」里的条目即可重排）", "List order changed (drag items under My Lists to reorder)");
+		Add("新列表", "New list");
+		Add("新建列表", "New list");
+		Add("已经有同名列表了：“", "A list with this name already exists: “");
+		Add("」，右键视频 →「移动到列表」就能往里放", "”; right-click a video → Move to list to add it.");
+		Add("已新建列表「", "Created list “");
+		Add("列表已改名为「", "List renamed to “");
+		Add("」已取消隐私，内容重新回到全部视频", "” privacy removed; content back to all videos");
+		Add("」已设为隐私列表：里面的视频不再出现在全部视频、筛选和搜索里", "” set private; its videos no longer appear in all videos, filters or search");
+		Add("已删除列表「", "Deleted list “");
+		Add("已移出列表：", "Removed from list:");
+		Add("已移到「", "Moved to “");
+		Add("已纳入下载库：", "Added to download library:");
+		Add(" 个文件", " files");
+		Add("选择要纳入列表的视频文件", "Pick video files to add to the list");
+		Add("手动添加完成：新增 ", "Manual add done: added ");
+		Add("，已存在 ", ", already exist ");
+		Add(" 个非视频文件", " non-video files");
+		Add("，跳过 ", ", skipped ");
+		Add("选择要纳入媒体库的文件夹", "Pick folders to add to the library");
+		Add("还没播放过", "Not played yet");
+		Add("    ·    上次看到 ", "    ·    last seen at ");
+		Add("，下次自动续播", ", resumes next time");
+		Add("取消收藏", "Unfavorite");
+		Add("删除整部（含分片）", "Delete whole bundle (incl. parts)");
+		Add("已选 ", "Selected ");
+		Add(" 条 · 右键批量移动 / 删除，Delete 直接删", " items · right-click to batch move/delete, Delete to remove directly");
+		Add("移动到列表", "Move to list");
+		Add("＋ 新建列表并移入…", "＋ New list and move…");
+		Add("在文件夹", "In folder");
+		Add("重命名", "Rename");
+		Add("选择全部", "Select all");
+		Add("批量", "Batch");
+		Add("已复制 ", "Copied ");
+		Add(" 条完整路径", " full paths");
+		Add("已取消收藏 ", "Unfavorited ");
+		Add("已收藏 ", "Favorited ");
+		Add("新文件名（扩展名可留可不留）：", "New filename (extension optional):");
+		Add("已重命名为 ", "Renamed to ");
+		Add("（缩略图下次扫描刷新）", "(Thumbnails refresh on next scan)");
+		Add("共 {0} 条待改名（{1} 条 HLS 自动跳过）。\n统一前缀（后面自动加 01、02…）：", "{0} items to rename ({1} HLS skipped automatically).\nCommon prefix (01, 02… appended):");
+		Add("批量重命名完成：成功 {0} 条{1}　例：{2}", "Batch rename done: {0} succeeded{1}  e.g. {2}");
+		Add("，失败 ", ", failed ");
+		Add("列表播到末尾了", "Reached the end of the list");
+		Add("自动连播 → ", "Auto-play next → ");
+		Add("已截图 → shots\\", "Screenshot saved → shots\\");
+		Add("已下载并入列表「", "Downloaded & added to list \u201c");
+		Add("」：", "\u201d: ");
+		Add("已经到这一栏的", "Reached the ");
+		Add("最上面", "top");
+		Add("最下面", "bottom");
+		Add("了", "");
+		Add("这条走的是系统播放内核，抓不到帧", "This uses the system player; frame capture unavailable");
+		Add("已导出播放列表 ", "Exported playlist ");
+		Add("拖的是文件夹，请用左下「选择文件夹」把它加进扫描范围", "You dropped a folder; use 'Choose folder' at bottom-left to add it to scan scope");
+		Add("已加入媒体库：", "Added to library:");
+		Add("拖入失败：", "Drop failed:");
+		Add(" 条移到回收站，可释放约 ", " items to Recycle Bin, freeing about ");
+		Add(" 组重复，每组保留修改时间最新的一份。\n\n将把 ", " duplicate groups, keeping the newest copy of each.\n\nWill move ");
+		Add("。\n回收站里随时能还原。", ".\nYou can restore from the Recycle Bin anytime.");
+		Add(" 条失败", " failed");
+		Add(" 条重复", " duplicates");
+		Add(" 条视频都移到回收站？", " videos to the Recycle Bin?");
+		Add("把这 ", "Move these ");
+		Add("已移入回收站 ", "Moved to Recycle Bin: ");
+		Add(" 条失败（可能被占用）", " failed (may be in use)");
+		Add("已保存这条的评分 / 标签 / 备注", "Saved rating / tags / notes for this item");
+		Add(" 条 → ", " items → ");
+		Add("已导出 ", "Exported ");
+		Add("已从备份恢复索引：", "Index restored from backup:");
+		Add("正在解析哔哩哔哩链接…", "Parsing Bilibili link…");
+		Add("正在解析抖音链接…", "Parsing Douyin link…");
+		Add("哔哩哔哩 · 解析中", "Bilibili · parsing");
+		Add("抖音 · 解析中", "Douyin · parsing");
+		Add(" 次）…", " times)…");
+		Add("这个节点连不上，正在换一批节点重试（第 ", "Node unreachable, switching to another node (attempt ");
+		Add("解析出的节点连不上（CDN 抽风），请再点一次链接按钮重试。", "Parsed nodes unreachable (CDN hiccup); tap the link button again to retry.");
+		Add("解析失败", "Parse failed");
+		Add("解析失败 · ", "Parse failed · ");
+		Add("哔哩哔哩 · 在线播放", "Bilibili · online");
+		Add("抖音 · 在线播放", "Douyin · online");
+		Add("解析超时（40 秒），网络可能不通", "Parse timed out (40s); network may be unreachable");
+		Add(" 条 · 双击任意一条即可打开", " items · double-click any to open");
+		Add("历史记录", "History");
+		Add("已加入收藏夹", "Added to bookmarks");
+		Add("已取消收藏", "Removed from bookmarks");
+		Add("抖音视频", "Douyin video");
+		Add("已加入下载任务：", "Added to download queue:");
+		Add("当前页没有可下载的视频，先打开 B站 / 抖音 的视频页再点", "No downloadable video on this page; open a Bilibili / Douyin video page first");
+		Add("正在识别当前抖音视频…", "Recognizing current Douyin video…");
+		Add("解析组件解压失败，检查目录是否可写", "Parser component failed to extract; check the folder is writable");
+		Add("下载启动失败：", "Failed to start download:");
+		Add("已下载：", "Downloaded:");
+		Add("下载失败：", "Download failed:");
+		Add("连接反复中断，已停止", "Connection dropped repeatedly; stopped");
+		Add("aria2 下载未完成，可能是链接已过期，重新点一次下载", "aria2 download incomplete; the link may have expired, tap download again");
+		Add("找不到 yt-dlp.exe", "yt-dlp.exe not found");
+		Add("已取消", "Cancelled");
+		Add("yt-dlp 没有产出文件", "yt-dlp produced no file");
+		Add("网页模式    ·    历史 🕘 / 收藏 ☆ 在地址栏右边    ·    抓到的视频列在右下角，点一下交给内置播放器", "Web mode    ·    History 🕘 / Bookmarks ☆ next to the address bar    ·    grabbed videos appear bottom-right; tap to hand to built-in player");
+		Add("正在启动内核…", "Starting engine…");
+		Add("缺少 WebView2 运行组件", "WebView2 runtime missing");
+		Add("内核启动失败：", "Engine failed to start:");
+		Add("网页区需要 WebView2 运行库（装一下 Microsoft Edge WebView2 Runtime）", "The web area needs WebView2 Runtime (install Microsoft Edge WebView2 Runtime)");
+		Add("」。往下滑一条再点", ". Scroll to the next item and tap again");
+		Add("」，你在看的是「", "; you are viewing “");
+		Add("没敢下：识别到的是「", "Not downloaded: recognized “");
+		Add("没拿到抖音直链，稍等两秒再点一次", "No Douyin direct link yet; wait two seconds and tap again");
+		Add("没认出当前视频：抖音播放器还没加载出来，等画面出现再点一次", "Current video not recognized; the Douyin player hasn't loaded yet, wait until the picture appears");
+		Add("已交给内置播放器（网页留在后台）", "Handed to built-in player (web stays in background)");
+		Add("已就绪", "Ready");
+		Add("双击关闭这个标签，右键设为主页", "Double-click to close this tab; right-click to set as home");
+		Add("新标签", "New tab");
+		Add("这不是链接", "Not a link");
+		Add("网络流 · ", "Network stream · ");
+		Add("首次使用内嵌引擎，正在准备解码器…", "First use: preparing the built-in engine…");
+		Add("内嵌引擎不可用，播不了网络流", "Built-in engine unavailable; cannot play network stream");
+		Add("画面容器创建失败", "Failed to create video container");
+		Add("画面容器超时", "Video container timed out");
+		Add("网络流启动失败（地址失效或需要鉴权）", "Network stream failed to start (link expired or needs auth)");
+		Add("打不开 · ", "Cannot open · ");
+		Add("网络流播放中", "Playing network stream");
+		Add("打不开：", "Cannot open:");
+		Add("系统解码器放不了这个格式 —— 点右边「用 PotPlayer 播」", "System decoder can't play this format — tap 'Play in PotPlayer' on the right");
+		Add("个文件夹", " folders");
+		Add("自动追踪已开启，监控 ", "Folder watch on, monitoring ");
+		Add("自动追踪：新增 ", "Watch: added ");
+		Add("，移除 ", ", removed ");
+		Add("首次使用内嵌引擎，正在准备解码器（约 120MB，一次就好）…", "First use: preparing the built-in engine (~120MB, once)…");
+		Add("  ·  准备引擎…", "  ·  Preparing engine…");
+		Add("内嵌引擎就绪", "Built-in engine ready");
+		Add("内嵌引擎不可用，改用本地解密播放", "Built-in engine unavailable; falling back to local decryption");
+		Add("内嵌引擎启动失败，改用本地解密播放", "Built-in engine failed to start; falling back to local decryption");
+		Add("内嵌引擎播放中（mpv 内核）", "Playing in built-in engine (mpv core)");
+		Add("正在解密合并分片（首次要几秒）…", "Decrypting and merging parts (a few seconds first time)…");
+		Add("  ·  准备中…", "  ·  Preparing…");
+		Add("HLS 合集已解密，可内嵌播放", "HLS bundle decrypted; can play inline");
+		Add("分片解密失败", "Part decryption failed");
+		Add(" —— 点右边用 PotPlayer 播", " — tap 'Play in PotPlayer' on the right");
+		Add("解密失败：", "Decryption failed:");
+		Add("密钥在网络上，本地解密不支持", "The key is online; local decryption is not supported");
+		Add("播放列表里没有分片", "No parts in the playlist");
+		Add("倍速 ", "Speed ");
+		Add("⚡ 高清 开", "⚡ HD On");
+		Add("高清 关", "HD Off");
+		Add("⏮ 已到片头", "⏮ Beginning reached");
+		Add("⏭ 已到片尾", "⏭ End reached");
+		Add("没找到可播的 m3u8 / mp4。", "No playable m3u8 / mp4 found.");
+		Add("8790-8799 端口都被占了。", "Ports 8790-8799 are all occupied.");
+		Add("看过 ", "Watched ");
+		Add(" 条", " items");
+		Add(" 条已不在原处，已略过）", " items no longer at their location, skipped)");
+		Add("\n扫描条件与上次不同，点上面按钮按新条件重筛（时长走缓存，不会重读）", "\nScan conditions differ from last time; tap the button above to rescan (duration cached, not reread)");
+		Add("\n点上面按钮做增量刷新", "\nTap the button above for an incremental refresh");
+		Add("已载入上次结果 ", "Loaded last results ");
+		Add("  ·  剩 ", "  ·  left ");
+		Add("⚡ 画质增强 已开启", "⚡ Quality boost On");
+		Add("画质增强 已关闭", "Quality boost Off");
+		Add(" 个", " items");
+		Add("正在枚举目录… 已看 ", "Enumerating folders… seen ");
+		Add("正在枚举目录…", "Enumerating folders…");
+		Add(" 个目录，正在识别…", " folders, recognizing…");
+		Add("已枚举 ", "Enumerated ");
+		Add("识别中… 已看 ", "Recognizing… seen ");
+		Add(" 个候选，正在核对时长…", " candidates, checking duration…");
+		Add("共 ", "Total ");
+		Add("核对时长 ", "Checking duration ");
+		Add("（复用 ", "(reusing ");
+		Add(" 条 · 共查 ", " items · checked ");
+		Add("已停止（当前为已扫描部分）", "Stopped (scanned part only)");
+		Add("已入库 ", "Imported ");
+		Add("\n（HLS 分片合集，双击按整部片处理）", "\n(HLS bundle; double-click treats it as the whole file)");
+		Add(" 条）", " items)");
+		Add("{0} 个视频    ·    总时长 {1}    ·    共 {2}    ·    收藏 {3}    ·    库内合计 {4} 条{5}", "{0} videos    ·    total duration {1}    ·    {2} items    ·    favorites {3}    ·    {4} items in library{5}");
+		Add("（隐私隐藏 ", "(hidden privately: ");
+		Add("哔哩", "Bili");
+		Add("显示主窗口", "Show main window");
+		Add("退出影匣", "Exit YingXia");
+		Add("重命名…", "Rename…");
+		Add("取消隐私（内容回到全部视频）", "Unprivate (restore to all videos)");
+		Add("设为隐私列表（从全部视频隐藏）", "Set as private list (hide from all videos)");
+		Add("上移一位", "Move up");
+		Add("下移一位", "Move down");
+		Add("删除列表（视频不删）", "Delete list (keep videos)");
+		Add("播放（从上次位置继续）", "Play (resume from last position)");
+		Add("从头播放", "Play from start");
+		Add("收藏 / 取消收藏", "Favorite / Unfavorite");
+		Add("重命名…  F2", "Rename…  F2");
+		Add("批量重命名…", "Batch rename…");
+		Add("导出当前列表 CSV…", "Export current list as CSV…");
+		Add("从索引备份恢复…", "Restore from index backup…");
+		Add("选择全部（Ctrl+A）", "Select all (Ctrl+A)");
+		Add("取消选择", "Deselect");
+		Add("移到回收站  Delete", "Move to Recycle Bin  Delete");
+		Add("移出列表", "Remove from list");
+		Add("把这一页设为主页", "Set this page as home");
+		Add("设为主页：影匣本地主页", "Home: YingXia local page");
+		Add("设为主页：WeTab 在线", "Home: WeTab online");
+		Add("复制这个地址", "Copy this address");
+		Add("关闭这个标签", "Close this tab");
+		Add("这个不太像视频链接。\n\n支持：B站 / 抖音网页链接（自动解析），以及 .m3u8 / .mp4 等直链。", "This doesn't look like a video link.\n\nSupports Bilibili / Douyin links (auto-parsed) and .m3u8 / .mp4 direct links.");
+		Add("删除列表「", "Remove list “");
+		Add("」？\n视频文件不会被删除，只是移出这个列表。", "”?\nThe video files are not deleted; they are only removed from this list.");
+		Add("文件夹不存在：\n", "Folder does not exist:\n");
+		Add("至少勾选一个磁盘，或选择一个文件夹。", "Check at least one drive or pick a folder.");
+		Add("时长和大小两个条件都没勾。至少勾一个，不然没法筛。", "Neither duration nor size is checked. Check at least one to filter.");
+		Add("时长阈值填个不小于 0 的数字。", "Enter a duration threshold of 0 or above.");
+		Add("大小阈值填个不小于 0 的数字。", "Enter a size threshold of 0 or above.");
+		Add("这个目录里找不到 .m3u8 播放清单，可能已被改动。\n\n", "No .m3u8 playlist found in this folder; it may have changed.\n\n");
+		Add("没有能直接打开 .m3u8 的程序。装个 VLC（或 PotPlayer），把 .m3u8 关联给它，就能整部播放了。\n\n", "No app can open .m3u8 directly. Install VLC (or PotPlayer) and associate .m3u8 with it to play the whole file.\n\n");
+		Add("没有能打开该格式的播放器：\n", "No player can open this format:\n");
+		Add("HLS 分片合集的名称来自文件夹，改不了。", "An HLS bundle is named after its folder; it cannot be renamed.");
+		Add("文件名里有不允许的字符。", "The filename contains invalid characters.");
+		Add("同目录已有同名文件：\n", "A file with the same name already exists in this folder:\n");
+		Add("重命名失败：\n", "Rename failed:\n");
+		Add("先在列表里选上要改名的多条（按住 Ctrl 或 Shift 点选）。", "Select multiple items to rename in the list first (hold Ctrl or Shift to pick).");
+		Add("选中的全是 HLS 分片合集，名称来自文件夹，改不了。", "All selected items are HLS bundles named after their folders; they cannot be renamed.");
+		Add("前缀里含不允许的字符。", "The prefix contains invalid characters.");
+		Add("将把 {0} 条改名为「{1}01」「{1}02」…，确定？", "Rename {0} items to “{1}01”, “{1}02”, …? Are you sure?");
+		Add("当前列表是空的。", "The current list is empty.");
+		Add("导出失败：\n", "Export failed:\n");
+		Add("没有可清理的重复项。", "No duplicates to clean up.");
+		Add("\n\n确定执行？", "\n\nAre you sure?");
+		Add("清理重复文件", "Clean duplicates");
+		Add(" 条没能移动，通常是被播放器或下载工具占用着。", " items could not be moved; they are likely in use by a player or downloader.");
+		Add("\n\n回收站里可以还原。", "\n\nYou can restore them from the Recycle Bin.");
+		Add("移入回收站", "Move to Recycle Bin");
+		Add(" 条没能删除，通常是被播放器占用着。关掉播放器再试一次。", " items could not be deleted; they are likely in use by a player. Close the player and try again.");
+		Add("当前列表是空的，没东西可导。", "The current list is empty; nothing to export.");
+		Add("还没有索引备份（程序在第一次改写索引前会自动留一份 library.bak.tsv）。", "No index backup yet (the app saves a library.bak.tsv before rewriting the index for the first time).");
+		Add("用上次启动时的索引备份覆盖当前索引？\n\n当前库里的收藏 / 评分 / 标签 / 备注都会回到备份那一刻的状态。", "Overwrite the current index with the backup from the last launch?\n\nFavorites, ratings, tags and notes will revert to the state at backup time.");
+		Add("恢复索引", "Restore index");
+		Add("恢复失败：\n", "Restore failed:\n");
+		Add("这个链接要联网解析（B站 / 抖音），但解析组件解压失败。\n\n请确认目录可写：\n", "This link needs online parsing (Bilibili / Douyin), but the parser failed to extract.\n\nMake sure the folder is writable:\n");
+		Add("这是个网页地址，只支持能解析的站点。\n\n目前支持：哔哩哔哩（b23.tv / bilibili.com）、抖音（v.douyin.com / douyin.com），以及直链 .m3u8 / .mp4 / .flv / .ts / .webm / .mkv / .mov。", "This is a webpage URL; only supported sites can be parsed.\n\nSupported: Bilibili (b23.tv / bilibili.com), Douyin (v.douyin.com / douyin.com), and direct links .m3u8 / .mp4 / .flv / .ts / .webm / .mkv / .mov.");
+		Add("解析失败。\n\n", "Parsing failed.\n\n");
+		Add("未知原因", "Unknown reason");
+		Add("\n\n提示：B站 1080P 以上、抖音部分内容需要登录，可把浏览器 cookies 导出后放到引擎目录再用。", "\n\nTip: Bilibili above 1080P and some Douyin content require login. Export your browser cookies and place them in the engine folder.");
+		Add("手机上看已关闭。", "Watch on phone is off.");
+		Add("库里没有可播的 m3u8 / mp4，先抓几个网页视频再来。", "No playable m3u8 / mp4 in the library; grab some web videos first.");
+		Add("手机上看", "Watch on phone");
+		Add("服务没起来：", "Service failed to start: ");
+		Add("没检测到局域网 IP —— 电脑先连上 WiFi 或网线。", "No LAN IP detected — connect the PC to WiFi or Ethernet first.");
+		Add("已开启，手机和电脑连同一个 WiFi，Safari 打开：\n\n", "Enabled. Keep phone and PC on the same WiFi, then open in Safari:\n\n");
+		Add("\n\n（地址已填在设置里，按 Ctrl+C 直接复制）\n共 ", "\n\n(the address is saved in Settings; press Ctrl+C to copy)\n");
+		Add(" 个可播。\n第一次开如果有 Windows 防火墙弹窗，点「允许访问」。\n再点一次这个按钮就是关掉。", " playable files. If a Windows firewall prompt appears the first time, click “Allow access”. Tap this button again to turn it off.");
+		Add("文件已不在原处：\n", "The file is no longer at its original location:\n");
+		Add("这是 HLS 分片合集，删除会连同整个文件夹一起移入回收站：\n\n", "This is an HLS bundle; deleting it moves the whole folder to the Recycle Bin:\n\n");
+		Add("把这条视频移到回收站？\n\n", "Move this video to the Recycle Bin?\n\n");
+		Add("删除整部", "Delete whole bundle");
+		Add("删除失败（可能正被占用）：\n", "Delete failed (may be in use):\n");
+		Add("这个合集里没找到 .m3u8 播放列表：\n", "No .m3u8 playlist found in this bundle:\n");
+		Add("\n\n先用 PotPlayer 播吧。", "\n\nUse PotPlayer to play it for now.");
 	}
 
 	private static void Add(string zh, string en) { En[zh] = en; }
@@ -1393,7 +1695,7 @@ internal class MainWindow
 		Window.Resources["BgGrad"] = BackdropGrad(darkMode);
 		if (btnTheme != null)
 		{
-			btnTheme.Content = (darkMode ? "☀ 浅色" : "☾ 深色");
+			btnTheme.Content = (darkMode ? Loc.T("☀ 浅色") : Loc.T("☾ 深色"));
 		}
 		IntPtr handle = new WindowInteropHelper(Window).Handle;
 		if (handle != IntPtr.Zero)
@@ -1421,7 +1723,7 @@ internal class MainWindow
 		{
 			text = ((text.Length == 0) ? ("≥ " + txtMB.Text.Trim() + " MB") : (text + "　或　≥ " + txtMB.Text.Trim() + " MB"));
 		}
-		lblCond.Text = ((text.Length == 0) ? "不限，全部入库" : text);
+		lblCond.Text = ((text.Length == 0) ? Loc.T("不限，全部入库") : text);
 	}
 
 	private void ApplyListDensity()
@@ -1721,7 +2023,7 @@ internal class MainWindow
 			grid.Items.Refresh();
 			if (lblAbout != null)
 			{
-				lblAbout.Text = "已清理 " + num + " 个缩略图文件，滚动列表会自动重新生成。";
+				lblAbout.Text = Loc.T("已清理 ") + num + Loc.T(" 个缩略图文件，滚动列表会自动重新生成。");
 			}
 		}
 		catch
@@ -2271,7 +2573,7 @@ internal class MainWindow
 				trayOn = true;
 				SaveSettings();
 				EnsureTrayIcon();
-				lblHint.Text = "关闭窗口只会缩到托盘；右键托盘图标可以彻底退出";
+				lblHint.Text = Loc.T("关闭窗口只会缩到托盘；右键托盘图标可以彻底退出");
 			};
 			chkSetTray.Unchecked += delegate
 			{
@@ -2347,7 +2649,7 @@ internal class MainWindow
 				playerPath = "";
 				if (lblAbout != null)
 				{
-					lblAbout.Text = "没找到 PotPlayer，请先安装它，或直接用「内嵌」。";
+					lblAbout.Text = Loc.T("没找到 PotPlayer，请先安装它，或直接用「内嵌」。");
 				}
 			}
 			else
@@ -2355,7 +2657,7 @@ internal class MainWindow
 				playerPath = text;
 				if (lblAbout != null)
 				{
-					lblAbout.Text = "已记下外部播放器。想看外放，用播放窗右上角「外部播放」按钮，双击一律内嵌。";
+					lblAbout.Text = Loc.T("已记下外部播放器。想看外放，用播放窗右上角「外部播放」按钮，双击一律内嵌。");
 				}
 			}
 			SaveSettings();
@@ -2403,7 +2705,7 @@ internal class MainWindow
 				{
 					using (System.Windows.Forms.FolderBrowserDialog dlg = new System.Windows.Forms.FolderBrowserDialog())
 					{
-						dlg.Description = "选择网页视频的保存位置";
+						dlg.Description = Loc.T("选择网页视频的保存位置");
 						dlg.SelectedPath = DlDir();
 						if (dlg.ShowDialog() == System.Windows.Forms.DialogResult.OK)
 						{
@@ -2641,7 +2943,7 @@ internal class MainWindow
 					long.TryParse(array2[6].Trim(), out result4);
 				}
 				object value = ((result4 > 0) ? ((object)new DateTime(result4)) : DBNull.Value);
-				string value2 = ((result4 > 0) ? ("看过 " + new DateTime(result4).ToString("MM-dd HH:mm")) : "");
+				string value2 = ((result4 > 0) ? (Loc.T("看过 ") + new DateTime(result4).ToString("MM-dd HH:mm")) : "");
 				double posSec = 0.0;
 				if (array2.Length > 7)
 				{
@@ -2738,7 +3040,7 @@ internal class MainWindow
 		catch
 		{
 		}
-		lblHint.Text = ((num == 0) ? "待扫描" : ("已载入上次结果 " + num + " 条" + ((num2 > 0) ? ("（" + num2 + " 条已不在原处，已略过）") : "") + (CriteriaChanged() ? "\n扫描条件与上次不同，点上面按钮按新条件重筛（时长走缓存，不会重读）" : "\n点上面按钮做增量刷新")));
+		lblHint.Text = ((num == 0) ? Loc.T("待扫描") : (Loc.T("已载入上次结果 ") + num + Loc.T(" 条") + ((num2 > 0) ? ("（" + num2 + Loc.T(" 条已不在原处，已略过）")) : "") + (CriteriaChanged() ? Loc.T("\n扫描条件与上次不同，点上面按钮按新条件重筛（时长走缓存，不会重读）") : Loc.T("\n点上面按钮做增量刷新"))));
 	}
 
 	private void SaveLibrary()
@@ -2861,7 +3163,7 @@ internal class MainWindow
 				gateOpen = currentFilter;
 				gateJustOpened = true;
 				ApplyFilter();
-				lblHint.Text = "已进入隐私列表，离开这个列表后自动重新隐身";
+				lblHint.Text = Loc.T("已进入隐私列表，离开这个列表后自动重新隐身");
 			};
 		}
 		lblStats = (TextBlock)Window.FindName("lblStats");
@@ -3321,7 +3623,7 @@ internal class MainWindow
 			{
 				System.Windows.Controls.CheckBox checkBox = new System.Windows.Controls.CheckBox();
 				checkBox.Style = (Style)Window.Resources["DiskCheck"];
-				checkBox.Content = driveInfo.Name.TrimEnd('\\') + "  ·  剩 " + SizeText(driveInfo.AvailableFreeSpace);
+				checkBox.Content = driveInfo.Name.TrimEnd('\\') + Loc.T("  ·  剩 ") + SizeText(driveInfo.AvailableFreeSpace);
 				checkBox.Tag = driveInfo.RootDirectory.FullName;
 				checkBox.IsChecked = driveInfo.DriveType == DriveType.Fixed;
 				System.Windows.Controls.CheckBox checkBox2 = checkBox;
@@ -3979,7 +4281,7 @@ internal class MainWindow
 			pvHq = !pvHq;
 			SaveSettings();
 			UpdatePvHqUi();
-			ShowPvOsd(pvHq ? "⚡ 画质增强 已开启" : "画质增强 已关闭");
+			ShowPvOsd(pvHq ? Loc.T("⚡ 画质增强 已开启") : Loc.T("画质增强 已关闭"));
 			DataRowView curRow = previewRow;
 			if (curRow != null && mpvActive)
 			{
@@ -4064,7 +4366,7 @@ internal class MainWindow
 			{
 				SaveSettings();
 				SetupWatchers();
-				lblHint.Text = "自动追踪已关闭";
+				lblHint.Text = Loc.T("自动追踪已关闭");
 			}
 		};
 		cmbSort.SelectionChanged += delegate
@@ -4092,7 +4394,7 @@ internal class MainWindow
 			case 6:
 				EnsureOrdValues();
 				view.Sort = "Ord ASC";
-				lblHint.Text = "手动排序：在表格里按住某一行上下拖动，松手即改顺序";
+				lblHint.Text = Loc.T("手动排序：在表格里按住某一行上下拖动，松手即改顺序");
 				break;
 			}
 			if (colPlayed != null)
@@ -4412,7 +4714,7 @@ internal class MainWindow
 			string text = textBox.Text.Trim();
 			if (!IsLink(text))
 			{
-				System.Windows.MessageBox.Show("这个不太像视频链接。\n\n支持：B站 / 抖音网页链接（自动解析），以及 .m3u8 / .mp4 等直链。", "影匣");
+				System.Windows.MessageBox.Show(Loc.T("这个不太像视频链接。\n\n支持：B站 / 抖音网页链接（自动解析），以及 .m3u8 / .mp4 等直链。"), Loc.T("影匣"));
 				return;
 			}
 			if (popup != null)
@@ -4920,14 +5222,14 @@ private void ImmTick()
 		{
 			System.Windows.Forms.NotifyIcon notifyIcon = new System.Windows.Forms.NotifyIcon();
 			notifyIcon.Icon = TrayIco();
-			notifyIcon.Text = "影匣";
+			notifyIcon.Text = Loc.T("影匣");
 			System.Windows.Forms.ContextMenuStrip menu = new System.Windows.Forms.ContextMenuStrip();
-			System.Windows.Forms.ToolStripMenuItem showItem = new System.Windows.Forms.ToolStripMenuItem("显示主窗口");
+			System.Windows.Forms.ToolStripMenuItem showItem = new System.Windows.Forms.ToolStripMenuItem(Loc.T("显示主窗口"));
 			showItem.Click += delegate
 			{
 				ShowFromTray();
 			};
-			System.Windows.Forms.ToolStripMenuItem quitItem = new System.Windows.Forms.ToolStripMenuItem("退出影匣");
+			System.Windows.Forms.ToolStripMenuItem quitItem = new System.Windows.Forms.ToolStripMenuItem(Loc.T("退出影匣"));
 			quitItem.Click += delegate
 			{
 				QuitFromTray();
@@ -4948,8 +5250,8 @@ private void ImmTick()
 			{
 				ShowFromTray();
 			};
-			notifyIcon.BalloonTipTitle = "影匣还在后台";
-			notifyIcon.BalloonTipText = "双击托盘图标回到窗口，右键可以彻底退出。";
+			notifyIcon.BalloonTipTitle = Loc.T("影匣还在后台");
+			notifyIcon.BalloonTipText = Loc.T("双击托盘图标回到窗口，右键可以彻底退出。");
 			notifyIcon.Visible = true;
 			trayIcon = notifyIcon;
 		}
@@ -5128,7 +5430,7 @@ private void ImmTick()
 			scanned++;
 			if (scanned % 200 == 0)
 			{
-				tick("正在枚举目录… 已看 " + scanned + " 个");
+				tick(Loc.T("正在枚举目录… 已看 ") + scanned + Loc.T(" 个"));
 			}
 			string[] array;
 			try
@@ -5165,7 +5467,7 @@ private void ImmTick()
 	{
 		gridHost.Visibility = (iconMode ? Visibility.Collapsed : Visibility.Visible);
 		iconHost.Visibility = ((!iconMode) ? Visibility.Collapsed : Visibility.Visible);
-		btnView.Content = (iconMode ? "▤ 列表视图" : "▦ 图标视图");
+		btnView.Content = (iconMode ? Loc.T("▤ 列表视图") : Loc.T("▦ 图标视图"));
 		StartThumbs();
 		if (persist)
 		{
@@ -5296,11 +5598,11 @@ private void ImmTick()
 						int num4 = thumbTried.Count;
 						if (num4 >= num3)
 						{
-							lblHint.Text = "缩略图 " + thumbReady + " / " + num3 + " · 已扫完并存盘（thumbs 文件夹，下次秒开）";
+							lblHint.Text = Loc.T("缩略图 ") + thumbReady + " / " + num3 + Loc.T(" · 已扫完并存盘（thumbs 文件夹，下次秒开）");
 						}
 						else
 						{
-							lblHint.Text = "缩略图 " + thumbReady + " / " + num3 + " · 已扫 " + num4 + " 条，生成一张存一张，关掉也不丢";
+							lblHint.Text = Loc.T("缩略图 ") + thumbReady + " / " + num3 + Loc.T(" · 已扫 ") + num4 + Loc.T(" 条，生成一张存一张，关掉也不丢");
 						}
 					}
 				}
@@ -5593,19 +5895,19 @@ private void ImmTick()
 		txtMB.Opacity = (flag2 ? 1.0 : 0.35);
 		if (flag && flag2)
 		{
-			lblRule.Text = "勾选的条件满足任一即入库";
+			lblRule.Text = Loc.T("勾选的条件满足任一即入库");
 		}
 		else if (flag)
 		{
-			lblRule.Text = "只按时长筛，大小不参与";
+			lblRule.Text = Loc.T("只按时长筛，大小不参与");
 		}
 		else if (flag2)
 		{
-			lblRule.Text = "只按大小筛，时长不参与";
+			lblRule.Text = Loc.T("只按大小筛，时长不参与");
 		}
 		else
 		{
-			lblRule.Text = "两个都没勾 —— 至少选一个才能扫";
+			lblRule.Text = Loc.T("两个都没勾 —— 至少选一个才能扫");
 		}
 		if (settingsReady)
 		{
@@ -5840,7 +6142,7 @@ private void ImmTick()
 			int to = idx + dir;
 			if (idx < 0 || to < 0 || to >= list.Count)
 			{
-				lblHint.Text = "已经到这一栏的" + ((dir < 0) ? "最上面" : "最下面") + "了";
+				lblHint.Text = Loc.T("已经到这一栏的") + ((dir < 0) ? Loc.T("最上面") : Loc.T("最下面")) + Loc.T("了");
 				return;
 			}
 			int a = ((list[idx].Row["Ord"] == DBNull.Value) ? 0 : Convert.ToInt32(list[idx].Row["Ord"]));
@@ -5850,7 +6152,7 @@ private void ImmTick()
 			table.AcceptChanges();
 			SaveLibrary();
 			ApplyFilter();
-			lblHint.Text = ((dir < 0) ? "已上移一条" : "已下移一条") + "（手动排序下，Ctrl+↑ / Ctrl+↓ 可连续调）";
+			lblHint.Text = ((dir < 0) ? Loc.T("已上移一条") : Loc.T("已下移一条")) + Loc.T("（手动排序下，Ctrl+↑ / Ctrl+↓ 可连续调）");
 		}
 		catch
 		{
@@ -5885,7 +6187,7 @@ private void ImmTick()
 			table.AcceptChanges();
 			SaveLibrary();
 			ApplyFilter();
-			lblHint.Text = "顺序已调整（只在手动排序下有效）";
+			lblHint.Text = Loc.T("顺序已调整（只在手动排序下有效）");
 		}
 		catch
 		{
@@ -6190,7 +6492,7 @@ private void ImmTick()
 			button.Padding = new Thickness(9.0, 0.0, 9.0, 0.0);
 			button.Margin = new Thickness(0.0, 0.0, 6.0, 6.0);
 			button.Cursor = System.Windows.Input.Cursors.Hand;
-			button.ToolTip = "只看标了「" + tag + "」的视频";
+			button.ToolTip = Loc.T("只看标了「") + tag + Loc.T("」的视频");
 			if (currentFilter == "tag" && string.Equals(tagFilter, tag, StringComparison.OrdinalIgnoreCase))
 			{
 				btnTagActive = button;
@@ -6205,7 +6507,7 @@ private void ImmTick()
 				tagFilter = tag;
 				currentFilter = "tag";
 				ApplyFilter();
-				lblHint.Text = "标签筛选：" + tag;
+				lblHint.Text = Loc.T("标签筛选：") + tag;
 			};
 			tagCloud.Children.Add(button);
 		}
@@ -6243,7 +6545,7 @@ private void ImmTick()
 		catch
 		{
 		}
-		lblStats.Text = string.Format("{0} 个视频    ·    总时长 {1}    ·    共 {2}    ·    收藏 {3}    ·    库内合计 {4} 条{5}", count, text, SizeText(num2), num3, table.Rows.Count, (hidN > 0) ? ("（隐私隐藏 " + hidN + " 条）") : "");
+		lblStats.Text = string.Format(Loc.T("{0} 个视频    ·    总时长 {1}    ·    共 {2}    ·    收藏 {3}    ·    库内合计 {4} 条{5}"), count, text, SizeText(num2), num3, table.Rows.Count, (hidN > 0) ? (Loc.T("（隐私隐藏 ") + hidN + Loc.T(" 条）")) : "");
 		navAll.Tag = (table.Rows.Count - table.Select("Hid = true").Length).ToString();
 		navFav.Tag = num3.ToString();
 		navLong.Tag = table.Select("Secs >= 600").Length.ToString();
@@ -6421,7 +6723,7 @@ private void ImmTick()
 		StackPanel sp = new StackPanel();
 		sp.Margin = new Thickness(18.0);
 		TextBlock tb = new TextBlock();
-		tb.Text = "列表名称";
+		tb.Text = Loc.T("列表名称");
 		tb.FontSize = 14;
 		sp.Children.Add(tb);
 		System.Windows.Controls.TextBox box = new System.Windows.Controls.TextBox();
@@ -6436,11 +6738,11 @@ private void ImmTick()
 		btns.HorizontalAlignment = System.Windows.HorizontalAlignment.Right;
 		btns.Margin = new Thickness(0.0, 14.0, 0.0, 0.0);
 		System.Windows.Controls.Button ok = new System.Windows.Controls.Button();
-		ok.Content = "确定";
+		ok.Content = Loc.T("确定");
 		ok.Width = 78.0;
 		ok.Height = 28.0;
 		System.Windows.Controls.Button cancel = new System.Windows.Controls.Button();
-		cancel.Content = "取消";
+		cancel.Content = Loc.T("取消");
 		cancel.Width = 78.0;
 		cancel.Height = 28.0;
 		cancel.Margin = new Thickness(8.0, 0.0, 0.0, 0.0);
@@ -6484,12 +6786,12 @@ private void ImmTick()
 		chipBar.Children.Clear();
 		string[,] defs = new string[6, 2]
 		{
-			{ "fav", "★ 收藏" },
-			{ "long", "≥ 10 分钟" },
+			{ "fav", Loc.T("★ 收藏") },
+			{ "long", Loc.T("≥ 10 分钟") },
 			{ "big", "≥ 1 GB" },
-			{ "played", "看过的" },
-			{ "today", "今天改动" },
-			{ "top", "★4 以上" }
+			{ "played", Loc.T("看过的") },
+			{ "today", Loc.T("今天改动") },
+			{ "top", Loc.T("★4 以上") }
 		};
 		for (int i = 0; i < defs.GetLength(0); i++)
 		{
@@ -6529,7 +6831,7 @@ private void ImmTick()
 		if (chipOn.Count > 0)
 		{
 			System.Windows.Controls.Button clr = new System.Windows.Controls.Button();
-			clr.Content = "✕ 清空筛选";
+			clr.Content = Loc.T("✕ 清空筛选");
 			clr.Style = (Style)Window.Resources["GhostButton"];
 			clr.Height = 26.0;
 			clr.Padding = new Thickness(11.0, 0.0, 11.0, 0.0);
@@ -6577,24 +6879,24 @@ private void ImmTick()
 				cm.Opened += delegate
 				{
 					cm.Items.Clear();
-					cm.Items.Add(MakeMenuItem("重命名…", delegate
+					cm.Items.Add(MakeMenuItem(Loc.T("重命名…"), delegate
 					{
 						RenameGroup(gidCap);
 					}));
-					cm.Items.Add(MakeMenuItem((IsPrivateGroup(gidCap) ? "取消隐私（内容回到全部视频）" : "设为隐私列表（从全部视频隐藏）"), delegate
+					cm.Items.Add(MakeMenuItem((IsPrivateGroup(gidCap) ? Loc.T("取消隐私（内容回到全部视频）") : Loc.T("设为隐私列表（从全部视频隐藏）")), delegate
 					{
 						ToggleGroupPrivate(gidCap);
 					}));
-					cm.Items.Add(MakeMenuItem("上移一位", delegate
+					cm.Items.Add(MakeMenuItem(Loc.T("上移一位"), delegate
 					{
 						ShiftGroup(gidCap, -1);
 					}));
-					cm.Items.Add(MakeMenuItem("下移一位", delegate
+					cm.Items.Add(MakeMenuItem(Loc.T("下移一位"), delegate
 					{
 						ShiftGroup(gidCap, 1);
 					}));
 					cm.Items.Add(new Separator());
-					cm.Items.Add(MakeMenuItem("删除列表（视频不删）", delegate
+					cm.Items.Add(MakeMenuItem(Loc.T("删除列表（视频不删）"), delegate
 					{
 						DeleteGroup(gidCap);
 					}));
@@ -6706,7 +7008,7 @@ private void ImmTick()
 			int b = a + dir;
 			if (a < 0 || b < 0 || b >= groupIds.Count)
 			{
-				lblHint.Text = "已经到这一栏的" + ((dir < 0) ? "最上面" : "最下面") + "了";
+				lblHint.Text = Loc.T("已经到这一栏的") + ((dir < 0) ? Loc.T("最上面") : Loc.T("最下面")) + Loc.T("了");
 				return;
 			}
 			string id = groupIds[a];
@@ -6719,7 +7021,7 @@ private void ImmTick()
 			groupPriv[id] = pv;
 			SaveGroups();
 			BuildGroupNav();
-			lblHint.Text = "列表顺序已调整";
+			lblHint.Text = Loc.T("列表顺序已调整");
 		}
 		catch
 		{
@@ -6760,7 +7062,7 @@ private void ImmTick()
 			SaveGroups();
 			BuildGroupNav();
 			dragMovedGid = "1";
-			lblHint.Text = "列表顺序已调整（拖动「我的列表」里的条目即可重排）";
+			lblHint.Text = Loc.T("列表顺序已调整（拖动「我的列表」里的条目即可重排）");
 		}
 		catch
 		{
@@ -6836,7 +7138,7 @@ private void ImmTick()
 			SaveLibrary();
 			BuildGroupNav();
 			MpvLog("autogroup ok: " + path);
-			lblHint.Text = "已下载并入列表「" + GroupNameOf(gid) + "」：" + Path.GetFileName(path);
+			lblHint.Text = Loc.T("已下载并入列表「") + GroupNameOf(gid) + Loc.T("」：") + Path.GetFileName(path);
 		}
 		catch
 		{
@@ -6845,31 +7147,31 @@ private void ImmTick()
 
 	private void CreateGroup()
 	{
-		string nn = PromptText("新建列表", "新列表");
+		string nn = PromptText(Loc.T("新建列表"), Loc.T("新列表"));
 		if (string.IsNullOrEmpty(nn))
 		{
 			return;
 		}
 		if (groupNames.Contains(nn))
 		{
-			lblHint.Text = "已经有同名列表了：“" + nn + "”";
+			lblHint.Text = Loc.T("已经有同名列表了：“") + nn + "”";
 			return;
 		}
 		CreateGroupId(nn);
-		lblHint.Text = "已新建列表「" + nn + "」，右键视频 →「移动到列表」就能往里放";
+		lblHint.Text = Loc.T("已新建列表「") + nn + Loc.T("」，右键视频 →「移动到列表」就能往里放");
 	}
 
 	private void RenameGroup(string gid)
 	{
 		string oldName = GroupNameOf(gid);
-		string nn = PromptText("重命名列表", oldName);
+		string nn = PromptText(Loc.T("重命名列表"), oldName);
 		if (string.IsNullOrEmpty(nn) || nn == oldName)
 		{
 			return;
 		}
 		if (groupNames.Contains(nn))
 		{
-			lblHint.Text = "已经有同名列表了：“" + nn + "”";
+			lblHint.Text = Loc.T("已经有同名列表了：“") + nn + "”";
 			return;
 		}
 		int idx = groupIds.IndexOf(gid);
@@ -6881,7 +7183,7 @@ private void ImmTick()
 		SaveGroups();
 		BuildGroupNav();
 		ApplyFilter();
-		lblHint.Text = "列表已改名为「" + nn + "」";
+		lblHint.Text = Loc.T("列表已改名为「") + nn + "」";
 	}
 
 	private void ToggleGroupPrivate(string gid)
@@ -6896,13 +7198,13 @@ private void ImmTick()
 		BuildGroupNav();
 		ApplyFilter();
 		string nm = GroupNameOf(gid);
-		lblHint.Text = (IsPrivateGroup(gid) ? ("「" + nm + "」已设为隐私列表：里面的视频不再出现在全部视频、筛选和搜索里") : ("「" + nm + "」已取消隐私，内容重新回到全部视频"));
+		lblHint.Text = (IsPrivateGroup(gid) ? ("「" + nm + Loc.T("」已设为隐私列表：里面的视频不再出现在全部视频、筛选和搜索里")) : ("「" + nm + Loc.T("」已取消隐私，内容重新回到全部视频")));
 	}
 
 	private void DeleteGroup(string gid)
 	{
 		string nm = GroupNameOf(gid);
-		if (System.Windows.MessageBox.Show("删除列表「" + nm + "」？\n视频文件不会被删除，只是移出这个列表。", "影匣", MessageBoxButton.OKCancel) != MessageBoxResult.OK)
+		if (System.Windows.MessageBox.Show(Loc.T("删除列表「") + nm + Loc.T("」？\n视频文件不会被删除，只是移出这个列表。"), Loc.T("影匣"), MessageBoxButton.OKCancel) != MessageBoxResult.OK)
 		{
 			return;
 		}
@@ -6940,7 +7242,7 @@ private void ImmTick()
 			}
 			ApplyFilter();
 		}
-		lblHint.Text = "已删除列表「" + nm + "」";
+		lblHint.Text = Loc.T("已删除列表「") + nm + "」";
 	}
 
 	private void MoveSelectedToGroup(string gidOrEmpty)
@@ -6961,7 +7263,7 @@ private void ImmTick()
 			SaveLibrary();
 			BuildGroupNav();
 			ApplyFilter();
-			lblHint.Text = (string.IsNullOrEmpty(gidOrEmpty) ? ("已移出列表：" + rows.Count + " 条") : ("已移到「" + GroupNameOf(gidOrEmpty) + "」：" + rows.Count + " 条"));
+			lblHint.Text = (string.IsNullOrEmpty(gidOrEmpty) ? (Loc.T("已移出列表：") + rows.Count + Loc.T(" 条")) : (Loc.T("已移到「") + GroupNameOf(gidOrEmpty) + "」：" + rows.Count + Loc.T(" 条")));
 		}
 		catch
 		{
@@ -6987,7 +7289,7 @@ private void ImmTick()
 			}
 			if (added > 0)
 			{
-				lblHint.Text = "已纳入下载库：" + added + " 个文件";
+				lblHint.Text = Loc.T("已纳入下载库：") + added + Loc.T(" 个文件");
 			}
 		}
 		catch
@@ -7122,7 +7424,7 @@ private void ImmTick()
 		if (p0 != null && p0.Tag is string) prev = (string)p0.Tag;
 		cboAddGroup.Items.Clear();
 		System.Windows.Controls.ComboBoxItem all = new System.Windows.Controls.ComboBoxItem();
-		all.Content = "未分组（全部视频）";
+		all.Content = Loc.T("未分组（全部视频）");
 		all.Tag = "";
 		cboAddGroup.Items.Add(all);
 		for (int i = 0; i < groupIds.Count && i < groupNames.Count; i++)
@@ -7150,7 +7452,7 @@ private void ImmTick()
 		System.Windows.Forms.OpenFileDialog dlg = new System.Windows.Forms.OpenFileDialog();
 		dlg.Multiselect = true;
 		dlg.Filter = BuildVideoFilter();
-		dlg.Title = "选择要纳入列表的视频文件";
+		dlg.Title = Loc.T("选择要纳入列表的视频文件");
 		if (dlg.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
 		int added = 0, dup = 0, bad = 0;
 		foreach (string f in dlg.FileNames)
@@ -7162,16 +7464,16 @@ private void ImmTick()
 		}
 		BuildGroupNav();
 		ApplyFilter();
-		string msg = "手动添加完成：新增 " + added + " 条";
-		if (dup > 0) msg += "，已存在 " + dup + " 条";
-		if (bad > 0) msg += "，跳过 " + bad + " 个非视频文件";
+		string msg = Loc.T("手动添加完成：新增 ") + added + Loc.T(" 条");
+		if (dup > 0) msg += Loc.T("，已存在 ") + dup + Loc.T(" 条");
+		if (bad > 0) msg += Loc.T("，跳过 ") + bad + Loc.T(" 个非视频文件");
 		if (lblHint != null) lblHint.Text = msg;
 	}
 
 	private void BrowseFolder()
 	{
 		using FolderBrowserDialog folderBrowserDialog = new FolderBrowserDialog();
-		folderBrowserDialog.Description = "选择要纳入媒体库的文件夹";
+		folderBrowserDialog.Description = Loc.T("选择要纳入媒体库的文件夹");
 		if (folderBrowserDialog.ShowDialog() == DialogResult.OK)
 		{
 			txtCustom.Text = folderBrowserDialog.SelectedPath;
@@ -7198,14 +7500,14 @@ private void ImmTick()
 		{
 			if (!Directory.Exists(text))
 			{
-				System.Windows.MessageBox.Show("文件夹不存在：\n" + text, "影匣");
+				System.Windows.MessageBox.Show(Loc.T("文件夹不存在：\n") + text, Loc.T("影匣"));
 				return;
 			}
 			list.Add(text);
 		}
 		if (list.Count == 0)
 		{
-			System.Windows.MessageBox.Show("至少勾选一个磁盘，或选择一个文件夹。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("至少勾选一个磁盘，或选择一个文件夹。"), Loc.T("影匣"));
 			return;
 		}
 		double result = 0.0;
@@ -7214,17 +7516,17 @@ private void ImmTick()
 		bool flag2 = chkUseMB.IsChecked == true;
 		if (!flag && !flag2)
 		{
-			System.Windows.MessageBox.Show("时长和大小两个条件都没勾。至少勾一个，不然没法筛。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("时长和大小两个条件都没勾。至少勾一个，不然没法筛。"), Loc.T("影匣"));
 			return;
 		}
 		if (flag && (!double.TryParse(txtMin.Text.Trim(), out result) || result < 0.0))
 		{
-			System.Windows.MessageBox.Show("时长阈值填个不小于 0 的数字。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("时长阈值填个不小于 0 的数字。"), Loc.T("影匣"));
 			return;
 		}
 		if (flag2 && (!double.TryParse(txtMB.Text.Trim(), out result2) || result2 < 0.0))
 		{
-			System.Windows.MessageBox.Show("大小阈值填个不小于 0 的数字。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("大小阈值填个不小于 0 的数字。"), Loc.T("影匣"));
 			return;
 		}
 		double num = result * 60.0;
@@ -7234,7 +7536,7 @@ private void ImmTick()
 		nsCache.Clear();
 		btnScan.IsEnabled = false;
 		bar.Value = 0.0;
-		lblHint.Text = "正在枚举目录…";
+		lblHint.Text = Loc.T("正在枚举目录…");
 		DoEvents();
 		int scanned = 0;
 		List<string> list2 = new List<string>();
@@ -7251,7 +7553,7 @@ private void ImmTick()
 			}
 			break;
 		}
-		lblHint.Text = "已枚举 " + list2.Count + " 个目录，正在识别…";
+		lblHint.Text = Loc.T("已枚举 ") + list2.Count + Loc.T(" 个目录，正在识别…");
 		DoEvents();
 		Dictionary<string, string> dictionary = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 		foreach (string item3 in list2)
@@ -7315,7 +7617,7 @@ private void ImmTick()
 				num3++;
 				if (num3 % 500 == 0)
 				{
-					lblHint.Text = "识别中… 已看 " + num3 + " 个文件";
+					lblHint.Text = Loc.T("识别中… 已看 ") + num3 + Loc.T(" 个文件");
 					DoEvents();
 				}
 				string extension = Path.GetExtension(text3);
@@ -7374,7 +7676,7 @@ private void ImmTick()
 		{
 			bar.Maximum = Math.Max(1, list3.Count);
 			bar.Value = 0.0;
-			lblHint.Text = "共 " + list3.Count + " 个候选，正在核对时长…";
+			lblHint.Text = Loc.T("共 ") + list3.Count + Loc.T(" 个候选，正在核对时长…");
 			DoEvents();
 			Dictionary<string, Seen> dictionary2 = new Dictionary<string, Seen>(StringComparer.OrdinalIgnoreCase);
 			foreach (DataRow row in table.Rows)
@@ -7431,7 +7733,7 @@ private void ImmTick()
 					if (num4 % 20 == 0 || num4 == list3.Count)
 					{
 						bar.Value = Math.Min(num4, bar.Maximum);
-						lblHint.Text = "核对时长 " + num4 + " / " + list3.Count + "（复用 " + num5 + " 条）";
+						lblHint.Text = Loc.T("核对时长 ") + num4 + " / " + list3.Count + Loc.T("（复用 ") + num5 + Loc.T(" 条）");
 						DoEvents();
 					}
 					double num7;
@@ -7468,7 +7770,7 @@ private void ImmTick()
 						dataRow3["Kind"] = item5.Kind;
 						dataRow3["Open"] = item5.Open ?? "";
 						object obj5 = (dataRow3["Played"] = (dictionary3.ContainsKey(item5.Path) ? dictionary3[item5.Path] : DBNull.Value));
-						dataRow3["PlayedShort"] = ((obj5 == DBNull.Value) ? "" : ("看过 " + ((DateTime)obj5).ToString("MM-dd HH:mm")));
+						dataRow3["PlayedShort"] = ((obj5 == DBNull.Value) ? "" : (Loc.T("看过 ") + ((DateTime)obj5).ToString("MM-dd HH:mm")));
 						if (dictionary4.ContainsKey(item5.Path))
 						{
 							dataRow3["Pos"] = dictionary4[item5.Path];
@@ -7494,7 +7796,7 @@ private void ImmTick()
 		scanning = false;
 		btnScan.IsEnabled = true;
 		bar.Value = bar.Maximum;
-		lblHint.Text = (cancelRequested ? "已停止（当前为已扫描部分）" : ("已入库 " + table.Rows.Count + " 条 · 共查 " + num3 + " 个文件"));
+		lblHint.Text = (cancelRequested ? Loc.T("已停止（当前为已扫描部分）") : (Loc.T("已入库 ") + table.Rows.Count + Loc.T(" 条 · 共查 ") + num3 + Loc.T(" 个文件")));
 		ApplyFilter();
 	}
 
@@ -7517,17 +7819,17 @@ private void ImmTick()
 		string text = (string)dataRowView["Path"];
 		bool flag = (string)dataRowView["Kind"] == "h";
 		dName.Text = (string)dataRowView["Name"];
-		dPath.Text = (flag ? (text + "\n（HLS 分片合集，双击按整部片处理）") : text);
+		dPath.Text = (flag ? (text + Loc.T("\n（HLS 分片合集，双击按整部片处理）")) : text);
 		dDur.Text = (string)dataRowView["Dur"];
 		dDurBig.Text = (string)dataRowView["Dur"];
 		double num = Convert.ToDouble(dataRowView["MB"]);
 		dSize.Text = ((num >= 1024.0) ? ((num / 1024.0).ToString("N2") + " GB") : (num.ToString("N1") + " MB"));
 		dTime.Text = ((DateTime)dataRowView["Modified"]).ToString("yyyy-MM-dd HH:mm");
-		string text3 = ((dataRowView["Played"] == DBNull.Value) ? "还没播放过" : ((DateTime)dataRowView["Played"]).ToString("yyyy-MM-dd HH:mm"));
+		string text3 = ((dataRowView["Played"] == DBNull.Value) ? Loc.T("还没播放过") : ((DateTime)dataRowView["Played"]).ToString("yyyy-MM-dd HH:mm"));
 		double num2 = Convert.ToDouble(dataRowView["Pos"]);
 		if (num2 >= 20.0)
 		{
-			text3 = text3 + "    ·    上次看到 " + ClockText(num2) + "，下次自动续播";
+			text3 = text3 + Loc.T("    ·    上次看到 ") + ClockText(num2) + Loc.T("，下次自动续播");
 		}
 		dPlayed.Text = text3;
 		if (flag)
@@ -7539,8 +7841,8 @@ private void ImmTick()
 			string text2 = Path.GetExtension(text).TrimStart('.').ToUpperInvariant();
 			dExt.Text = ((text2.Length > 0) ? text2 : "VIDEO");
 		}
-		btnFav.Content = (((bool)dataRowView["Fav"]) ? "取消收藏" : "加入收藏");
-		btnDelete.Content = (flag ? "删除整部（含分片）" : "移到回收站");
+		btnFav.Content = (((bool)dataRowView["Fav"]) ? Loc.T("取消收藏") : Loc.T("加入收藏"));
+		btnDelete.Content = (flag ? Loc.T("删除整部（含分片）") : Loc.T("移到回收站"));
 		metaGuard = true;
 		int num3 = Convert.ToInt32(dataRowView["Rating"]);
 		cmbRate.SelectedIndex = ((num3 < 0 || num3 > 5) ? 0 : num3);
@@ -7577,7 +7879,7 @@ private void ImmTick()
 			text = ((r["Open"] == DBNull.Value) ? "" : ((string)r["Open"]));
 			if (string.IsNullOrEmpty(text) || !File.Exists(text))
 			{
-				System.Windows.MessageBox.Show("这个目录里找不到 .m3u8 播放清单，可能已被改动。\n\n" + (string)r["Path"], "影匣");
+				System.Windows.MessageBox.Show(Loc.T("这个目录里找不到 .m3u8 播放清单，可能已被改动。\n\n") + (string)r["Path"], Loc.T("影匣"));
 				return;
 			}
 		}
@@ -7619,7 +7921,7 @@ private void ImmTick()
 		try
 		{
 			r["Played"] = DateTime.Now;
-			r["PlayedShort"] = "看过 " + DateTime.Now.ToString("MM-dd HH:mm");
+			r["PlayedShort"] = Loc.T("看过 ") + DateTime.Now.ToString("MM-dd HH:mm");
 			table.AcceptChanges();
 			SaveLibrary();
 			ShowDetail();
@@ -7826,7 +8128,7 @@ private void ImmTick()
 		}
 		catch
 		{
-			System.Windows.MessageBox.Show(hls ? ("没有能直接打开 .m3u8 的程序。装个 VLC（或 PotPlayer），把 .m3u8 关联给它，就能整部播放了。\n\n" + path) : ("没有能打开该格式的播放器：\n" + path), "影匣");
+			System.Windows.MessageBox.Show(hls ? (Loc.T("没有能直接打开 .m3u8 的程序。装个 VLC（或 PotPlayer），把 .m3u8 关联给它，就能整部播放了。\n\n") + path) : (Loc.T("没有能打开该格式的播放器：\n") + path), Loc.T("影匣"));
 		}
 	}
 
@@ -8081,7 +8383,7 @@ private void ImmTick()
 				return;
 			}
 			int n = SelectedRows().Count;
-			lblSel.Text = ((n > 1) ? ("已选 " + n + " 条 · 右键批量移动 / 删除，Delete 直接删") : "");
+			lblSel.Text = ((n > 1) ? (Loc.T("已选 ") + n + Loc.T(" 条 · 右键批量移动 / 删除，Delete 直接删")) : "");
 		}
 		catch
 		{
@@ -8125,64 +8427,64 @@ private void ImmTick()
 	{
 		System.Windows.Controls.ContextMenu contextMenu = new System.Windows.Controls.ContextMenu();
 		contextMenu.Padding = new Thickness(0.0, 4.0, 0.0, 4.0);
-		contextMenu.Items.Add(MakeMenuItem("播放（从上次位置继续）", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("播放（从上次位置继续）"), delegate
 		{
 			PlayRow(CurrentRow(), resume: true);
 		}));
-		contextMenu.Items.Add(MakeMenuItem("从头播放", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("从头播放"), delegate
 		{
 			PlayRow(CurrentRow(), resume: false);
 		}));
-		contextMenu.Items.Add(MakeMenuItem("内嵌预览", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("内嵌预览"), delegate
 		{
 			PreviewRow(CurrentRow());
 		}));
 		contextMenu.Items.Add(new Separator());
-		contextMenu.Items.Add(MakeMenuItem("在文件夹中显示", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("在文件夹中显示"), delegate
 		{
 			RevealSelected();
 		}));
-		contextMenu.Items.Add(MakeMenuItem("复制完整路径", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("复制完整路径"), delegate
 		{
 			CopySelectedPaths();
 		}));
 		contextMenu.Items.Add(new Separator());
 		System.Windows.Controls.MenuItem miMove = new System.Windows.Controls.MenuItem();
-		miMove.Header = "移动到列表";
+		miMove.Header = Loc.T("移动到列表");
 		miMove.Padding = new Thickness(14.0, 6.0, 18.0, 6.0);
 		miMove.FontSize = 14.5;
 		contextMenu.Items.Add(miMove);
-		contextMenu.Items.Add(MakeMenuItem("收藏 / 取消收藏", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("收藏 / 取消收藏"), delegate
 		{
 			ToggleFavSelected();
 		}));
-		contextMenu.Items.Add(MakeMenuItem("重命名…  F2", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("重命名…  F2"), delegate
 		{
 			RenameSelected();
 		}));
-		contextMenu.Items.Add(MakeMenuItem("批量重命名…", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("批量重命名…"), delegate
 		{
 			RenameBatch();
 		}));
-		contextMenu.Items.Add(MakeMenuItem("导出当前列表 CSV…", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("导出当前列表 CSV…"), delegate
 		{
 			ExportCsv();
 		}));
-		contextMenu.Items.Add(MakeMenuItem("从索引备份恢复…", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("从索引备份恢复…"), delegate
 		{
 			RestoreBackup();
 		}));
 		contextMenu.Items.Add(new Separator());
-		contextMenu.Items.Add(MakeMenuItem("选择全部（Ctrl+A）", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("选择全部（Ctrl+A）"), delegate
 		{
 			SelectAllRows();
 		}));
-		contextMenu.Items.Add(MakeMenuItem("取消选择", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("取消选择"), delegate
 		{
 			grid.UnselectAll();
 			icons.UnselectAll();
 		}));
-		contextMenu.Items.Add(MakeMenuItem("移到回收站  Delete", delegate
+		contextMenu.Items.Add(MakeMenuItem(Loc.T("移到回收站  Delete"), delegate
 		{
 			DeleteSelected();
 		}));
@@ -8191,12 +8493,12 @@ private void ImmTick()
 			int count = SelectedRows().Count;
 			miMove.Items.Clear();
 			System.Windows.Controls.MenuItem miNewG = new System.Windows.Controls.MenuItem();
-			miNewG.Header = "＋ 新建列表并移入…";
+			miNewG.Header = Loc.T("＋ 新建列表并移入…");
 			miNewG.Padding = new Thickness(14.0, 6.0, 18.0, 6.0);
 			miNewG.FontSize = 14.5;
 			miNewG.Click += delegate
 			{
-				string nn = PromptText("新建列表", "新列表");
+				string nn = PromptText(Loc.T("新建列表"), Loc.T("新列表"));
 				if (string.IsNullOrEmpty(nn))
 				{
 					return;
@@ -8225,7 +8527,7 @@ private void ImmTick()
 			if (groupIds.Count > 0)
 			{
 				miMove.Items.Add(new Separator());
-				miMove.Items.Add(MakeMenuItem("移出列表", delegate
+				miMove.Items.Add(MakeMenuItem(Loc.T("移出列表"), delegate
 				{
 					MoveSelectedToGroup("");
 				}));
@@ -8237,12 +8539,12 @@ private void ImmTick()
 				if (menuItem != null)
 				{
 					string text = (menuItem.Header as string) ?? "";
-					bool flag = text.StartsWith("在文件夹", StringComparison.Ordinal) || text.StartsWith("重命名", StringComparison.Ordinal);
-					if (text.StartsWith("选择全部", StringComparison.Ordinal) || text == "取消选择")
+					bool flag = text.StartsWith(Loc.T("在文件夹"), StringComparison.Ordinal) || text.StartsWith(Loc.T("重命名"), StringComparison.Ordinal);
+					if (text.StartsWith(Loc.T("选择全部"), StringComparison.Ordinal) || text == Loc.T("取消选择"))
 					{
 						menuItem.IsEnabled = true;
 					}
-					else if (text.StartsWith("批量", StringComparison.Ordinal))
+					else if (text.StartsWith(Loc.T("批量"), StringComparison.Ordinal))
 					{
 						menuItem.IsEnabled = (count >= 2);
 					}
@@ -8299,7 +8601,7 @@ private void ImmTick()
 		try
 		{
 			System.Windows.Clipboard.SetText(stringBuilder.ToString().TrimEnd('\r', '\n'));
-			lblHint.Text = "已复制 " + list.Count + " 条完整路径";
+			lblHint.Text = Loc.T("已复制 ") + list.Count + Loc.T(" 条完整路径");
 		}
 		catch
 		{
@@ -8331,7 +8633,7 @@ private void ImmTick()
 		SaveLibrary();
 		ShowDetail();
 		ApplyFilter();
-		lblHint.Text = (flag2 ? ("已收藏 " + list.Count + " 条") : ("已取消收藏 " + list.Count + " 条"));
+		lblHint.Text = (flag2 ? (Loc.T("已收藏 ") + list.Count + Loc.T(" 条")) : (Loc.T("已取消收藏 ") + list.Count + Loc.T(" 条")));
 	}
 
 	private void RenameSelected()
@@ -8344,12 +8646,12 @@ private void ImmTick()
 		DataRowView dataRowView = list[0];
 		if ((string)dataRowView["Kind"] == "h")
 		{
-			System.Windows.MessageBox.Show("HLS 分片合集的名称来自文件夹，改不了。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("HLS 分片合集的名称来自文件夹，改不了。"), Loc.T("影匣"));
 			return;
 		}
 		string text = (string)dataRowView["Path"];
 		string fileName = Path.GetFileName(text);
-		string text2 = Microsoft.VisualBasic.Interaction.InputBox("新文件名（扩展名可留可不留）：", "重命名", fileName, -1, -1);
+		string text2 = Microsoft.VisualBasic.Interaction.InputBox(Loc.T("新文件名（扩展名可留可不留）："), Loc.T("重命名"), fileName, -1, -1);
 		if (string.IsNullOrEmpty(text2))
 		{
 			return;
@@ -8357,7 +8659,7 @@ private void ImmTick()
 		text2 = text2.Trim();
 		if (text2.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
 		{
-			System.Windows.MessageBox.Show("文件名里有不允许的字符。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("文件名里有不允许的字符。"), Loc.T("影匣"));
 			return;
 		}
 		if (Path.GetExtension(text2).Length == 0)
@@ -8371,7 +8673,7 @@ private void ImmTick()
 		string text3 = Path.Combine(Path.GetDirectoryName(text), text2);
 		if (File.Exists(text3))
 		{
-			System.Windows.MessageBox.Show("同目录已有同名文件：\n" + text2, "影匣");
+			System.Windows.MessageBox.Show(Loc.T("同目录已有同名文件：\n") + text2, Loc.T("影匣"));
 			return;
 		}
 		try
@@ -8385,11 +8687,11 @@ private void ImmTick()
 			SaveLibrary();
 			ShowDetail();
 			ApplyFilter();
-			lblHint.Text = "已重命名为 " + text2 + "（缩略图下次扫描刷新）";
+			lblHint.Text = Loc.T("已重命名为 ") + text2 + Loc.T("（缩略图下次扫描刷新）");
 		}
 		catch (Exception ex)
 		{
-			System.Windows.MessageBox.Show("重命名失败：\n" + ex.Message, "影匣");
+			System.Windows.MessageBox.Show(Loc.T("重命名失败：\n") + ex.Message, Loc.T("影匣"));
 		}
 	}
 
@@ -8398,7 +8700,7 @@ private void ImmTick()
 		List<DataRowView> list = SelectedRows();
 		if (list.Count < 2)
 		{
-			System.Windows.MessageBox.Show("先在列表里选上要改名的多条（按住 Ctrl 或 Shift 点选）。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("先在列表里选上要改名的多条（按住 Ctrl 或 Shift 点选）。"), Loc.T("影匣"));
 			return;
 		}
 		List<DataRowView> list2 = new List<DataRowView>();
@@ -8418,10 +8720,10 @@ private void ImmTick()
 		});
 		if (list2.Count == 0)
 		{
-			System.Windows.MessageBox.Show("选中的全是 HLS 分片合集，名称来自文件夹，改不了。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("选中的全是 HLS 分片合集，名称来自文件夹，改不了。"), Loc.T("影匣"));
 			return;
 		}
-		string text = Microsoft.VisualBasic.Interaction.InputBox(string.Format("共 {0} 条待改名（{1} 条 HLS 自动跳过）。\n统一前缀（后面自动加 01、02…）：", list2.Count, num), "批量重命名", "视频", -1, -1);
+		string text = Microsoft.VisualBasic.Interaction.InputBox(string.Format(Loc.T("共 {0} 条待改名（{1} 条 HLS 自动跳过）。\n统一前缀（后面自动加 01、02…）："), list2.Count, num), Loc.T("批量重命名"), Loc.T("视频"), -1, -1);
 		if (string.IsNullOrEmpty(text))
 		{
 			return;
@@ -8429,11 +8731,11 @@ private void ImmTick()
 		text = text.Trim();
 		if (text.Length == 0 || text.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
 		{
-			System.Windows.MessageBox.Show("前缀里含不允许的字符。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("前缀里含不允许的字符。"), Loc.T("影匣"));
 			return;
 		}
 		int num2 = Math.Max(2, list2.Count.ToString().Length);
-		if (System.Windows.MessageBox.Show(string.Format("将把 {0} 条改名为「{1}01」「{1}02」…，确定？", list2.Count, text), "影匣", MessageBoxButton.OKCancel) != MessageBoxResult.OK)
+		if (System.Windows.MessageBox.Show(string.Format(Loc.T("将把 {0} 条改名为「{1}01」「{1}02」…，确定？"), list2.Count, text), Loc.T("影匣"), MessageBoxButton.OKCancel) != MessageBoxResult.OK)
 		{
 			return;
 		}
@@ -8480,7 +8782,7 @@ private void ImmTick()
 		catch
 		{
 		}
-		lblHint.Text = string.Format("批量重命名完成：成功 {0} 条{1}　例：{2}", num3, (num4 > 0) ? ("，失败 " + num4 + " 条") : "", text2);
+		lblHint.Text = string.Format(Loc.T("批量重命名完成：成功 {0} 条{1}　例：{2}"), num3, (num4 > 0) ? (Loc.T("，失败 ") + num4 + Loc.T(" 条")) : "", text2);
 	}
 
 	private string FindSubtitle(string mediaPath)
@@ -8547,11 +8849,11 @@ private void ImmTick()
 			}
 			if (num < 0 || num + 1 >= view.Count)
 			{
-				lblHint.Text = "列表播到末尾了";
+				lblHint.Text = Loc.T("列表播到末尾了");
 				return;
 			}
 			DataRowView dataRowView = view[num + 1];
-			lblHint.Text = "自动连播 → " + (string)dataRowView["Name"];
+			lblHint.Text = Loc.T("自动连播 → ") + (string)dataRowView["Name"];
 			PreviewRow(dataRowView);
 		}
 		catch
@@ -8578,17 +8880,17 @@ private void ImmTick()
 			}
 			string text2 = Path.Combine(text, DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".png");
 			SendMpv("{\"command\":[\"screenshot-to-file\"," + JsonStr(text2) + ",\"video\"]}");
-			lblHint.Text = "已截图 → shots\\" + Path.GetFileName(text2);
+			lblHint.Text = Loc.T("已截图 → shots\\") + Path.GetFileName(text2);
 			return;
 		}
-		lblHint.Text = "这条走的是系统播放内核，抓不到帧";
+		lblHint.Text = Loc.T("这条走的是系统播放内核，抓不到帧");
 	}
 
 	private void ExportM3u()
 	{
 		if (view.Count == 0)
 		{
-			System.Windows.MessageBox.Show("当前列表是空的。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("当前列表是空的。"), Loc.T("影匣"));
 			return;
 		}
 		Microsoft.Win32.SaveFileDialog saveFileDialog = new Microsoft.Win32.SaveFileDialog();
@@ -8618,11 +8920,11 @@ private void ImmTick()
 		try
 		{
 			File.WriteAllText(saveFileDialog.FileName, stringBuilder.ToString(), new UTF8Encoding(false));
-			lblHint.Text = "已导出播放列表 " + view.Count + " 条";
+			lblHint.Text = Loc.T("已导出播放列表 ") + view.Count + Loc.T(" 条");
 		}
 		catch (Exception ex)
 		{
-			System.Windows.MessageBox.Show("导出失败：\n" + ex.Message, "影匣");
+			System.Windows.MessageBox.Show(Loc.T("导出失败：\n") + ex.Message, Loc.T("影匣"));
 		}
 	}
 
@@ -8650,7 +8952,7 @@ private void ImmTick()
 		{
 			if (Directory.Exists(paths[0]))
 			{
-				lblHint.Text = "拖的是文件夹，请用左下「选择文件夹」把它加进扫描范围";
+				lblHint.Text = Loc.T("拖的是文件夹，请用左下「选择文件夹」把它加进扫描范围");
 			}
 			return;
 		}
@@ -8678,11 +8980,11 @@ private void ImmTick()
 					break;
 				}
 			}
-			lblHint.Text = "已加入媒体库：" + Path.GetFileName(text);
+			lblHint.Text = Loc.T("已加入媒体库：") + Path.GetFileName(text);
 		}
 		catch (Exception ex)
 		{
-			lblHint.Text = "拖入失败：" + ex.Message;
+			lblHint.Text = Loc.T("拖入失败：") + ex.Message;
 		}
 	}
 
@@ -8720,11 +9022,11 @@ private void ImmTick()
 		}
 		if (list.Count == 0)
 		{
-			System.Windows.MessageBox.Show("没有可清理的重复项。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("没有可清理的重复项。"), Loc.T("影匣"));
 			return;
 		}
-		string text = "共 " + num + " 组重复，每组保留修改时间最新的一份。\n\n将把 " + list.Count + " 条移到回收站，可释放约 " + SizeText(num2) + "。\n回收站里随时能还原。";
-		if (System.Windows.MessageBox.Show(text + "\n\n确定执行？", "清理重复文件", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+		string text = Loc.T("共 ") + num + Loc.T(" 组重复，每组保留修改时间最新的一份。\n\n将把 ") + list.Count + Loc.T(" 条移到回收站，可释放约 ") + SizeText(num2) + Loc.T("。\n回收站里随时能还原。");
+		if (System.Windows.MessageBox.Show(text + Loc.T("\n\n确定执行？"), Loc.T("清理重复文件"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
 		{
 			return;
 		}
@@ -8756,10 +9058,10 @@ private void ImmTick()
 		ShowDetail();
 		ApplyFilter();
 		UpdateStats();
-		lblHint.Text = "已清理 " + num3 + " 条重复" + ((num4 > 0) ? ("，" + num4 + " 条失败") : "");
+		lblHint.Text = Loc.T("已清理 ") + num3 + Loc.T(" 条重复") + ((num4 > 0) ? ("，" + num4 + Loc.T(" 条失败")) : "");
 		if (num4 > 0)
 		{
-			System.Windows.MessageBox.Show(num4 + " 条没能移动，通常是被播放器或下载工具占用着。", "影匣");
+			System.Windows.MessageBox.Show(num4 + Loc.T(" 条没能移动，通常是被播放器或下载工具占用着。"), Loc.T("影匣"));
 		}
 	}
 
@@ -8770,8 +9072,8 @@ private void ImmTick()
 		{
 			return;
 		}
-		string text = ((list.Count == 1) ? ("把这条视频移到回收站？\n\n" + (string)list[0]["Path"]) : ("把这 " + list.Count + " 条视频都移到回收站？"));
-		if (System.Windows.MessageBox.Show(text + "\n\n回收站里可以还原。", "移入回收站", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
+		string text = ((list.Count == 1) ? (Loc.T("把这条视频移到回收站？\n\n") + (string)list[0]["Path"]) : (Loc.T("把这 ") + list.Count + Loc.T(" 条视频都移到回收站？")));
+		if (System.Windows.MessageBox.Show(text + Loc.T("\n\n回收站里可以还原。"), Loc.T("移入回收站"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
 		{
 			return;
 		}
@@ -8802,10 +9104,10 @@ private void ImmTick()
 		SaveLibrary();
 		ShowDetail();
 		ApplyFilter();
-		lblHint.Text = "已移入回收站 " + num + " 条" + ((num2 > 0) ? ("，" + num2 + " 条失败（可能被占用）") : "");
+		lblHint.Text = Loc.T("已移入回收站 ") + num + Loc.T(" 条") + ((num2 > 0) ? ("，" + num2 + Loc.T(" 条失败（可能被占用）")) : "");
 		if (num2 > 0)
 		{
-			System.Windows.MessageBox.Show(num2 + " 条没能删除，通常是被播放器占用着。关掉播放器再试一次。", "影匣");
+			System.Windows.MessageBox.Show(num2 + Loc.T(" 条没能删除，通常是被播放器占用着。关掉播放器再试一次。"), Loc.T("影匣"));
 		}
 	}
 
@@ -8892,7 +9194,7 @@ private void ImmTick()
 			SaveLibrary();
 			metaGuard = false;
 			ApplyFilter();
-			lblHint.Text = "已保存这条的评分 / 标签 / 备注";
+			lblHint.Text = Loc.T("已保存这条的评分 / 标签 / 备注");
 		}
 		catch
 		{
@@ -8913,7 +9215,7 @@ private void ImmTick()
 	{
 		if (view.Count == 0)
 		{
-			System.Windows.MessageBox.Show("当前列表是空的，没东西可导。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("当前列表是空的，没东西可导。"), Loc.T("影匣"));
 			return;
 		}
 		Microsoft.Win32.SaveFileDialog saveFileDialog = new Microsoft.Win32.SaveFileDialog();
@@ -8946,11 +9248,11 @@ private void ImmTick()
 		try
 		{
 			File.WriteAllText(saveFileDialog.FileName, stringBuilder.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
-			lblHint.Text = "已导出 " + view.Count + " 条 → " + Path.GetFileName(saveFileDialog.FileName);
+			lblHint.Text = Loc.T("已导出 ") + view.Count + Loc.T(" 条 → ") + Path.GetFileName(saveFileDialog.FileName);
 		}
 		catch (Exception ex)
 		{
-			System.Windows.MessageBox.Show("导出失败：\n" + ex.Message, "影匣");
+			System.Windows.MessageBox.Show(Loc.T("导出失败：\n") + ex.Message, Loc.T("影匣"));
 		}
 	}
 
@@ -8959,10 +9261,10 @@ private void ImmTick()
 		string libraryPath = LibraryPath;
 		if (libraryPath == null || !File.Exists(BackupPath))
 		{
-			System.Windows.MessageBox.Show("还没有索引备份（程序在第一次改写索引前会自动留一份 library.bak.tsv）。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("还没有索引备份（程序在第一次改写索引前会自动留一份 library.bak.tsv）。"), Loc.T("影匣"));
 			return;
 		}
-		if (System.Windows.MessageBox.Show("用上次启动时的索引备份覆盖当前索引？\n\n当前库里的收藏 / 评分 / 标签 / 备注都会回到备份那一刻的状态。", "恢复索引", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+		if (System.Windows.MessageBox.Show(Loc.T("用上次启动时的索引备份覆盖当前索引？\n\n当前库里的收藏 / 评分 / 标签 / 备注都会回到备份那一刻的状态。"), Loc.T("恢复索引"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
 		{
 			return;
 		}
@@ -8974,11 +9276,11 @@ private void ImmTick()
 			LoadLibrary();
 			ApplyFilter();
 			ShowDetail();
-			lblHint.Text = "已从备份恢复索引：" + table.Rows.Count + " 条";
+			lblHint.Text = Loc.T("已从备份恢复索引：") + table.Rows.Count + Loc.T(" 条");
 		}
 		catch (Exception ex)
 		{
-			System.Windows.MessageBox.Show("恢复失败：\n" + ex.Message, "影匣");
+			System.Windows.MessageBox.Show(Loc.T("恢复失败：\n") + ex.Message, Loc.T("影匣"));
 		}
 	}
 
@@ -9124,18 +9426,18 @@ private void ImmTick()
 	{
 		if (!EnsureYtdlp())
 		{
-			System.Windows.MessageBox.Show("这个链接要联网解析（B站 / 抖音），但解析组件解压失败。\n\n请确认目录可写：\n" + Path.GetDirectoryName(MpvEngineFile), "影匣");
+			System.Windows.MessageBox.Show(Loc.T("这个链接要联网解析（B站 / 抖音），但解析组件解压失败。\n\n请确认目录可写：\n") + Path.GetDirectoryName(MpvEngineFile), Loc.T("影匣"));
 			return;
 		}
 		bool bili = IsBiliUrl(url);
 		bool dy = IsDouyinUrl(url);
 		if (!bili && !dy)
 		{
-			System.Windows.MessageBox.Show("这是个网页地址，只支持能解析的站点。\n\n目前支持：哔哩哔哩（b23.tv / bilibili.com）、抖音（v.douyin.com / douyin.com），以及直链 .m3u8 / .mp4 / .flv / .ts / .webm / .mkv / .mov。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("这是个网页地址，只支持能解析的站点。\n\n目前支持：哔哩哔哩（b23.tv / bilibili.com）、抖音（v.douyin.com / douyin.com），以及直链 .m3u8 / .mp4 / .flv / .ts / .webm / .mkv / .mov。"), Loc.T("影匣"));
 			return;
 		}
-		lblHint.Text = bili ? "正在解析哔哩哔哩链接…" : "正在解析抖音链接…";
-		pvTitle.Text = (bili ? "哔哩哔哩 · 解析中" : "抖音 · 解析中");
+		lblHint.Text = bili ? Loc.T("正在解析哔哩哔哩链接…") : Loc.T("正在解析抖音链接…");
+		pvTitle.Text = (bili ? Loc.T("哔哩哔哩 · 解析中") : Loc.T("抖音 · 解析中"));
 		string u = url;
 		ThreadPool.QueueUserWorkItem(delegate
 		{
@@ -9159,14 +9461,14 @@ private void ImmTick()
 					int num = i + 1;
 					Window.Dispatcher.BeginInvoke(new Action(delegate
 					{
-						lblHint.Text = "这个节点连不上，正在换一批节点重试（第 " + num + " 次）…";
+						lblHint.Text = Loc.T("这个节点连不上，正在换一批节点重试（第 ") + num + Loc.T(" 次）…");
 					}));
 					lines = null;
 					Thread.Sleep(300);
 				}
 				if (lines == null && err == null)
 				{
-					err = "解析出的节点连不上（CDN 抽风），请再点一次链接按钮重试。";
+					err = Loc.T("解析出的节点连不上（CDN 抽风），请再点一次链接按钮重试。");
 				}
 			}
 			catch (Exception ex)
@@ -9177,9 +9479,9 @@ private void ImmTick()
 			{
 				if (lines == null || lines.Length == 0)
 				{
-					lblHint.Text = "解析失败";
-					pvTitle.Text = "解析失败 · " + ShortUrl(u);
-					System.Windows.MessageBox.Show("解析失败。\n\n" + (err ?? "未知原因") + "\n\n提示：B站 1080P 以上、抖音部分内容需要登录，可把浏览器 cookies 导出后放到引擎目录再用。", "影匣");
+					lblHint.Text = Loc.T("解析失败");
+					pvTitle.Text = Loc.T("解析失败 · ") + ShortUrl(u);
+					System.Windows.MessageBox.Show(Loc.T("解析失败。\n\n") + (err ?? Loc.T("未知原因")) + Loc.T("\n\n提示：B站 1080P 以上、抖音部分内容需要登录，可把浏览器 cookies 导出后放到引擎目录再用。"), Loc.T("影匣"));
 					return;
 				}
 				string text = bili ? "https://www.bilibili.com/" : "https://www.douyin.com/";
@@ -9189,7 +9491,7 @@ private void ImmTick()
 					extraMpvArgs = extraMpvArgs + "--audio-file=\"" + lines[1] + "\" ";
 				}
 				playAsMedia = true;
-				webLabel = (bili ? "哔哩哔哩 · 在线播放" : "抖音 · 在线播放");
+				webLabel = (bili ? Loc.T("哔哩哔哩 · 在线播放") : Loc.T("抖音 · 在线播放"));
 				PlayUrl(lines[0]);
 			}));
 		});
@@ -9224,7 +9526,7 @@ private void ImmTick()
 				catch
 				{
 				}
-				err = "解析超时（40 秒），网络可能不通";
+				err = Loc.T("解析超时（40 秒），网络可能不通");
 				return null;
 			}
 			text3 = task.Result;
@@ -9777,7 +10079,7 @@ window.addEventListener('message', function (e) {
 	{
 		if (lblZone != null)
 		{
-			lblZone.Text = (!webShowing ? "本地媒体库" : ((webWhich == "dy") ? "抖音" : ((webWhich == "gen") ? "浏览器" : "哔哩哔哩")));
+			lblZone.Text = (!webShowing ? Loc.T("本地媒体库") : ((webWhich == "dy") ? Loc.T("抖音") : ((webWhich == "gen") ? Loc.T("浏览器") : Loc.T("哔哩哔哩"))));
 		}
 		Visibility visibility = (webShowing ? Visibility.Collapsed : Visibility.Visible);
 		if (btnView != null)
@@ -9916,15 +10218,15 @@ window.addEventListener('message', function (e) {
 		histList.ItemsSource = histTable.DefaultView;
 		if (histTitle != null)
 		{
-			histTitle.Text = (bookmarks ? "收藏夹" : "浏览历史");
+			histTitle.Text = (bookmarks ? Loc.T("收藏夹") : Loc.T("浏览历史"));
 		}
 		if (histCount != null)
 		{
-			histCount.Text = histTable.Rows.Count + " 条 · 双击任意一条即可打开";
+			histCount.Text = histTable.Rows.Count + Loc.T(" 条 · 双击任意一条即可打开");
 		}
 		if (btnHistTab != null)
 		{
-			btnHistTab.Content = (bookmarks ? "历史记录" : "收藏夹");
+			btnHistTab.Content = (bookmarks ? Loc.T("历史记录") : Loc.T("收藏夹"));
 		}
 		histShowing = true;
 		histHost.Visibility = Visibility.Visible;
@@ -10026,7 +10328,7 @@ window.addEventListener('message', function (e) {
 			RefreshBmkStar();
 			if (webState != null)
 			{
-				webState.Text = (flag ? "已取消收藏" : "已加入收藏夹");
+				webState.Text = (flag ? Loc.T("已取消收藏") : Loc.T("已加入收藏夹"));
 			}
 		}
 		catch (Exception ex)
@@ -10264,7 +10566,7 @@ window.addEventListener('message', function (e) {
 				}
 				try
 				{
-					System.Windows.MessageBox.Show("手机上看已关闭。", "影匣", MessageBoxButton.OK, MessageBoxImage.Information);
+					System.Windows.MessageBox.Show(Loc.T("手机上看已关闭。"), Loc.T("影匣"), MessageBoxButton.OK, MessageBoxImage.Information);
 				}
 				catch
 				{
@@ -10274,19 +10576,19 @@ window.addEventListener('message', function (e) {
 			List<string> files = LanCollect();
 			if (files.Count == 0)
 			{
-				System.Windows.MessageBox.Show("库里没有可播的 m3u8 / mp4，先抓几个网页视频再来。", "手机上看", MessageBoxButton.OK, MessageBoxImage.Warning);
+				System.Windows.MessageBox.Show(Loc.T("库里没有可播的 m3u8 / mp4，先抓几个网页视频再来。"), Loc.T("手机上看"), MessageBoxButton.OK, MessageBoxImage.Warning);
 				return;
 			}
 			string err;
 			if (!LanCast.Start(files, out err))
 			{
-				System.Windows.MessageBox.Show("服务没起来：" + err, "手机上看", MessageBoxButton.OK, MessageBoxImage.Warning);
+				System.Windows.MessageBox.Show(Loc.T("服务没起来：") + err, Loc.T("手机上看"), MessageBoxButton.OK, MessageBoxImage.Warning);
 				return;
 			}
 			string url = LanCast.Url();
 			if (url.Length == 0)
 			{
-				System.Windows.MessageBox.Show("没检测到局域网 IP —— 电脑先连上 WiFi 或网线。", "手机上看", MessageBoxButton.OK, MessageBoxImage.Warning);
+				System.Windows.MessageBox.Show(Loc.T("没检测到局域网 IP —— 电脑先连上 WiFi 或网线。"), Loc.T("手机上看"), MessageBoxButton.OK, MessageBoxImage.Warning);
 				return;
 			}
 			if (txtLanUrl != null)
@@ -10302,7 +10604,7 @@ window.addEventListener('message', function (e) {
 				{
 				}
 			}
-			System.Windows.MessageBox.Show("已开启，手机和电脑连同一个 WiFi，Safari 打开：\n\n" + url + "\n\n（地址已填在设置里，按 Ctrl+C 直接复制）\n共 " + files.Count.ToString() + " 个可播。\n第一次开如果有 Windows 防火墙弹窗，点「允许访问」。\n再点一次这个按钮就是关掉。", "手机上看", MessageBoxButton.OK, MessageBoxImage.Information);
+			System.Windows.MessageBox.Show(Loc.T("已开启，手机和电脑连同一个 WiFi，Safari 打开：\n\n") + url + Loc.T("\n\n（地址已填在设置里，按 Ctrl+C 直接复制）\n共 ") + files.Count.ToString() + Loc.T(" 个可播。\n第一次开如果有 Windows 防火墙弹窗，点「允许访问」。\n再点一次这个按钮就是关掉。"), Loc.T("手机上看"), MessageBoxButton.OK, MessageBoxImage.Information);
 		}
 
 		private static string DlFileName(string url)
@@ -10482,7 +10784,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 }catch(e){ try{ window.chrome.webview.postMessage('vldy|'); }catch(x){} }
 })();";	private void SaveDouyinDirect(string title, string url)
 	{
-		string nm = string.IsNullOrEmpty(title) ? "抖音视频" : title;
+		string nm = string.IsNullOrEmpty(title) ? Loc.T("抖音视频") : title;
 		string bad = "\\/:*?\"<>|";
 		foreach (char ci in bad)
 		{
@@ -10491,7 +10793,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 		nm = nm.Trim();
 		if (nm.Length == 0)
 		{
-			nm = "抖音视频";
+			nm = Loc.T("抖音视频");
 		}
 		if (nm.Length > 44)
 		{
@@ -10515,7 +10817,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 		}
 		DlTouch();
 		ShowDlOverlay();
-		lblHint.Text = "已加入下载任务：" + dlItem.Name;
+		lblHint.Text = Loc.T("已加入下载任务：") + dlItem.Name;
 		MpvLog("save douyin direct queued: " + url.Substring(0, Math.Min(120, url.Length)));
 		dlItem.Status = "downloading";
 		DlItem it2 = dlItem;
@@ -10548,7 +10850,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 			}
 			if (string.IsNullOrEmpty(u) || (!IsBiliUrl(u) && !IsDouyinUrl(u)))
 			{
-				lblHint.Text = "当前页没有可下载的视频，先打开 B站 / 抖音 的视频页再点";
+				lblHint.Text = Loc.T("当前页没有可下载的视频，先打开 B站 / 抖音 的视频页再点");
 				return;
 			}
 			if (IsDouyinUrl(u))
@@ -10560,12 +10862,12 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 				catch
 				{
 				}
-				lblHint.Text = "正在识别当前抖音视频…";
+				lblHint.Text = Loc.T("正在识别当前抖音视频…");
 				return;
 			}
 			if (!EnsureYtdlp())
 			{
-				lblHint.Text = "解析组件解压失败，检查目录是否可写";
+				lblHint.Text = Loc.T("解析组件解压失败，检查目录是否可写");
 				return;
 			}
 			string site = (IsBiliUrl(u) ? "https://www.bilibili.com/" : "https://www.douyin.com/");
@@ -10578,7 +10880,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 			}
 			if (nm.Length == 0)
 			{
-				nm = "视频";
+				nm = Loc.T("视频");
 			}
 			if (nm.Length > 80)
 			{
@@ -10602,7 +10904,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 			}
 			DlTouch();
 			ShowDlOverlay();
-			lblHint.Text = "已加入下载任务：" + dlItem.Name;
+			lblHint.Text = Loc.T("已加入下载任务：") + dlItem.Name;
 			MpvLog("save video queued: " + u);
 			try
 			{
@@ -10701,7 +11003,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 			catch (Exception ex)
 			{
 				MpvLog("dl start err: " + ex.Message);
-				lblHint.Text = "下载启动失败：" + ex.Message;
+				lblHint.Text = Loc.T("下载启动失败：") + ex.Message;
 			}
 		}
 
@@ -10747,7 +11049,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 				string text = it.Name;
 				UiDo(delegate
 				{
-					lblHint.Text = "已下载：" + text;
+					lblHint.Text = Loc.T("已下载：") + text;
 				});
 			}
 			catch (Exception ex)
@@ -10764,7 +11066,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 				string text2 = ex.Message;
 				UiDo(delegate
 				{
-					lblHint.Text = "下载失败：" + text2;
+					lblHint.Text = Loc.T("下载失败：") + text2;
 				});
 			}
 		}
@@ -10865,7 +11167,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 					num++;
 					if (num >= 3)
 					{
-						throw new Exception("连接反复中断，已停止");
+						throw new Exception(Loc.T("连接反复中断，已停止"));
 					}
 					System.Threading.Thread.Sleep(800);
 				}
@@ -11006,7 +11308,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 			tries++;
 			if (tries >= 3)
 			{
-				throw new Exception("aria2 下载未完成，可能是链接已过期，重新点一次下载");
+				throw new Exception(Loc.T("aria2 下载未完成，可能是链接已过期，重新点一次下载"));
 			}
 			System.Threading.Thread.Sleep(1200);
 		}
@@ -11021,7 +11323,7 @@ window.chrome.webview.postMessage('vldy2|'+title+'|'+url);
 			}
 			if (!File.Exists(text))
 			{
-				throw new Exception("找不到 yt-dlp.exe");
+				throw new Exception(Loc.T("找不到 yt-dlp.exe"));
 			}
 			string directory = Path.GetDirectoryName(it.Path);
 			string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(it.Path);
@@ -11115,7 +11417,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 				}
 				if (flag2)
 				{
-					throw new Exception("已取消");
+					throw new Exception(Loc.T("已取消"));
 				}
 				process.WaitForExit();
 				process.WaitForExit();
@@ -11148,7 +11450,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 				string[] files = Directory.GetFiles(directory, fileNameWithoutExtension + ".*");
 				if (files.Length == 0)
 				{
-					throw new Exception("yt-dlp 没有产出文件");
+					throw new Exception(Loc.T("yt-dlp 没有产出文件"));
 				}
 				Array.Sort(files);
 				string text7 = files[files.Length - 1];
@@ -11874,7 +12176,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		ApplyLocalZone();
 		if (lblStats != null)
 		{
-			lblStats.Text = "网页模式    ·    历史 🕘 / 收藏 ☆ 在地址栏右边    ·    抓到的视频列在右下角，点一下交给内置播放器";
+			lblStats.Text = Loc.T("网页模式    ·    历史 🕘 / 收藏 ☆ 在地址栏右边    ·    抓到的视频列在右下角，点一下交给内置播放器");
 		}
 		if (webHost == null)
 		{
@@ -11902,15 +12204,15 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		}
 		webWhich = which;
 		ApplyDetailZoneExtras();
-		webTitle.Text = ((which == "dy") ? "抖音" : (which == "gen" ? "浏览器" : "哔哩哔哩"));
+		webTitle.Text = ((which == "dy") ? Loc.T("抖音") : (which == "gen" ? Loc.T("浏览器") : Loc.T("哔哩哔哩")));
 		if (urlBar != null) urlBar.Visibility = (((which == "gen") || (which == "bili")) ? Visibility.Visible : Visibility.Collapsed);
 		if (tabStrip != null) tabStrip.Visibility = ((which == "gen") ? Visibility.Visible : Visibility.Collapsed);
 		if (rowTabStrip != null) rowTabStrip.Height = new GridLength((which == "gen") ? 32.0 : 0.0);
 		if (txtUrl != null && ((which == "gen") || (which == "bili")) && string.IsNullOrEmpty(txtUrl.Text)) txtUrl.Text = ((which == "bili") ? "https://www.bilibili.com/" : (string.IsNullOrEmpty(webHomeUrl) ? "" : webHomeUrl));
-		webState.Text = "正在启动内核…";
+		webState.Text = Loc.T("正在启动内核…");
 		if (!EnsureWvLoader())
 		{
-			webState.Text = "缺少 WebView2 运行组件";
+			webState.Text = Loc.T("缺少 WebView2 运行组件");
 			return;
 		}
 		try
@@ -11939,7 +12241,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		}
 		catch (Exception ex)
 		{
-			webState.Text = (ex.Message.IndexOf("WebView2", StringComparison.OrdinalIgnoreCase) >= 0 || ex.Message.IndexOf("runtime", StringComparison.OrdinalIgnoreCase) >= 0) ? "网页区需要 WebView2 运行库（装一下 Microsoft Edge WebView2 Runtime）" : ("内核启动失败：" + ex.Message);
+			webState.Text = (ex.Message.IndexOf("WebView2", StringComparison.OrdinalIgnoreCase) >= 0 || ex.Message.IndexOf("runtime", StringComparison.OrdinalIgnoreCase) >= 0) ? Loc.T("网页区需要 WebView2 运行库（装一下 Microsoft Edge WebView2 Runtime）") : (Loc.T("内核启动失败：") + ex.Message);
 			MpvLog("webview fail: " + ex.Message);
 		}
 	}
@@ -12166,7 +12468,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 						int sp0 = rest0.IndexOf('|');
 						string got = (sp0 > 0) ? rest0.Substring(0, sp0) : rest0;
 						string watching = (sp0 > 0) ? rest0.Substring(sp0 + 1) : "";
-						lblHint.Text = "没敢下：识别到的是「" + got + "」，你在看的是「" + watching + "」。往下滑一条再点";
+						lblHint.Text = Loc.T("没敢下：识别到的是「") + got + Loc.T("」，你在看的是「") + watching + Loc.T("」。往下滑一条再点");
 						MpvLog("dy mismatch: got=" + got + " watch=" + watching);
 						return;
 					}
@@ -12174,7 +12476,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 					{
 						string rest = m.Substring(6);
 						int sp = rest.IndexOf('|');
-						string dyT = (sp > 0) ? rest.Substring(0, sp) : "抖音视频";
+						string dyT = (sp > 0) ? rest.Substring(0, sp) : Loc.T("抖音视频");
 						string dyU = (sp > 0) ? rest.Substring(sp + 1) : "";
 						if (dyU.Length > 10 && dyU.StartsWith("http", StringComparison.OrdinalIgnoreCase))
 						{
@@ -12182,13 +12484,13 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 						}
 						else
 						{
-							lblHint.Text = "没拿到抖音直链，稍等两秒再点一次";
+							lblHint.Text = Loc.T("没拿到抖音直链，稍等两秒再点一次");
 						}
 						return;
 					}
 					if (m.StartsWith("vldy|", StringComparison.Ordinal))
 					{
-						lblHint.Text = "没认出当前视频：抖音播放器还没加载出来，等画面出现再点一次";
+						lblHint.Text = Loc.T("没认出当前视频：抖音播放器还没加载出来，等画面出现再点一次");
 						return;
 					}
 					if (m.StartsWith("vldl|", StringComparison.Ordinal))
@@ -12212,7 +12514,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 					}
 					returnToWeb = true;
 					PlayUrl(link);
-					lblHint.Text = "已交给内置播放器（网页留在后台）";
+					lblHint.Text = Loc.T("已交给内置播放器（网页留在后台）");
 				}
 				catch (Exception ex3)
 				{
@@ -12266,7 +12568,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 				{
 					if (webState != null)
 					{
-						webState.Text = "已就绪";
+						webState.Text = Loc.T("已就绪");
 					}
 					if (txtUrl != null && webWhich == "gen")
 					{
@@ -12317,7 +12619,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		chip.Margin = new Thickness(0.0, 0.0, 6.0, 0.0);
 		chip.Cursor = System.Windows.Input.Cursors.Hand;
 		chip.Background = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(20, 0, 0, 0));
-		chip.ToolTip = "双击关闭这个标签，右键设为主页";
+		chip.ToolTip = Loc.T("双击关闭这个标签，右键设为主页");
 		{
 			System.Windows.Controls.ContextMenu cm = new System.Windows.Controls.ContextMenu();
 			cm.Padding = new Thickness(0.0, 4.0, 0.0, 4.0);
@@ -12333,7 +12635,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 					live = t.url;
 				}
 			};
-			cm.Items.Add(MakeMenuItem("把这一页设为主页", delegate
+			cm.Items.Add(MakeMenuItem(Loc.T("把这一页设为主页"), delegate
 			{
 				if (!string.IsNullOrEmpty(live))
 				{
@@ -12341,14 +12643,14 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 				}
 			}));
 			cm.Items.Add(new Separator());
-			cm.Items.Add(MakeMenuItem("设为主页：影匣本地主页", delegate { SetHome(""); }));
-			cm.Items.Add(MakeMenuItem("设为主页：WeTab 在线", delegate { SetHome("https://web.wetab.link/"); }));
+			cm.Items.Add(MakeMenuItem(Loc.T("设为主页：影匣本地主页"), delegate { SetHome(""); }));
+			cm.Items.Add(MakeMenuItem(Loc.T("设为主页：WeTab 在线"), delegate { SetHome("https://web.wetab.link/"); }));
 			cm.Items.Add(new Separator());
-			cm.Items.Add(MakeMenuItem("复制这个地址", delegate
+			cm.Items.Add(MakeMenuItem(Loc.T("复制这个地址"), delegate
 			{
 				try { System.Windows.Clipboard.SetText(live); } catch { }
 			}));
-			cm.Items.Add(MakeMenuItem("关闭这个标签", delegate { CloseGenTab(t); }));
+			cm.Items.Add(MakeMenuItem(Loc.T("关闭这个标签"), delegate { CloseGenTab(t); }));
 			chip.ContextMenu = cm;
 		}
 		System.Windows.Controls.TextBlock lbl = new System.Windows.Controls.TextBlock();
@@ -12357,7 +12659,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		lbl.TextTrimming = TextTrimming.CharacterEllipsis;
 		lbl.VerticalAlignment = VerticalAlignment.Center;
 		lbl.Foreground = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(122, 131, 148));
-		lbl.Text = "新标签";
+		lbl.Text = Loc.T("新标签");
 		chip.Child = lbl;
 		t.chip = chip;
 		t.label = lbl;
@@ -12467,7 +12769,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		}
 		if (!IsLink(text))
 		{
-			lblHint.Text = "这不是链接";
+			lblHint.Text = Loc.T("这不是链接");
 			return;
 		}
 		if (!playAsMedia && !IsMediaLink(text))
@@ -12478,7 +12780,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		playAsMedia = false;
 		bool forceHls = text.ToLowerInvariant().Contains(".m3u8");
 		previewRow = null;
-		pvTitle.Text = ((webLabel != null) ? webLabel : ("网络流 · " + ShortUrl(text)));
+		pvTitle.Text = ((webLabel != null) ? webLabel : (Loc.T("网络流 · ") + ShortUrl(text)));
 		pvTime.Text = "00:00 / --:--";
 		pvSeek.Value = 0.0;
 		pvSeek.Maximum = 1.0;
@@ -12496,7 +12798,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		}
 		if (!File.Exists(MpvEngineFile))
 		{
-			lblHint.Text = "首次使用内嵌引擎，正在准备解码器…";
+			lblHint.Text = Loc.T("首次使用内嵌引擎，正在准备解码器…");
 			string captured = text;
 			bool capturedHls = forceHls;
 			ThreadPool.QueueUserWorkItem(delegate
@@ -12510,7 +12812,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 					}
 					else
 					{
-						lblHint.Text = "内嵌引擎不可用，播不了网络流";
+						lblHint.Text = Loc.T("内嵌引擎不可用，播不了网络流");
 					}
 				}));
 			});
@@ -12523,7 +12825,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		catch (Exception ex)
 		{
 			MpvLog("surface create failed: " + ex.Message);
-			lblHint.Text = "画面容器创建失败";
+			lblHint.Text = Loc.T("画面容器创建失败");
 			return;
 		}
 		DispatcherTimer dispatcherTimer = new DispatcherTimer();
@@ -12541,18 +12843,18 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 				}
 				dispatcherTimer.Stop();
 				dispatcherTimer.Tick -= handler;
-				lblHint.Text = "画面容器超时";
+				lblHint.Text = Loc.T("画面容器超时");
 				return;
 			}
 			dispatcherTimer.Stop();
 			dispatcherTimer.Tick -= handler;
 			if (!StartMpv(text, 0.0, forceHls))
 			{
-				lblHint.Text = "网络流启动失败（地址失效或需要鉴权）";
-				pvTitle.Text = "打不开 · " + ShortUrl(text);
+				lblHint.Text = Loc.T("网络流启动失败（地址失效或需要鉴权）");
+				pvTitle.Text = Loc.T("打不开 · ") + ShortUrl(text);
 				return;
 			}
-			lblHint.Text = "网络流播放中";
+			lblHint.Text = Loc.T("网络流播放中");
 			if (pvTimer == null)
 			{
 				pvTimer = new DispatcherTimer();
@@ -12584,7 +12886,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		curPlayFile = text;
 		if (!File.Exists(text))
 		{
-			System.Windows.MessageBox.Show("文件已不在原处：\n" + text, "影匣");
+			System.Windows.MessageBox.Show(Loc.T("文件已不在原处：\n") + text, Loc.T("影匣"));
 			return;
 		}
 		previewRow = r;
@@ -12613,7 +12915,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		}
 		catch (Exception ex)
 		{
-			pvTitle.Text = "打不开：" + ex.Message;
+			pvTitle.Text = Loc.T("打不开：") + ex.Message;
 			return;
 		}
 		if (pvTimer == null)
@@ -12708,7 +13010,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 
 	private void PreviewFailed()
 	{
-		pvTitle.Text = "系统解码器放不了这个格式 —— 点右边「用 PotPlayer 播」";
+		pvTitle.Text = Loc.T("系统解码器放不了这个格式 —— 点右边「用 PotPlayer 播」");
 		btnPvPlay.Content = "▶";
 	}
 
@@ -12850,7 +13152,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 			{
 			}
 		}
-		lblHint.Text = "自动追踪已开启，监控 " + watchers.Count + " 个文件夹";
+		lblHint.Text = Loc.T("自动追踪已开启，监控 ") + watchers.Count + " " + Loc.T("个文件夹");
 	}
 
 	private void QueueWatch(string path)
@@ -12976,7 +13278,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 			table.AcceptChanges();
 			SaveLibrary();
 			ApplyFilter();
-			lblHint.Text = "自动追踪：新增 " + num + " 条" + ((num2 > 0) ? ("，移除 " + num2 + " 条") : "");
+			lblHint.Text = Loc.T("自动追踪：新增 ") + num + Loc.T(" 条") + ((num2 > 0) ? (Loc.T("，移除 ") + num2 + Loc.T(" 条")) : "");
 		}
 	}
 
@@ -12999,7 +13301,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		}
 		string text = (string)dataRowView["Path"];
 		bool flag = (string)dataRowView["Kind"] == "h";
-		MessageBoxResult messageBoxResult = System.Windows.MessageBox.Show(flag ? ("这是 HLS 分片合集，删除会连同整个文件夹一起移入回收站：\n\n" + text + "\n\n回收站里可以还原。") : ("把这条视频移到回收站？\n\n" + text + "\n\n回收站里可以还原。"), flag ? "删除整部" : "移入回收站", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+		MessageBoxResult messageBoxResult = System.Windows.MessageBox.Show(flag ? (Loc.T("这是 HLS 分片合集，删除会连同整个文件夹一起移入回收站：\n\n") + text + Loc.T("\n\n回收站里可以还原。")) : (Loc.T("把这条视频移到回收站？\n\n") + text + Loc.T("\n\n回收站里可以还原。")), flag ? Loc.T("删除整部") : Loc.T("移入回收站"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
 		if (messageBoxResult != MessageBoxResult.Yes)
 		{
 			return;
@@ -13022,7 +13324,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 		}
 		catch (Exception ex)
 		{
-			System.Windows.MessageBox.Show("删除失败（可能正被占用）：\n" + ex.Message, "影匣");
+			System.Windows.MessageBox.Show(Loc.T("删除失败（可能正被占用）：\n") + ex.Message, Loc.T("影匣"));
 		}
 	}
 
@@ -13156,7 +13458,7 @@ private void PreviewHls(DataRowView r)
 		string text2 = ResolveHls(text);
 		if (text2 == null)
 		{
-			System.Windows.MessageBox.Show("这个合集里没找到 .m3u8 播放列表：\n" + text + "\n\n先用 PotPlayer 播吧。", "影匣");
+			System.Windows.MessageBox.Show(Loc.T("这个合集里没找到 .m3u8 播放列表：\n") + text + Loc.T("\n\n先用 PotPlayer 播吧。"), Loc.T("影匣"));
 			return;
 		}
 		previewRow = r;
@@ -13191,8 +13493,8 @@ private void PreviewHls(DataRowView r)
 		MarkPlayed(r);
 		if (!File.Exists(MpvEngineFile))
 		{
-			lblHint.Text = "首次使用内嵌引擎，正在准备解码器（约 120MB，一次就好）…";
-			pvTitle.Text = (string)r["Name"] + "  ·  准备引擎…";
+			lblHint.Text = Loc.T("首次使用内嵌引擎，正在准备解码器（约 120MB，一次就好）…");
+			pvTitle.Text = (string)r["Name"] + Loc.T("  ·  准备引擎…");
 			DataRowView captured0 = r;
 			ThreadPool.QueueUserWorkItem(delegate
 			{
@@ -13205,12 +13507,12 @@ private void PreviewHls(DataRowView r)
 					}
 					if (flag)
 					{
-						lblHint.Text = "内嵌引擎就绪";
+						lblHint.Text = Loc.T("内嵌引擎就绪");
 						PreviewHls(captured0);
 					}
 					else
 					{
-						lblHint.Text = "内嵌引擎不可用，改用本地解密播放";
+						lblHint.Text = Loc.T("内嵌引擎不可用，改用本地解密播放");
 						PreviewHlsByDecrypt(captured0);
 					}
 				}));
@@ -13253,11 +13555,11 @@ private void PreviewHls(DataRowView r)
 			if (!StartMpv(text2, startSec))
 			{
 				MpvLog("start failed, fallback decrypt");
-				lblHint.Text = "内嵌引擎启动失败，改用本地解密播放";
+				lblHint.Text = Loc.T("内嵌引擎启动失败，改用本地解密播放");
 				PreviewHlsByDecrypt(captured);
 				return;
 			}
-			lblHint.Text = "内嵌引擎播放中（mpv 内核）";
+			lblHint.Text = Loc.T("内嵌引擎播放中（mpv 内核）");
 			if (pvTimer == null)
 			{
 				pvTimer = new DispatcherTimer();
@@ -13304,8 +13606,8 @@ private void PreviewHls(DataRowView r)
 			PlayCachedHls(text3, r);
 			return;
 		}
-		lblHint.Text = "正在解密合并分片（首次要几秒）…";
-		pvTitle.Text = (string)r["Name"] + "  ·  准备中…";
+		lblHint.Text = Loc.T("正在解密合并分片（首次要几秒）…");
+		pvTitle.Text = (string)r["Name"] + Loc.T("  ·  准备中…");
 		btnPvPlay.Content = "▶";
 		DataRowView captured = r;
 		ThreadPool.QueueUserWorkItem(delegate
@@ -13327,14 +13629,14 @@ private void PreviewHls(DataRowView r)
 				}
 				if (error == null)
 				{
-					lblHint.Text = "HLS 合集已解密，可内嵌播放";
+					lblHint.Text = Loc.T("HLS 合集已解密，可内嵌播放");
 					pvTitle.Text = (string)captured["Name"];
 					PlayCachedHls(text3, captured);
 				}
 				else
 				{
-					lblHint.Text = "分片解密失败";
-					pvTitle.Text = "解密失败：" + error + " —— 点右边用 PotPlayer 播";
+					lblHint.Text = Loc.T("分片解密失败");
+					pvTitle.Text = Loc.T("解密失败：") + error + Loc.T(" —— 点右边用 PotPlayer 播");
 				}
 			}));
 		});
@@ -13352,7 +13654,7 @@ private void PreviewHls(DataRowView r)
 		}
 		catch (Exception ex)
 		{
-			pvTitle.Text = "打不开：" + ex.Message;
+			pvTitle.Text = Loc.T("打不开：") + ex.Message;
 			return;
 		}
 		if (pvTimer == null)
@@ -13469,7 +13771,7 @@ private void PreviewHls(DataRowView r)
 				string text6 = text4;
 				if (text6.StartsWith("http", StringComparison.OrdinalIgnoreCase))
 				{
-					throw new Exception("密钥在网络上，本地解密不支持");
+					throw new Exception(Loc.T("密钥在网络上，本地解密不支持"));
 				}
 				text6 = Uri.UnescapeDataString(text6).Replace('/', '\\');
 				if (!Path.IsPathRooted(text6))
@@ -13491,7 +13793,7 @@ private void PreviewHls(DataRowView r)
 		}
 		if (list.Count == 0)
 		{
-			throw new Exception("播放列表里没有分片");
+			throw new Exception(Loc.T("播放列表里没有分片"));
 		}
 		Directory.CreateDirectory(Path.GetDirectoryName(outPath));
 		string text7 = outPath + ".part";
@@ -13964,7 +14266,7 @@ private Border pvMpvBox;
 				{
 					popPvSpeed.IsOpen = false;
 				}
-				ShowPvOsd("倍速 " + val.ToString("0.##", CultureInfo.InvariantCulture) + "×");
+				ShowPvOsd(Loc.T("倍速 ") + val.ToString("0.##", CultureInfo.InvariantCulture) + "×");
 			};
 			pvSpeedPanel.Children.Add(button);
 		}
@@ -14073,7 +14375,7 @@ private Border pvMpvBox;
 		{
 			return;
 		}
-		btnPvHq.Content = (pvHq ? "⚡ 高清 开" : "高清 关");
+		btnPvHq.Content = (pvHq ? Loc.T("⚡ 高清 开") : Loc.T("高清 关"));
 		btnPvHq.Background = (pvHq ? new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(120, 110, 196, 74)) : new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(38, 255, 255, 255)));
 	}
 
@@ -14308,11 +14610,11 @@ private Border pvMpvBox;
 		string text;
 		if (delta < 0.0 && num3 <= 0.01)
 		{
-			text = "⏮ 已到片头";
+			text = Loc.T("⏮ 已到片头");
 		}
 		else if (delta > 0.0 && num2 > 0.0 && num3 >= num2 - 0.51)
 		{
-			text = "⏭ 已到片尾";
+			text = Loc.T("⏭ 已到片尾");
 		}
 		else
 		{
@@ -14863,7 +15165,7 @@ internal static class LanCast
 				try { len = new FileInfo(full).Length; } catch { }
 				string size = (len >= 1073741824L) ? (Math.Round((double)len / 1073741824.0, 2).ToString() + " GB")
 					: (len >= 1048576L ? (Math.Round((double)len / 1048576.0, 1).ToString() + " MB") : (Math.Round((double)len / 1024.0, 0).ToString() + " KB"));
-				string kindTag = it.IsHls ? "HLS 切片" : "直连播放";
+				string kindTag = it.IsHls ? Loc.T("HLS 切片") : Loc.T("直连播放");
 				if (it.IsHls)
 				{
 					try
@@ -14877,11 +15179,11 @@ internal static class LanCast
 						}
 						if (head8.IndexOf("http", StringComparison.OrdinalIgnoreCase) >= 0)
 						{
-							kindTag = "在线源 · 需联网";
+							kindTag = Loc.T("在线源 · 需联网");
 						}
 						else if (!LanCast.FirstSegExists(full, head8))
 						{
-							kindTag = "缺分片 · 可能播不了";
+							kindTag = Loc.T("缺分片 · 可能播不了");
 						}
 					}
 					catch
@@ -14898,7 +15200,7 @@ internal static class LanCast
 		items.Sort(delegate(Item a, Item b) { return string.Compare(a.Name, b.Name, StringComparison.CurrentCulture); });
 		if (items.Count == 0)
 		{
-			err = "没找到可播的 m3u8 / mp4。";
+			err = Loc.T("没找到可播的 m3u8 / mp4。");
 			return false;
 		}
 		int chosen = 0;
@@ -14919,7 +15221,7 @@ internal static class LanCast
 		}
 		if (srv == null)
 		{
-			err = "8790-8799 端口都被占了。";
+			err = Loc.T("8790-8799 端口都被占了。");
 			return false;
 		}
 		Port = chosen;
