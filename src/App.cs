@@ -1562,14 +1562,17 @@ internal class MainWindow
 	{
 		System.Threading.ThreadPool.QueueUserWorkItem(delegate
 		{
+			System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072 | (System.Net.SecurityProtocolType)12288;
 			string latest = null;
 			string page = RepoPage;
 			bool got = false;
 			bool failed = false;
+			string failReason = null;
 			try
 			{
 				var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(RepoApi);
 				req.UserAgent = "YingXia-CheckUpdate";
+				req.Accept = "application/vnd.github+json";
 				req.Timeout = 12000;
 				req.ReadWriteTimeout = 12000;
 				req.AllowAutoRedirect = true;
@@ -1583,16 +1586,17 @@ internal class MainWindow
 					got = !string.IsNullOrEmpty(latest);
 				}
 			}
-			catch
+			catch (System.Exception ex)
 			{
 				failed = true;
+				failReason = ex.Message;
 			}
 
 			Window.Dispatcher.BeginInvoke(new Action(delegate
 			{
 				if (failed)
 				{
-					System.Windows.MessageBox.Show(Loc.T("检查更新失败，请稍后再试。"), Loc.T("影匣"));
+					System.Windows.MessageBox.Show(Loc.T("检查更新失败，请稍后再试。") + (failReason != null ? "\n" + failReason : ""), Loc.T("影匣"));
 					return;
 				}
 				if (!got)
