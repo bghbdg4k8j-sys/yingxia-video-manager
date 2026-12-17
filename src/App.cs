@@ -581,6 +581,136 @@ internal static class Loc
 		Add("删除失败（可能正被占用）：\n", "Delete failed (may be in use):\n");
 		Add("这个合集里没找到 .m3u8 播放列表：\n", "No .m3u8 playlist found in this bundle:\n");
 		Add("\n\n先用 PotPlayer 播吧。", "\n\nUse PotPlayer to play it for now.");
+
+		// ---- HTML 面板（下载 / 历史收藏 / 主页 / 手机看） ----
+		Add("下载", "Downloads");
+		Add("个进行中", " in progress");
+		Add("进行中", "In progress");
+		Add("已下载", "Downloaded");
+		Add("打开目录", "Open folder");
+		Add("全部暂停/继续", "Pause all / Resume");
+		Add("已暂停", "Paused");
+		Add("已完成", "Done");
+		Add("失败", "Failed");
+		Add("已取消", "Canceled");
+		Add("等待", "Waiting");
+		Add("已保存", "Saved");
+		Add("下载失败", "Download failed");
+		Add("已取消，临时文件已删", "Canceled, temp file removed");
+		Add("未知", "Unknown");
+		Add("连接中…", "Connecting…");
+		Add("剩余", "left");
+		Add("暂停", "Pause");
+		Add("继续", "Resume");
+		Add("取消", "Cancel");
+		Add("打开", "Open");
+		Add("开始", "Start");
+		Add("删除", "Delete");
+		Add("播放", "Play");
+		Add("定位", "Reveal");
+		Add("重新下载", "Retry");
+		Add("确认删除", "Confirm delete");
+		Add("还没有下载任务 · 在网页右下角点", "No downloads yet · Tap the ⤓ at bottom right");
+		Add("还没有下载完成的文件 · 下完自动出现在这里", "No completed files · They appear here after download");
+		Add("还没有下载完成的文件", "No completed files");
+		Add("下完自动出现在这里", "Appears here after download");
+		Add("还没有下载任务", "No downloads yet");
+		Add("在网页右下角点", "Tap the ⤓ at bottom right");
+		Add("这里还没有记录", "No records yet");
+		Add("历史记录", "History");
+		Add("搜索历史记录", "Search history");
+		Add("历史", "History");
+		Add("收藏夹", "Favorites");
+		Add("搜索收藏", "Search favorites");
+		Add("搜索，或输入网址直接打开（按 / 聚焦）", "Search, or type a URL to open (press /)");
+		Add("搜索", "Search");
+		Add("右键图标：当前页打开 / 新标签页打开 / 编辑主页 / 编辑图标 / 删除 · 拖动可排序 · 滚轮翻页", "Right-click icon: Open here / Open in new tab / Edit home / Edit icon / Delete · Drag to reorder · Scroll to page");
+		Add("主页设置", "Home settings");
+		Add("添加图标", "Add icon");
+		Add("网址", "URL");
+		Add("名称", "Name");
+		Add("填了网址会自动填", "Auto-filled from URL");
+		Add("在线图标", "Online icons");
+		Add("纯色图标", "Solid color");
+		Add("本地上传", "Upload local");
+		Add("填个网址，我从网站里把图标抓出来，能用的都列这儿", "Enter a URL; icons will be fetched from the site");
+		Add("或直接粘贴图标图片链接", "Or paste an icon image link");
+		Add("重新抓", "Re-fetch");
+		Add("选一张本地图片", "Choose a local image");
+		Add("会压缩成 96px 存本机", "Compressed to 96px and saved locally");
+		Add("完成", "Done");
+		Add("图标大小", "Icon size");
+		Add("小", "S");
+		Add("中", "M");
+		Add("大", "L");
+		Add("每行数量", "Columns per row");
+		Add("自动 = 按区域宽度排", "Auto = fit to width");
+		Add("自动", "Auto");
+		Add("图标区域宽度", "Icon area width");
+		Add("图标形状", "Icon shape");
+		Add("圆角", "Rounded");
+		Add("圆形", "Circle");
+		Add("方形", "Square");
+		Add("图标底色", "Icon background");
+		Add("白色", "White");
+		Add("彩色", "Color");
+		Add("透明", "Transparent");
+		Add("显示图标名称", "Show icon names");
+		Add("显示「添加」图标", "Show Add icon");
+		Add("图标自动抓取网站图标", "Auto-fetch site icons");
+		Add("联网抓 favicon，失败则用首字", "Fetch favicon online; fall back to first letter");
+		Add("顶栏", "Top bar");
+		Add("显示时钟", "Show clock");
+		Add("12 小时制", "12-hour clock");
+		Add("关闭为 24 小时制", "Off = 24-hour clock");
+		Add("显示日期", "Show date");
+		Add("显示搜索框", "Show search box");
+		Add("行为", "Behavior");
+		Add("点击打开方式", "Click open mode");
+		Add("当前页", "Current tab");
+		Add("新标签页", "New tab");
+		Add("滚轮切换页面", "Scroll to switch pages");
+		Add("一页放不下时用滚轮翻", "Scroll when more than one page");
+		Add("壁纸", "Wallpaper");
+		Add("自定义图片地址（填了就优先用它，留空用上面选的）", "Custom image URL (takes priority; leave blank to use selected above)");
+		Add("数据", "Data");
+		Add("备份 / 恢复", "Backup / Restore");
+		Add("导出成文本，换机粘贴回来", "Export to text; paste back on another device");
+		Add("导出", "Export");
+		Add("导入", "Import");
+		Add("把导出的内容粘到这里，点应用", "Paste exported content here, then Apply");
+		Add("应用", "Apply");
+		Add("恢复默认图标", "Restore default icons");
+		Add("你加的和排序都会没", "Your additions and order will be lost");
+		Add("恢复", "Restore");
+		Add("关闭", "Close");
+		Add("影匣 · 主页", "YingXia · Home");
+		Add("当前页面打开", "Open here");
+		Add("新标签页打开", "Open in new tab");
+		Add("编辑主页", "Edit home");
+		Add("编辑图标", "Edit icon");
+		Add("搜索图标", "Search icon");
+		Add("添加", "Add");
+		Add("正在抓取…", "Fetching…");
+		Add("这网站没给现成图标，切「纯色图标」或「本地上传」自己配一个", "No icon available; use Solid color or Upload local");
+		Add("编辑：", "Edit: ");
+		Add("图标", "Icons");
+		Add("格式不对，检查一下粘贴的内容", "Invalid format; check the pasted content");
+		Add("恢复成默认图标？你加的、排的顺序都会没。", "Restore default icons? Your additions and order will be lost.");
+		Add("影匣 · 手机看", "YingXia · Mobile");
+		Add(" 个 · 同一 WiFi", " items · Same WiFi");
+		Add("影匣", "YingXia");
+		Add("返回", "Back");
+		Add("周日", "Sunday");
+		Add("周一", "Monday");
+		Add("周二", "Tuesday");
+		Add("周三", "Wednesday");
+		Add("周四", "Thursday");
+		Add("周五", "Friday");
+		Add("周六", "Saturday");
+		Add(" 年 ", " / ");
+		Add(" 月 ", " / ");
+		Add(" 日 · ", ", ");
 	}
 
 	private static void Add(string zh, string en) { En[zh] = en; }
@@ -606,6 +736,18 @@ internal static class Loc
 				xaml = xaml.Replace(k, v);
 			}
 			return xaml;
+		}
+
+		public static string ApplyHtml(string html)
+		{
+			if (Lang != "en" || string.IsNullOrEmpty(html)) { return html; }
+			var keys = new List<string>(En.Keys);
+			keys.Sort((a, b) => b.Length.CompareTo(a.Length));
+			foreach (string k in keys)
+			{
+				html = html.Replace(k, En[k]);
+			}
+			return html;
 		}
 }
 
@@ -11919,7 +12061,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 					return;
 				}
 				webView.CoreWebView2.ExecuteScriptAsync("window.__vlDlSync&&window.__vlDlSync(" + DlStateJson() + ");window.__vlDlFiles&&window.__vlDlFiles(" + DlFilesJson() + ");");
-				webView.CoreWebView2.ExecuteScriptAsync("window.__vlShowDl&&window.__vlShowDl(" + JsString(DlHtml) + ");");
+				webView.CoreWebView2.ExecuteScriptAsync("window.__vlShowDl&&window.__vlShowDl(" + JsString(Loc.ApplyHtml(DlHtml)) + ");");
 			}
 			catch (Exception ex)
 			{
@@ -12135,8 +12277,8 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 			{
 				return;
 			}
-			string text = HistHtml.Replace("__DATA_H__", HistArray(false)).Replace("__DATA_B__", HistArray(true))
-				.Replace("__MODE__", (bookmarks ? "b" : "h"));
+			string text = Loc.ApplyHtml(HistHtml.Replace("__DATA_H__", HistArray(false)).Replace("__DATA_B__", HistArray(true))
+				.Replace("__MODE__", (bookmarks ? "b" : "h")));
 			webView.CoreWebView2.ExecuteScriptAsync("window.__vlShowHist(" + JsString(text) + ");");
 		}
 		catch (Exception ex)
@@ -12413,7 +12555,7 @@ if (!string.IsNullOrEmpty(it.CookieFile))
 			await v.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(PlayerBridgeScript);
 			await v.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(GrabScript);
 			await v.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(HistScript);
-			await v.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(DlScript);
+			await v.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(Loc.ApplyHtml(DlScript));
 				if (string.Equals(webWhich, "gen", StringComparison.OrdinalIgnoreCase))
 				{
 					await v.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(NewTabScript);
@@ -15583,7 +15725,7 @@ internal static class LanCast
 			sb.Append("<small>").Append(H(it.Meta)).Append("</small></a>");
 		}
 		sb.Append("</div></body></html>");
-		return sb.ToString();
+		return Loc.ApplyHtml(sb.ToString());
 	}
 
 	private static string PagePlay(int i)
@@ -15599,7 +15741,7 @@ internal static class LanCast
 		sb.Append("<a class=\"bk\" href=\"/\">返回</a>");
 		sb.Append("<div class=\"tt\">").Append(H(it.Name)).Append("</div>");
 		sb.Append("</body></html>");
-		return sb.ToString();
+		return Loc.ApplyHtml(sb.ToString());
 	}
 }
 
@@ -15686,11 +15828,12 @@ internal static class HomePage
 		try
 		{
 			string p = Path.Combine(Dir(), "index.html");
+			string body = Loc.ApplyHtml(Html);
 			if (File.Exists(p))
 			{
 				try
 				{
-					if (string.CompareOrdinal(File.ReadAllText(p, Encoding.UTF8), Html) == 0)
+					if (string.CompareOrdinal(File.ReadAllText(p, Encoding.UTF8), body) == 0)
 					{
 						return;
 					}
@@ -15699,7 +15842,7 @@ internal static class HomePage
 				{
 				}
 			}
-			File.WriteAllText(p, Html, new UTF8Encoding(false));
+			File.WriteAllText(p, body, new UTF8Encoding(false));
 		}
 		catch
 		{
