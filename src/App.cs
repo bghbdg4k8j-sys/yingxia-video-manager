@@ -276,7 +276,13 @@ internal static class Loc
 		Add("发现新版本：", "New version: ");
 		Add("检查更新失败，请稍后再试。", "Failed to check for updates. Please try again later.");
 		Add("打开下载页", "Open download page");
-		Add("影匣 1.25 版", "YingXia v1.27");
+		Add("下载并安装", "Download and install");
+		Add("正在下载更新包，请稍候…", "Downloading update, please wait…");
+		Add("下载完成，正在启动安装程序…", "Download complete, launching installer…");
+		Add("更新包下载失败：", "Failed to download update: ");
+		Add("是否打开网页下载页？", "Open the download page in your browser?");
+		Add("是：下载并安装　否：打开网页下载页", "Yes: download & install　No: open download page");
+		Add("影匣 1.25 版", "YingXia v1.28");
 		Add("影匣", "YingXia");
 		Add("应用", "Apply");
 		Add("列表名称", "List name");
@@ -1985,7 +1991,7 @@ internal class MainWindow
 		}
 	}
 
-	private const string AppVersion = "1.27";
+	private const string AppVersion = "1.28";
 	private const string RepoApi = "https://api.github.com/repos/bghbdg4k8j-sys/yingxia-video-manager/releases/latest";
 	private const string RepoPage = "https://github.com/bghbdg4k8j-sys/yingxia-video-manager/releases";
 
@@ -2009,6 +2015,7 @@ internal class MainWindow
 			System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072 | (System.Net.SecurityProtocolType)12288;
 			string latest = null;
 			string page = RepoPage;
+			string setupUrl = null;
 			bool got = false;
 			bool failed = false;
 			string failReason = null;
@@ -2027,6 +2034,7 @@ internal class MainWindow
 					latest = RegexExtract(json, "\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
 					var u = RegexExtract(json, "\"html_url\"\\s*:\\s*\"([^\"]+)\"");
 					if (!string.IsNullOrEmpty(u)) { page = u; }
+					setupUrl = ExtractSetupUrl(json);
 					got = !string.IsNullOrEmpty(latest);
 				}
 			}
@@ -2051,8 +2059,14 @@ internal class MainWindow
 				string remote = NormalizeVer(latest);
 				if (CompareVer(remote, AppVersion) > 0)
 				{
-					var r = System.Windows.MessageBox.Show(Loc.T("发现新版本：") + remote + "\n" + Loc.T("当前版本") + " " + AppVersion + "\n" + Loc.T("打开下载页"), Loc.T("影匣"), MessageBoxButton.YesNo);
+					var msg = Loc.T("发现新版本：") + remote + "\n" + Loc.T("当前版本") + " " + AppVersion + "\n\n" + Loc.T("是：下载并安装　否：打开网页下载页");
+					var r = System.Windows.MessageBox.Show(msg, Loc.T("影匣"), MessageBoxButton.YesNo);
 					if (r == MessageBoxResult.Yes)
+					{
+						if (!string.IsNullOrEmpty(setupUrl)) { BeginDownloadInstall(setupUrl, remote, page); }
+						else { try { Process.Start(page); } catch { } }
+					}
+					else
 					{
 						try { Process.Start(page); } catch { }
 					}
@@ -2062,6 +2076,71 @@ internal class MainWindow
 					System.Windows.MessageBox.Show(Loc.T("已是最新版本") + "（" + AppVersion + "）", Loc.T("影匣"));
 				}
 			}));
+		});
+	}
+
+	private static string ExtractSetupUrl(string json)
+	{
+		string firstExe = null;
+		var ms = System.Text.RegularExpressions.Regex.Matches(json, "\"browser_download_url\"\\s*:\\s*\"([^\"]+)\"");
+		foreach (System.Text.RegularExpressions.Match m in ms)
+		{
+			string u = m.Groups[1].Value;
+			int slash = u.LastIndexOf('/');
+			string fn = slash >= 0 ? u.Substring(slash + 1) : u;
+			if (fn.IndexOf("Setup", StringComparison.OrdinalIgnoreCase) >= 0) { return u; }
+			if (firstExe == null && fn.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)) { firstExe = u; }
+		}
+		return firstExe;
+	}
+
+	private void BeginDownloadInstall(string url, string ver, string page)
+	{
+		System.Threading.ThreadPool.QueueUserWorkItem(delegate
+		{
+			string tmp = null;
+			try
+			{
+				System.Net.ServicePointManager.SecurityProtocol |= (System.Net.SecurityProtocolType)3072 | (System.Net.SecurityProtocolType)12288;
+				tmp = Path.Combine(Path.GetTempPath(), "YingXiaSetup-" + ver + ".exe");
+				var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create(url);
+				req.UserAgent = "YingXia-Updater";
+				req.Timeout = 120000;
+				req.ReadWriteTimeout = 120000;
+				req.AllowAutoRedirect = true;
+				using (var resp = (System.Net.HttpWebResponse)req.GetResponse())
+				using (var fs = File.Create(tmp))
+				{
+					var buf = new byte[81920];
+					int n;
+					while ((n = resp.GetResponseStream().Read(buf, 0, buf.Length)) > 0)
+					{
+						fs.Write(buf, 0, n);
+					}
+				}
+				var fi = new FileInfo(tmp);
+				if (fi.Length < 1000000) { throw new Exception("update package too small"); }
+
+				Window.Dispatcher.BeginInvoke(new Action(delegate
+				{
+					System.Windows.MessageBox.Show(Loc.T("下载完成，正在启动安装程序…"), Loc.T("影匣"));
+					try
+					{
+						var psi = new System.Diagnostics.ProcessStartInfo(tmp) { UseShellExecute = true };
+						Process.Start(psi);
+					}
+					catch { }
+					Environment.Exit(0);
+				}));
+			}
+			catch (System.Exception ex)
+			{
+				Window.Dispatcher.BeginInvoke(new Action(delegate
+				{
+					var r = System.Windows.MessageBox.Show(Loc.T("更新包下载失败：") + ex.Message + "\n" + Loc.T("是否打开网页下载页？"), Loc.T("影匣"), MessageBoxButton.YesNo);
+					if (r == MessageBoxResult.Yes) { try { Process.Start(page); } catch { } }
+				}));
+			}
 		});
 	}
 
